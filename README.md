@@ -4,7 +4,7 @@ A working Lean 4 formalization and companion note on **detecting arc liftability
 
 For a prescribed inclusion of rank-one ideals, the source of the induced $\operatorname{Tor}_1$ map and the image of that map each have a least annihilating power of $t$. On the stated balanced, normalized family, their two exponents detect a formal arc and give the exact maximum finite lifting precision when no arc exists. The result holds over any field. The note explains the calculation and gives examples in which either test on its own fails.
 
-- [Companion proof draft](paper/tor-lifting.tex)
+- Companion proof draft: [PDF](paper/tor-lifting.pdf) · [LaTeX source](paper/tor-lifting.tex)
 - [Reviewed prior-art comparison](paper/literature-review.md)
 - [Formal arc criterion](lean/AToricPlateauFormal419.lean)
 - [Exact finite-precision profile](lean/AToricWideFinite419.lean), theorem `exact_tor_precision_profile`
