@@ -1,0 +1,84 @@
+import AToricSymTests419
+import AToricAdjacentTor419
+
+namespace AToricSymJets419
+open AToricSymTests419 AToricFixed419 AToricPeriodicExact419 AToricJetSpecialize419
+open Polynomial (C)
+universe u
+variable (k : Type u) [Field k] (p : Bounds)
+local notation "X₀" => AToricPeriodicExact419.Xc k
+local notation "Y₀" => AToricPeriodicExact419.Yc k
+local notation "Z₀" => AToricPeriodicExact419.Zc k
+local notation "A₀" => Z₀^p.j
+local notation "gg" => AToricPeriodicExact419.rel X₀ Y₀ A₀ (Z₀^p.g*A₀)
+local notation "π" => fixedMk gg
+local notation "B₀" => AToricSymTests419.J p k
+local notation "τ" => t k p.n
+
+theorem ideal_agree :
+    Ideal.span ({gg} : Set (AToricPeriodicExact419.S k)) =
+      Ideal.span {AToricJetSpecialize419.rel k p.m} := by
+  have h : A₀*(Z₀^p.g*A₀)=Z₀^p.m := by
+    unfold Bounds.m
+    rw [← pow_add,← pow_add]
+    congr 1
+    omega
+  have e : gg=AToricJetSpecialize419.rel k p.m := by
+    unfold AToricPeriodicExact419.rel AToricJetSpecialize419.rel
+    rw [h]
+    rfl
+  rw [e]
+
+theorem geomHyp : gg ≠ 0 ∧ Prime X₀ ∧ ¬ X₀ ∣ A₀ ∧ ¬ X₀ ∣ Z₀^p.g*A₀ := by
+  have h := cone_hyp k p.j (p.j+p.g)
+  refine ⟨?_,h.2.1,h.2.2,?_⟩
+  · rw [← pow_add, Nat.add_comm p.g p.j]
+    exact h.1
+  · rw [← pow_add, Nat.add_comm p.g p.j]
+    exact (cone_hyp k (p.j+p.g) p.j).2.2
+
+theorem rxy (c : B₀) : (c*τ^p.b)*(c*τ^p.b)=(τ^p.q)^p.m := by
+  have hn : p.n≤2*p.b := by
+    have he:=p.hde
+    unfold Bounds.n Bounds.b Bounds.s
+    omega
+  calc (c*τ^p.b)*(c*τ^p.b) = c^2*τ^(2*p.b) := by rw [two_mul,pow_add]; ring
+    _ = (τ^p.q)^p.m := by rw [← pow_mul,q_times_m,t_power_zero k hn,mul_zero]
+
+noncomputable def jet (c : B₀) : AToricPeriodicExact419.Q gg →+* B₀ :=
+  (coneEval k p.m ((jetMk k p.n).comp C) (c*τ^p.b) (c*τ^p.b) (τ^p.q)
+    (rxy k p c)).comp (Ideal.quotEquivOfEq (ideal_agree k p)).toRingHom
+
+theorem jet_mk (c : B₀) (u : AToricPeriodicExact419.S k) :
+    jet k p c (π u) =
+      eval3 k ((jetMk k p.n).comp C) (c*τ^p.b) (c*τ^p.b) (τ^p.q) u := by
+  rw [jet,RingHom.comp_apply,fixedMk]
+  let ev := coneEval k p.m ((jetMk k p.n).comp C) (c*τ^p.b) (c*τ^p.b) (τ^p.q)
+    (rxy k p c)
+  exact congrArg ev (Ideal.quotEquivOfEq_mk (ideal_agree k p) u)
+
+theorem jet_x (c : B₀) : jet k p c (π X₀) = c*τ^p.b := by
+  rw [jet_mk]
+  exact eval3_x k _ _ _ _
+theorem jet_y (c : B₀) : jet k p c (π Y₀) = c*τ^p.b := by
+  rw [jet_mk]
+  exact eval3_y k _ _ _ _
+theorem jet_z (c : B₀) : jet k p c (π Z₀) = τ^p.q := by
+  rw [jet_mk]
+  exact eval3_z k _ _ _ _
+theorem jet_a (c : B₀) : jet k p c (π A₀) = τ^p.a := by
+  rw [map_pow,map_pow,jet_z, ← pow_mul]
+  rfl
+theorem jet_za (c : B₀) : jet k p c (π (Z₀^p.g*A₀)) = 0 := by
+  rw [map_mul,map_mul,map_pow,map_pow,jet_z,jet_a,← pow_mul,← pow_add,t_power_zero]
+  have hb:=shear_bound p
+  have hh := h_eq p
+  change p.n ≤ p.h + p.a
+  unfold Bounds.b at hb
+  omega
+
+#print axioms geomHyp
+#print axioms rxy
+#print axioms jet_a
+#print axioms jet_za
+end AToricSymJets419

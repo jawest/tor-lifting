@@ -1,0 +1,21 @@
+# Prior-art review: Type-A Tor lifting
+
+**Status.** Gemini searched four citation neighborhoods and reported no exact match: binomial approximation, arcs and jets on rational double points, invariant factors of jet-evaluated presentation matrices, and matrix factorizations of surface singularities. Its search was indexed, not an exhaustive full-text review. The original 1,200-line draft remains in the Antigravity conversation. This repository contains a condensed, corrected companion draft, not a verbatim export.
+
+## Comparison against the closest sources
+
+| Source | What overlaps | What was not found there |
+| --- | --- | --- |
+| [Rond, effective approximation for binomial equations](https://arxiv.org/abs/1301.2418), abstract and statement of purpose | Artin–Greenberg approximation bounds for binomial systems. This puts the finite lifting question in established context. | The stated results are bounds for systems, not the pair of invariants of the inclusion-induced Tor map. |
+| [Mourtada, Jet schemes of toric surfaces](https://arxiv.org/abs/1104.4297), abstract and scope | Irreducible components of jet schemes of normal toric surfaces, their dimensions and transition graphs. | A pointwise test based on the image of Tor for an ideal inclusion. Avoid attributing the numbering of the short announcement to this longer manuscript. |
+| [de Fernex–Wang, Arcs on rational double points](https://arxiv.org/html/2508.12423v1), §§2–4 | Nash/jet component analysis in arbitrary characteristic. Their Type-A calculation is a direct geometric neighbor. | The formal and finite pointwise criterion using the source and image of the Tor map. A component-level result should not be cited as a pointwise lifting criterion. |
+| [Docampo, Arcs on determinantal varieties](https://arxiv.org/abs/1011.1930) | Diagonal reduction and invariant subspaces/orbits for matrices over an arc ring. | The periodic Tor diagram on the stated Type-A jet family. |
+| [de Fernex–Docampo, Differentials on the arc space](https://arxiv.org/html/1703.07505v3), §6 and Theorem 7.2 | §6 explicitly defines invariant factors for **general finite modules** after pullback to jets and relates them to Fitting ideals. §7 applies them to differentials. This is the closest methodological precursor. | The examined passages do not calculate this inclusion-induced first-derived map or show that its two annihilator exponents recover arc liftability. |
+| [Sharland–Tosun, Matrix factorization of quotient singularities of type A and D](https://arxiv.org/html/2609.28824v1), §§3.1–3.2 | §3.1 recalls the Gorenstein Type-A factorizations and rank-one modules; §3.2 extends the analysis to non-Gorenstein cyclic quotients. The choice of the rank-one modules and their matrix factorizations is not a novelty claim. | The checked sections do not use a map between their jet-evaluated Tor groups to classify pointwise liftability. |
+| [Docampo–Miller–Overton-Walker, Derived jet and arc spaces](https://arxiv.org/html/2604.08429v2), Theorems 4.3–4.4 and Corollary 4.9 | Derived jet functors and cotangent complexes. Corollary 4.9 gives a classicality criterion under the relevant **characteristic-zero** hypotheses of Theorem 4.8. | A criterion using the derived base change of two reflexive ideals. Do not extend the characteristic-zero classicality statement to arbitrary fields. |
+
+## What survived review
+
+The coordinate divisibility test and the matrix-factorization method are standard ingredients, not proposed discoveries. The specific synthesis is that the annihilator of the source and the annihilator of the image of a natural map are jointly sufficient and separately insufficient. In the same normalized balanced family these exponents determine the last attainable finite precision. The manuscript verifies both branches with signed coordinates and two short counterexamples.
+
+This is a targeted negative search, not proof of priority. The next useful check is to follow citations on morphisms of maximal Cohen–Macaulay modules after restriction to truncated arcs; this is narrower than another generic search for “jet schemes.” Non-normalized jets, arbitrary valuations, other ADE types, and a native global geometric interpretation are beyond the note.

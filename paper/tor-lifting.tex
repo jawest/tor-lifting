@@ -1,0 +1,187 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\diag}{diag}
+
+\title[Detecting arc liftability by Tor]{Detecting Arc Liftability by Tor:\\
+A Criterion for Balanced Jets on Type-$A$ Surface Singularities}
+\author{Working research note}
+\date{27 December 2026}
+
+\begin{document}
+\begin{abstract}
+On a specified family of balanced jets of the hypersurface $xy=z^m$ over
+an arbitrary field, formal arc liftability is detected by two
+$t$-annihilator tests on the $\Tor_1$ map induced by an inclusion of
+rank-one reflexive ideals. The source group and the image of the map
+supply different information. We compute the precise finite lifting
+cutoff from the same data and exhibit two length-six jets showing the
+distinct roles of the two tests. This is a pointwise calculation, not
+a claim about all Type-$A$ jets or a priority claim.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $k$ be any field. Take integers $j,d\ge1$ and $1\le g\le2j$, and set
+\[
+m=2j+g,\quad q=2d,\quad a=qj,\quad s=dg,\quad
+b=a+s,\quad r=a-s,\quad N=b+e,
+\qquad 1\le e\le b.
+\]
+In particular $qm=2b$, $q\le b$, $r\ge0$, and $N\le2b$.
+Put $R=k[x,y,z]/(xy-z^m)$ and $B=k[t]/(t^N)$. Given $U,V\in B$, let
+$\varphi:R\to B$ send $x,y,z$ to $t^bU,t^bV,t^q$ respectively.
+It is a $k$-algebra map, since $t^{2b}=0$ in $B$. No unit assumption is
+made on $U,V$. Let $I_i=(x,z^i)\subset R$ and write
+\[
+f:\Tor_1^R(I_{j+g},B)\longrightarrow\Tor_1^R(I_j,B)
+\]
+for the map induced by inclusion. Denote by $L$ the least exponent
+annihilating the source, and by $Q$ the least exponent annihilating
+$\im f$. An exponent is zero for the zero module.
+
+\begin{theorem}\label{thm:main}
+The jet $\varphi$ is the reduction of a $k$-algebra map $R\to k[[t]]$
+if and only if $L=a$ and $Q\le r$. Equivalently, $t^{a-1}$ does not kill
+the source and $t^r$ kills the image. These conditions are also equivalent
+to $t^e\mid UV-1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:finite}
+For $M\ge N$, ask whether $\varphi$ lifts to a $k$-algebra map
+$R\to k[t]/(t^M)$. If $L<a$, the greatest possible $M$ is $N+L$.
+If $L=a$ and $Q>r$, it is $N+2a-Q$. If $L=a$ and $Q\le r$, there is a
+formal arc. In particular, the two exponents recover the whole finite
+lifting profile on this family.
+\end{theorem}
+
+\section{The coordinate calculation}
+Work with representatives of $U,V$ in $k[[t]]$.
+Changing the representatives of $x,y,z$ by multiples of $t^N$ changes
+$xy-z^m$ by a multiple of $t^{N+b}$. Indeed the cross terms for $xy$
+have order at least $N+b$, and those for $z^m$ have order at least
+$(m-1)q+N=2b-q+N\ge N+b$.
+With $\Delta=UV-1$ the residual for the displayed representatives is
+$t^{2b}\Delta$. Therefore, if $\nu=\operatorname{ord}_t\Delta<e$, the
+last possible precision is $2b+\nu$: the displayed representatives
+attain it, and changes modulo $t^N$ cannot affect its leading coefficient.
+If $t^e\mid\Delta$, then $U$ is a unit in $k[[t]]$, and
+$(t^bU,t^bU^{-1},t^q)$ is an exact lift. Both statements depend only on
+$U,V$ modulo $t^e$.
+
+\section{A signed computation of the Tor diagram}
+The row $(x,z^i)$ augments the periodic resolution with alternating
+matrices
+\[
+ A_i=\begin{pmatrix}-z^i&-y\\ x&z^{m-i}\end{pmatrix},
+ \qquad C_i=\adj(A_i).
+\]
+For exactness in positive degrees, work first over $k[x,y,z]$, where
+$A_i C_i=C_i A_i=(xy-z^m)1$. If $A_i v=(xy-z^m)w$, multiplying by
+$C_i$ and cancelling $xy-z^m$ gives $v=C_iw$; the other degree is
+identical with the roles reversed. Exactness at the augmentation follows
+as well: if $xu+z^iv=(xy-z^m)w$, then
+$x(u-yw)+z^i(v+z^{m-i}w)=0$. Coprimality of $x$ and $z^i$ expresses
+$(u,v)$ as a combination of the two columns.
+The chain lift of the inclusion uses $\diag(1,z^g)$ in even degrees
+and $\diag(z^g,1)$ in odd degrees. The identities follow by multiplying
+with $A_i$ and $C_i$, respectively. Thus after evaluation in $B$, the
+map on degree-one cycles is $(u,v)\mapsto(t^{2s}u,v)$.
+
+Put $h=a+2s$, $D=t^h\Delta$, and $\beta=\operatorname{ord}_t(D)$
+with $\beta=N$ when $D=0$. The ideal of elements divisible by
+$t^i$ in $B$ is written $(t^i)$. In the source, the evaluated relation
+matrix and boundary matrix are
+\[
+ \begin{pmatrix}-t^h&-Vt^b\\Ut^b&t^a\end{pmatrix},
+ \qquad
+ \begin{pmatrix}t^a&Vt^b\\-Ut^b&-t^h\end{pmatrix}.
+\]
+Use the invertible shear $(u,v)\mapsto(u,w=v+Ut^s u)$.
+The equations for a cycle become $Du=0$ and $t^a w=0$.
+The boundaries become exactly $(t^a)\oplus(t^\beta)$ in the sheared
+variables: the first coordinate is $t^a(p+Vt^s q)$ and the second
+is $Dq$. Since $h\ge N-a$, we have $\beta\ge N-a$.
+Writing $\alpha=N-\beta$, the Tor group is consequently
+\[
+ ((t^\alpha)/(t^a))\oplus((t^{N-a})/(t^\beta)).
+\]
+Both summands have length $a-\alpha$, so $L=a-(N-\beta)$ and $L=a$
+exactly when $D=0$.
+
+Now suppose $D=0$. Source cycles are precisely
+$(u,-Ut^s u+t^{N-a}z)$ for $u,z\in B$. In the target, the boundary
+matrix is
+$\left(\begin{smallmatrix}t^h&Vt^b\\-Ut^b&-t^a\end{smallmatrix}\right)$.
+Under $(p,q)\mapsto(p+Vt^s q,q)$ its image is
+$ (0)\oplus(t^a)$, since the new first coordinate of every boundary
+equals $-D$ times the first input. For $i\ge0$, apply $t^{r+i}$ to
+the image of a general source cycle. Its sheared target first
+coordinate is
+\[
+ -t^{b+i}\Delta u+Vt^{N+i}z=-t^{b+i}\Delta u,
+\]
+and its second coordinate belongs to $(t^a)$: the two terms have
+orders at least $r+i+s=a+i$ and $r+i+N-a=a+e+i$.
+Taking $u=1,z=0$ shows necessity as well as sufficiency, so
+\begin{equation}\label{eq:plateau}
+ Q\le r+i\quad\Longleftrightarrow\quad t^{b+i}\Delta=0.
+\end{equation}
+For $i=0$ this is equivalent to $t^e\mid\Delta$. Such divisibility
+forces $D=0$ even before imposing the source test, proving
+Theorem~\ref{thm:main}.
+
+If $D\ne0$, then $\nu=\beta-h<e$ and
+$2b+\nu=a+\beta=N+L$. If $D=0$ but $t^e\nmid\Delta$, then $\nu<e$,
+and \eqref{eq:plateau} says $Q=r+e-\nu$. Hence
+$2b+\nu=N+2a-Q$. This proves Theorem~\ref{thm:finite}.
+
+\begin{example}
+Set $j=d=g=1$, $e=3$, so $m=3$, $N=6$, $a=2$ and $r=1$.
+The jet $(t^3,t^3,t^2)$ lifts. For $(t^3,t^3+t^4,t^2)$ the source
+exponent drops to $1$, hence $t$ kills its image too, but it does not
+lift past precision $7$. For $(t^3,t^3+t^5,t^2)$ the source exponent is
+again $2$, but the image exponent is $2$, so the second test fails
+and its last precision is $8$. An image-only test misses the first
+obstruction, and a source-only test misses the second.
+\end{example}
+
+\section{Scope and related work}
+The coordinate test uses ordinary $t$-adic algebra. The periodic
+resolution is the standard hypersurface matrix-factorization device.
+The feature of this calculation is the use of the source and the image
+of a natural map between derived fibers to detect the lifting
+obstruction. This is not the derived jet functor itself.
+Compare Rond's binomial approximation bounds~\cite{rond},
+Mourtada's toric jet-component computations~\cite{mourtada},
+de Fernex and Wang's results on rational double points~\cite{dfw},
+and the invariant-factor analysis for differential modules by
+de Fernex and Docampo~\cite{dfd}. Closely related matrix and derived
+jet contexts are Docampo~\cite{docampo}, Docampo, Miller and
+Overton-Walker~\cite{dmow}, and Sharland and Tosun~\cite{st}.
+The repository's separate literature report states exactly what was
+inspected. It does not establish priority.
+
+\begin{thebibliography}{9}
+\bibitem{rond} G. Rond, \emph{Bornes effectives des fonctions
+d'approximation des solutions formelles d'\'{e}quations binomiales},
+\url{https://arxiv.org/abs/1301.2418}.
+\bibitem{mourtada} H. Mourtada, \emph{Jet schemes of toric surfaces},
+\url{https://arxiv.org/abs/1104.4297}.
+\bibitem{dfw} T. de Fernex and S.-H. Wang, \emph{Arcs on rational
+double points in arbitrary characteristic}, \url{https://arxiv.org/abs/2508.12423}.
+\bibitem{dfd} T. de Fernex and R. Docampo, \emph{Differentials on
+the arc space}, \url{https://arxiv.org/abs/1703.07505}.
+\bibitem{docampo} R. Docampo, \emph{Arcs on determinantal varieties},
+\url{https://arxiv.org/abs/1011.1930}.
+\bibitem{dmow} R. Docampo, L. E. Miller and C. E. Overton-Walker,
+\emph{Derived jet and arc spaces}, \url{https://arxiv.org/abs/2604.08429}.
+\bibitem{st} A. Sharland and M. Tosun, \emph{Matrix factorization of
+quotient singularities of type A and D}, \url{https://arxiv.org/abs/2609.28824}.
+\end{thebibliography}
+\end{document}

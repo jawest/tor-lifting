@@ -1,1 +1,24 @@
 # tor-lifting
+
+A working Lean 4 formalization and companion note on **detecting arc liftability with Tor** for balanced jets on the Type-A surface singularities $xy=z^m$.
+
+For a prescribed inclusion of rank-one ideals, the source of the induced $\operatorname{Tor}_1$ map and the image of that map each have a least annihilating power of $t$. On the stated balanced, normalized family, their two exponents detect a formal arc and give the exact maximum finite lifting precision when no arc exists. The result holds over any field. The note explains the calculation and gives examples in which either test on its own fails.
+
+- [Companion proof draft](paper/tor-lifting.tex)
+- [Reviewed prior-art comparison](paper/literature-review.md)
+- [Formal arc criterion](lean/AToricPlateauFormal419.lean)
+- [Exact finite-precision profile](lean/AToricWideFinite419.lean), theorem `exact_tor_precision_profile`
+- [Signed numerical controls](checks/wide-raw.py)
+
+## Replay
+
+Use Lean **4.19.0** and a populated Lake checkout with Mathlib at **c44e0c8ee63ca166450922a373c7409c5d26b00b** (the pin used by the parent geometric Langlands project). Then:
+
+```sh
+bash lean/replay.sh /path/to/pinned-lake-checkout
+python3 checks/wide-raw.py
+```
+
+The replay uses a temporary output directory. It preserves the toolchain pin and checks the named axiom reports against the expected results. Numeric controls are independent tests, not substitutes for the formal proof.
+
+This is work in progress, not a general classification of Type-A jets or a claim of publication priority. The manuscript is a reviewed, condensed revision of a Gemini-assisted draft.
