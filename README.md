@@ -12,7 +12,9 @@ The repaired asymmetric criterion tests the endpoint with the larger pivot first
 
 For split $D_4$, an [all-jet detector](lean/split-d4/D4All.lean) uses the periodic homology diagram and one centering bit to determine arc liftability and the exact finite cutoff. The [companion note](paper/split-d4.pdf) gives the rule and a sharp example showing why the bit is needed. The three endpoints agree with Mathlib’s first left-derived extension of scalars in the [invisible-$x$, short-product sector](lean/split-d4/D4Derived.lean); the full six-arrow comparison is separate.
 
-For split $D_6$, the paper shows how a directed triangle retains the square class lost by some two-arrow subdiagrams. This is a paper proof with [finite-field controls](checks/d6-patterns.py), not yet part of the Lean replay.
+For every split $D_{2m}$ with $m\ge3$ in characteristic different from two, the [all-jet detector](lean/split-even-d/EvenComplete.lean) gives formal liftability and the exact last finite precision without an $x$-visibility flag. The [companion note](paper/split-even-d.pdf) gives the two-branch rule and a signed $D_8$ example in characteristic three. This is a periodic-homology comparison, not a bundled Mathlib Tor identification.
+
+For split $D_6$, the original paper shows how a directed triangle retains the square class lost by some two-arrow subdiagrams. This is a paper proof with [finite-field controls](checks/d6-patterns.py), not yet part of the Lean replay.
 
 - Companion proof draft: [PDF](paper/tor-lifting.pdf) · [LaTeX source](paper/tor-lifting.tex)
 - [Reviewed prior-art comparison](paper/literature-review.md)
@@ -32,6 +34,8 @@ bash lean/even/replay-all.sh /path/to/pinned-lake-checkout
 bash lean/asymmetric/replay.sh /path/to/pinned-lake-checkout
 bash lean/odd-all/replay.sh /path/to/pinned-lake-checkout
 bash lean/split-d4/replay.sh /path/to/pinned-lake-checkout
+bash lean/split-even-d/replay.sh /path/to/pinned-lake-checkout
+python3 checks/even-d-square.py
 python3 checks/d4-dispatch.py
 python3 checks/d6-patterns.py
 python3 checks/odd-all-f2.py

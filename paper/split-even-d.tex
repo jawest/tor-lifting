@@ -1,0 +1,151 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\Large\bf Arc lifting on split even Type \(D\)}\par
+\smallskip Companion to \emph{Detecting Arc Liftability by Tor}
+\end{center}
+
+Let \(k\) be a field of characteristic different from two, let \(m\ge3\),
+and set \(q=m-1\). The split \(D_{2m}\) equation is
+\[
+ x^2=zuv,\qquad u=y-z^q,\qquad v=y+z^q.
+\]
+A length-\(N\) jet is a solution over \(B=k[T]/(T^N)\), with \(N\ge1\).
+A lift of this jet may change all three coordinates \(x,y,z\) by
+multiples of \(T^N\) and recomputes \(u,v\). An arc is a lift over
+\(k[[T]]\); a finite lift to precision \(M\) solves the equation modulo
+\(T^M\). The detector need not know whether \(x\) is zero in \(B\).
+
+\paragraph{The diagram.}
+For each factor \(f\in\{z,u,v\}\), let \(g\) be the product of the other
+two and take the degree-one homology \(H_f\) of the explicit periodic
+complex over \(B\) with alternating differentials
+\[
+ d_f=\begin{pmatrix}x&-g\\-f&x\end{pmatrix},\qquad
+ e_f=\begin{pmatrix}x&g\\f&x\end{pmatrix},\qquad H_f=\ker d_f/\im e_f.
+\]
+If \((f,g_0,h)\) is a permutation of \((z,u,v)\), the cross arrow
+\(H_f\to H_{g_0}\) is \((P,Q)\mapsto (hQ,P)\).
+Read the least annihilating powers of \(T\) of \(H_z,H_u,H_v\)
+as \(r,s,t\), and the least annihilating power of the image of
+\(z\to u\) as \(i\). The exponent of a zero module is zero. Put
+\[
+ S=r+s+t,\qquad L=\max(r,s,t),\qquad D=r+s-i.
+\]
+Let \(C\) mean that the jet is centered, that is, \(y(0)=z(0)=0\).
+In the high branch defined below one also uses three divided
+opposite-arrow readings.
+
+\begin{theorem}
+For any length-\(N\) jet, the following rule accepts exactly those jets
+that lift to an arc. On rejection the stated last precision is attained,
+and the next precision is impossible.
+\[
+\begin{array}{c|l|c}
+\text{Branch} &\text{Accept if}&\text{Last precision on rejection}\\ \hline
+L<N,\ S\ge2N,\ D\ge N
+ & S-2N\text{ even and }c_z c_u c_v\in(k^\times)^2 & S\\[2pt]
+\text{otherwise}
+ & L\ge N\ \text{or}\ \neg C\ \text{or}\ (r>0\text{ and }S\le2D) & N+D
+\end{array}
+\]
+Here \(c_f\) is the divided reading of the opposite pair between the
+other two factors, as specified below. No restriction on
+\(\operatorname{char} k\) dividing \(q\) is needed.
+\end{theorem}
+
+\paragraph{Where the arrow is needed.}
+Already on \(D_6\) with \(N=4\), take \(y=z=T^2\).
+The jets \(x=0\) and \(x=T^3\) both give
+\((r,s,t)=(2,2,2)\). The first stops at precision six and has \(i=2\);
+the second lifts and has \(i\le1\).
+Thus the endpoint exponents by themselves need not decide the question.
+
+\newpage
+\paragraph{The low branch and recognition of the high branch.}
+When \(x\) vanishes in \(B\), cap the factor orders at \(N\), obtaining
+\(a,b,c\), and set \(H=a+b+c\), \(j=\min(N,H-N)\).
+The three endpoint exponents are \(\min(a,j),\min(b,j),\min(c,j)\);
+in particular \(H=\max(S,N+L)\). When every factor is visible and
+\(H<2N\), the product has a fixed leading term in degree \(H\);
+\(x^2\) cannot reach that degree, so \(H\) is the last precision.
+If any factor vanishes in \(B\), set \(x=0\) and set that factor to zero
+using \(z=0\), \(y=z^q\), or \(y=-z^q\), as appropriate.
+The comparison of the distinguished image with the endpoints gives
+\(\min(N,D)=j\) in the invisible-\(x\) case.
+For visible \(x\) write \(\ell,a,b,c\) for the orders of
+\(x,z,u,v\) in suitable finite-order representatives, and let
+\(d_0=\min(\ell,a+b,a+c,b+c)\).
+Changing the jet representatives changes the residual
+\(F=x^2-zuv\) only in degrees \(\ge N+d_0\).
+If \(F\) has that order or higher, the proof repairs it exactly.
+At \(d_0=\ell\) one corrects \(x\) by a square root. At
+\(d_0=a+b\) or \(a+c\), the unequal branch orders permit a square-root
+correction of \(y\) with \(z\) fixed. At \(d_0=b+c\) with \(a>b+c\),
+take \(Z=z+F/(uv)\) and solve
+\(Y^2=y^2+Z^{2q}-z^{2q}\). The divisibility
+\(Z-z\mid Z^q-z^q\) supplies the precision needed for the root
+\(Y\equiv y\pmod{T^N}\), without dividing by \(q\).
+The signed periodic comparison measures the truncated residual depth
+\(j_0=\min(d_0,\ord F-N)\): the endpoint exponents are
+\(\min(a,j_0),\min(b,j_0),\min(c,j_0)\). On rejection the distinguished
+arrow gives \(D=j_0<d_0\), and the sum test separates the two cases.
+In particular, the first row is recognized exactly when \(x\) vanishes
+in \(B\), all three factors are visible and their total order is at
+least \(2N\). This is the content of the checked dispatch.
+
+\paragraph{Divided readings.}
+In the first row the measured endpoint exponents are the actual factor
+orders. For an ordered pair \((f,g_0)\) of orders \(a,b\), write
+\(A:H_f\to H_{g_0}\) and \(B':H_{g_0}\to H_f\) for opposite arrows,
+and \(d=S-2N\). The reading \(c_h\) of the omitted factor is the constant
+term of a series \(W\) such that
+\[
+ A(P)=T^{N-a}Q\quad\Longrightarrow\quad
+ B'(Q)=T^{N-b+d}W P
+ \qquad(P\in H_f,\ Q\in H_{g_0}).
+\]
+The relation has a solution and determines its constant term uniquely;
+it is invariant under isomorphisms intertwining both arrows.
+In the cyclic-coordinate model it recovers the omitted unit modulo
+\(T^{N-\ord(h)}\), so \(c_h\) is its leading coefficient. In particular
+this must be read from the two arrows, not from the ordinary composite
+on the whole module. For arbitrary lifts the product retains order
+\(S\) and the same leading coefficient. A squared series with leading
+coefficient nonzero has even order and square leading coefficient;
+these two conditions are also sufficient by square-root recursion
+for the remaining unit. The choice \(x=0\) always reaches \(S\).
+This proves the first-row lifting and cutoff rule.
+
+\paragraph{Signed \(D_8\) controls.}
+Over \(\mathbb F_3\) or \(\mathbb Q\), let \(N=21\), \(x=0\), and \(z=T^6\).
+The factor powers are \(q=3\), including characteristic three.
+\[
+\begin{array}{c|c|c|l}
+y & (\ord z,\ord u,\ord v) & \text{Leading product coefficient} & \text{Outcome}\\ \hline
+T^{18}+2T^{20} & (6,20,18) & 4 & \text{Arc}\\
+T^{18}-2T^{20} & (6,20,18) & -4 & \text{Last precision }44\\
+T^{18}+2T^{19} & (6,19,18) & 4 & \text{Last precision }43
+\end{array}
+\]
+The second row isolates the square-class obstruction; the third
+isolates parity. The test at fixed orders can therefore distinguish
+jets with the same endpoint lengths.
+
+\paragraph{Formal scope.}
+\texttt{DFour.EvenSplit.complete} proves the rule and
+\texttt{DFour.EvenSplit.all\_jets} supplies the measurements.
+The pinned replay checks explicit periodic first homology and induced
+maps, not their identification with Mathlib's bundled Tor functors.
+The three opposite pairs suffice in the high branch; no general
+minimality of the arrow set is asserted. The separate split \(D_4\)
+companion treats the three linear factors and a partial derived-functor
+comparison.
+\end{document}
