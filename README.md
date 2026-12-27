@@ -1,6 +1,6 @@
 # tor-lifting
 
-**When does a jet on $xy=z^m$ lift to a formal arc, and what can Tor see?** This project gives criteria, exact lifting cutoffs, and counterexamples on Type-A surface singularities. Lean checks the calculations and the stated lifting results.
+**When does a jet on $xy=z^m$ lift to a formal arc, and what can Tor see?** This project gives criteria, exact lifting cutoffs, and counterexamples on Type-A and Type-D surface singularities. Lean checks the calculations and the stated lifting results.
 
 For a prescribed inclusion of rank-one ideals, the source of the induced $\operatorname{Tor}_1$ map and the image of that map each have a least annihilating power of $t$. On the stated balanced, normalized family, their two exponents detect a formal arc and give the exact maximum finite lifting precision when no arc exists. The result holds over any field. The note explains the calculation and gives examples in which either test on its own fails.
 
@@ -9,6 +9,8 @@ For odd $m$, the individual periodic complexes of all the standard ideals can ag
 For even $m=2i$, the middle ideal’s Tor group and capped entry order give the [exact lifting profile](lean/even/EvenComplete419.lean). For odd $m=2i+1$, the central Tor arrow and smaller outer-coordinate order give an [all-jet criterion](lean/odd-all/UnivAll419.lean) without separately measuring the order of $z$. Both hold over any field, with no balance or visibility assumption.
 
 The repaired asymmetric criterion tests the endpoint with the larger pivot first. The source-only rule is valid under a strict target bound; at the boundary a smaller counterexample already occurs at length three. See [the formal and finite criteria](lean/asymmetric/AsymFinal419.lean).
+
+For split $D_4$, an [all-jet detector](lean/split-d4/D4All.lean) uses the periodic homology diagram and one centering bit to determine arc liftability and the exact finite cutoff. The [companion note](paper/split-d4.pdf) gives the rule and a sharp example showing why the bit is needed. The three endpoints agree with Mathlib’s first left-derived extension of scalars in the [invisible-$x$, short-product sector](lean/split-d4/D4Derived.lean); the full six-arrow comparison is separate.
 
 For split $D_6$, the paper shows how a directed triangle retains the square class lost by some two-arrow subdiagrams. This is a paper proof with [finite-field controls](checks/d6-patterns.py), not yet part of the Lean replay.
 
@@ -29,6 +31,8 @@ bash lean/odd/replay.sh /path/to/pinned-lake-checkout
 bash lean/even/replay-all.sh /path/to/pinned-lake-checkout
 bash lean/asymmetric/replay.sh /path/to/pinned-lake-checkout
 bash lean/odd-all/replay.sh /path/to/pinned-lake-checkout
+bash lean/split-d4/replay.sh /path/to/pinned-lake-checkout
+python3 checks/d4-dispatch.py
 python3 checks/d6-patterns.py
 python3 checks/odd-all-f2.py
 python3 checks/wide-raw.py

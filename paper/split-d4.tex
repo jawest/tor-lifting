@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\Large\bf An all-jet lifting test on split \(D_4\)}\par
+\smallskip Companion to \emph{Arc liftability detection via Tor}
+\end{center}
+
+Let \(k\) be a field of characteristic different from two, let
+\(B=k[t]/(t^N)\) with \(N>0\), and write
+\[
+ R=k[x,y,z]/(x^2-yzw),\qquad w=(y+z)/2 .
+\]
+A length-\(N\) jet is a \(k\)-algebra map \(R\to B\). It reaches
+precision \(M\) if it is the reduction of a solution modulo \(t^M\)
+(for \(M\geq N\)); an arc solves the equation in \(k[[t]]\).
+All three coordinates may be corrected above the prescribed precision.
+
+\paragraph{What is measured.}
+For a permutation \((f,g,h)\) of \((y,z,w)\), use the free
+two-periodic resolution of \((f,x)\) with augmentation row \((f,x)\)
+and alternating differentials
+\[
+ d_f=\begin{pmatrix}x&-gh\\-f&x\end{pmatrix},
+ \qquad e_f=\begin{pmatrix}x&gh\\f&x\end{pmatrix}.
+\]
+After evaluating the entries at the jet, put \(H_f=\ker d_f/\im e_f\).
+In both degrees the matrix
+\(\left(\begin{smallmatrix}0&h\\1&0\end{smallmatrix}\right)\)
+gives a cross map \(H_f\to H_g\); opposite maps compose to
+multiplication by \(h\). For a finite \(B\)-module \(U\), let
+\(\ell(U)=\min\{j:t^jU=0\}\), including \(\ell(0)=0\).
+Set
+\[
+ A=\ell(H_y),\quad B'=\ell(H_z),\quad C=\ell(H_w),\qquad
+ r=\min(A,B',C),\quad s=\max(A,B',C).
+\]
+Let \(i\) be the minimum of the image exponents of the arrows
+\(y\to z,\ y\to w,\ z\to w\), and set \(D=2r-i\).
+The jet is \emph{centered} if both \(y\) and \(z\) have zero constant
+coefficient; its defining equation then forces the same for \(x\).
+
+\paragraph{The divided reading at \(D=N\).}
+If \(s<N\), put \(d=A+B'+C-2N\). For the omitted label \(h\),
+let \(F:H_f\to H_g\) and \(G:H_g\to H_f\) be opposite arrows and
+write \(a=\ell(H_f),\ b=\ell(H_g)\).
+The reading \(c_h\) is the constant term of a series \(P\) satisfying
+\[
+ F(u)=t^{N-a}v\quad\Longrightarrow\quad
+ G(v)=t^{N-b+d}P u\qquad(u\in H_f,\ v\in H_g).
+\]
+Such a \(P\) exists and its constant term is unique. This construction
+does not divide the ordinary composite on the whole module: it reads
+the two arrows on their prescribed layers. In this regime \(c_h\)
+equals the leading coefficient of the omitted factor.
+
+\begin{theorem}
+One has \(D\leq N\). In the following table, a jet lifts to an arc
+if and only if it satisfies the acceptance condition.
+On rejection, it reaches exactly the precisions up to the stated bound.
+\[
+\begin{array}{c|l|c}
+ \text{Regime}& \text{Acceptance condition} & \text{Last precision on rejection}\\ \hline
+ D<N & \text{not centered, or } (r>0\text{ and }s+2i=2r) & N+D\\[1pt]
+ D=N & s=N,\text{ or }(d\text{ even and } c_yc_zc_w\in(k^\times)^2) & 2r+s
+\end{array}
+\]
+The readings in the second row are taken only when \(s<N\).
+\end{theorem}
+
+\paragraph{A square-class example.}
+Over \(\mathbb F_5\) at \(N=3\), compare
+\((x,y,z)=(0,t^2,t^2)\) and \((0,t^2,2t^2)\).
+Both have \(A=B'=C=2\) and \(D=N\). The first product is \(t^6\)
+and lifts by taking \(x=t^3\). The second product starts with
+\(3t^6\), so it reaches precision six but not seven. The divided
+arrow readings recover the difference that the endpoint lengths miss.
+
+\newpage
+\paragraph{Proof structure.}
+One can choose simultaneous power-series representatives for \(y,z,w\)
+with orders capped at \(N\), still satisfying \(2w=y+z\).
+The least order among the three occurs at least twice; write the
+sorted orders \(a,a,b\). Write \(L\) for the capped order of \(x\)
+and \(j=\min(L,2a,\ord(x^2-yzw)-N)\), interpreting
+\(\ord(0)=\infty\). The periodic calculation gives
+\[
+ r=\min(a,j),\qquad j+i=2r,\qquad
+ \min(b,j)\leq s\leq\min(b,2a).
+\]
+The second identity follows by bounding every cross-image exponent
+from below and finding a pair attaining the bound. Thus \(D=j\)
+without needing the orders as inputs.
+For \(j<N\), an exact correction exists at the saturated depth
+\(j=\min(L,2a)\); the leading terms either cancel or an invisible
+factor can be repaired. The displayed relations and the leading-order
+mismatch test translate saturation precisely into the first row.
+If the depth is not saturated, corrections by multiples of \(t^N\)
+do not change the nonzero residual term of degree \(N+j\).
+
+For \(j=N\), \(x\) is invisible and the homology exponents are
+the capped factor orders. If a factor is invisible, it and \(x\) can
+be set to zero by compatible corrections. Otherwise the product has
+fixed order \(H=2r+s\geq2N\) and fixed leading coefficient.
+It has a square root of order at least \(N\) exactly when \(H\)
+is even and this coefficient is a square: a unit with square constant
+term has a square root in \(k[[t]]\) since two is invertible.
+A failed test obstructs the coefficient at degree \(H\). The canonical
+divided readings recover the three leading coefficients, giving
+the second row.
+
+\paragraph{Why the centering bit cannot be discarded.}
+At \(N=2\), compare \((x,y,z)=(1,1,1)\) with \((t,t,t)\).
+All three homology modules are zero in both cases. The first jet is
+an arc; the second fails at precision three because the term \(t^2\)
+in \(x^2-yzw\) cannot be changed. No such extra bit is needed
+if the family is restricted to centered jets.
+
+\paragraph{Verification and scope.}
+The all-jet theorem is \texttt{DFour.Dispatch.detector} in the pinned
+Lean replay; it works with the explicit periodic homologies and cross
+maps. In the separate invisible-\(x\) sector with all factors visible and
+\(N\leq H<2N\), \texttt{DFour.Derived.sample} also reads the three
+endpoints in Mathlib's first left-derived extension of scalars along the
+same jet map. Their exponents are
+\(L_f=\min(\ord f,H-N)\); there is no arc and the last precision is
+\(\max(\sum_f L_f,N+\max_f L_f)=H\).
+This supplement does not identify the entire six-arrow test with a
+bundled derived functor, nor claim a minimal number of arrows.
+\end{document}
