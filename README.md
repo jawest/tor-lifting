@@ -14,6 +14,7 @@ A few results and examples on detecting arc liftability via Tor. Given a jet ove
 | **Alternating (Pfaffian) jets**, any characteristic | Across two successive precisions, $\mathrm{Tor}_1$ of the universal cokernel decides liftability and gives the exact cutoff. One module suffices in odd size. In even size, a matching zero row and column repairs every single-module collision. | [Paper](paper/pfaffian-lifting.pdf) · [Lean replay](lean/pfaffian/replay.sh) |
 | **Symmetric determinantal jets**, any characteristic | Tor at two successive precisions gives the exact lifting profile. The same two-level test applies to ordinary matrices, even when one Tor module is ambiguous. Symmetry does not reduce liftability or the last finite precision. | [Paper](paper/symmetric-lifting.pdf) · [Lean replay](lean/symmetric/replay.sh) |
 | **Bounded free complexes** | An endomorphism-cohomology class determines the exact cutoff. Lifting every consecutive pair is sufficient for a simultaneous lift, even when separately chosen corrections disagree. The uniform arc horizon is $2N-1$. | [Paper](paper/complex-lifting.pdf) · [Lean replay](lean/two-step/replay.sh) |
+| **Rank-bounded complexes** | Test adjacent products and individual minors independently. The smaller cutoff controls joint lifting, and the dimension inequalities determine which exact generic ranks can be prescribed. | [Paper](paper/rank-complexes.pdf) · [Lean replay](lean/rank-complexes/replay.sh) |
 
 ## Why the maps matter
 

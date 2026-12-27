@@ -1,0 +1,7 @@
+M 2 single rank <=1 88 products 2464 rank-constrained products 1696
+M 3 single rank <=1 82 products 1834 rank-constrained products 1486
+M 4 single rank <=1 82 products 1834 rank-constrained products 1486
+F2 N=2, 2x2, rank <=1 on both arrows. Actual lifts agree with separate conditions.
+F2 N=2 ranks 1,2,2,1 with middle rank <=1, direct counts: 2080 1732 1732
+Separate constrained pair tests agree with a single common middle lift.
+N=4, r=2 nonzero signed residual, exact product and leading minor checked.

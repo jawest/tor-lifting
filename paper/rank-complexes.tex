@@ -1,0 +1,46 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Lifting rank-bounded complexes}\author{}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+Jets of finite complexes with minor equations can be tested for lifting by separating the composition equations from the minor equations. We give the exact cutoff, a sharp uniform arc horizon, and a criterion for prescribed generic ranks, over every field.
+\end{abstract}
+Put \(D=k[[t]]\). Fix \(N\ge1\), dimensions \(v_i\), and nonnegative bounds \(r_i\). Let \(A_i:D^{v_{i+1}}\to D^{v_i}\) represent a jet modulo \(t^N\). A length-\(M\) lift fixes that jet and satisfies \(A_iA_{i+1}=0\) and vanishing of all size-\((r_i+1)\) minors modulo \(t^M\). An arc satisfies the equations over \(D\). Use zero-dimensional padding at the ends.
+
+\begin{theorem}
+At any length \(M\ge N\), and for arcs, a joint lift exists if and only if each consecutive pair lifts without rank bounds and each differential independently lifts with its rank bound.
+\end{theorem}
+\begin{proof}
+Necessity is immediate. Assemble the unrestricted pair lifts using the common-representative lemma from the companion note on bounded complexes: if \(X,Y\) agree modulo \(t^N\), there is a common representative \(XQ=PY\) with that same reduction. At each shared arrow retain the expression as a right multiple of the representative for the pair on its left and a left multiple of the one for the pair on its right. This preserves both pair equations and yields a joint unrestricted lift \(D_i\).
+
+Independently choose \(G_i\) satisfying the minors. Splice \(G_i,D_i\) to get \(E_i=L_iG_i=D_iS_i\), then splice \(E_i,D_i\) to get \(C_i=P_iD_i=E_iQ_i\). Every step fixes the original jet. The identities \(C_i=P_iD_i=D_iS_iQ_i\) preserve composition, while \(C_i=L_iG_iQ_i\) preserves minor vanishing by Cauchy--Binet. This does not require invertible multipliers.
+\end{proof}
+
+\begin{theorem}
+Let \(L_{\rm prod}\) be the unrestricted cutoff, with infinity for an arc. For each nonvacuous bound \(r_i<\min(v_i,v_{i+1})\), let \(\alpha_{ij}\) be the sorted Smith orders of the jet, capped at \(N\) and indexed from zero. The cutoff for the rank-bounded problem is
+\[
+ \min\left(L_{\rm prod},\
+ \min_{\{i:\ r_i<\min(v_i,v_{i+1}),\,\alpha_{i,r_i}<N\}}
+ \sum_{j=0}^{r_i}\alpha_{ij}\right),
+\]
+with empty minimum infinity. Call an arrow enabled when \(v_i,v_{i+1},r_i>0\). Let \(h\) be the maximum of \(1\), the values \(r_i+1\) for nonvacuous bounds, and \(2\) if there is an enabled consecutive pair. The least uniform deciding precision for arcs is \(1+h(N-1)\).
+\end{theorem}
+\begin{proof}
+The unrestricted cutoff is the minimum of the pair cutoffs. If a differential has at most \(r_i\) visible pivots, dropping invisible pivots gives a rank-bounded arc. Otherwise the first \(r_i+1\) pivots give a minor of order \(s=\sum_{j=0}^{r_i}\alpha_{ij}\), and every minor vanishes mod \(t^s\). In the lifted Smith frame, replacing \(\ell>0\) columns of the leading pivot minor by error columns gains at least \(\ell(N-\alpha_{i,r_i})>0\) in the determinant. Thus this minor has exact order \(s\) in every lift. Apply the independent tests.
+
+The unrestricted horizon is \(2N-1\). Disabled arrows can be zero, and when no enabled pair exists there is no composition obstruction after making that choice. Every finite minor cutoff is at most \((r_i+1)(N-1)\). Lean gives the uniform minor bound by least-order pivot induction and the Schur determinant identity, without supplied Smith frames. Sharp examples put a \(t^{N-1}I_{r_i+1}\) corner in one arrow, or place consecutive single entries \(t^{N-1}\) with nonzero product in an enabled pair. Their leading minor or product survives every lift. For \(N=1\) or \(h=1\) the horizon is already \(N\).
+\end{proof}
+
+\clearpage
+\begin{theorem}
+An arc with generic ranks exactly \(e_i\) exists if and only if an arc with ranks at most \(e_i\) exists and \(e_0\le v_0\), \(e_i+e_{i+1}\le v_{i+1}\) for all \(i\), including the zero-padded last index.
+\end{theorem}
+\begin{proof}
+Necessity follows over the fraction field. Suppose \(B\) has current rank \(b<e_i\) and a nonzero \(b\)-minor on rows \(I\) and columns \(J\). For neighbors \(L,R\) with \(LB=BR=0\), the capacities give nonzero \(x\in\ker L\) vanishing on \(I\) and \(y\in\ker R^{\mathsf T}\) vanishing on \(J\). Indeed each restricted kernel has dimension at least its ambient dimension minus \(b\) minus the corresponding neighboring rank. Clear denominators, or use the signed cofactor construction checked in Lean. The change \(B\mapsto B+t^Nxy^{\mathsf T}\) fixes the jet and products. It raises rank by exactly one: the rank increases by at most one, and the pivot minor bordered by nonzero coordinates \(x_p,y_q\) gains the nonzero term \(t^Nx_p y_q\) times the old pivot determinant, up to sign. Increase the arrows to their targets in order.
+\end{proof}
+\paragraph{Control.} At \(N=4\) set \(A=t^3[I_3\mid e_1]\), \(B=(-t,0,0,t+t^2)^{\mathsf T}\), with bounds \((2,1)\). The product \(t^5e_1\) is corrected by changing \(A_{11}\) to \(t^3+t^4\); a third minor retains order nine under every lift. The corrected first three columns have determinant \((t^3+t^4)t^6\), and any other third minor is divisible by \(t^9\). The original jet fixes the leading coefficient of the first minor, so no length-ten lift exists. Thus the exact last length is nine.
+
+\paragraph{Lean.} See \texttt{RSGlue}, \texttt{RSFormula}, \texttt{RSPair}, and \texttt{RSExact} in \texttt{lean/rank-complexes}. The numeric cutoff takes individual Smith frames as inputs; the uniform theorem does not. This note concerns rank and composition equations, not a new identification of derived Tor.
+\end{document}
