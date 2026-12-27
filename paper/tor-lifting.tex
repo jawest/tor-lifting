@@ -1,6 +1,25 @@
-\documentclass[11pt]{amsart}
+\documentclass[10pt,leqno]{amsart}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[hidelinks]{hyperref}
+% Compact single-column layout; keep the mathematics and labels unchanged.
+\usepackage[a4paper,textwidth=5.875in,top=0.95in,bottom=1.0in,headsep=0.18in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
+\definecolor{ResearchLink}{HTML}{194778}
+\usepackage[colorlinks,allcolors=ResearchLink]{hyperref}
+\makeatletter
+% Remove excessive first-page white space without per-page length overrides.
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip15\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep17\p@}{}{}
+\makeatother
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}%
+}
 \hypersetup{pdftitle={Detecting Arc Liftability by Tor}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{example}[theorem]{Example}
@@ -168,7 +187,6 @@ Overton-Walker~\cite{dmow}, and Sharland and Tosun~\cite{st}.
 The repository's separate literature report states exactly what was
 inspected. It does not establish priority.
 
-\enlargethispage{3\baselineskip}
 \begin{thebibliography}{9}
 \bibitem{rond} G. Rond, \emph{Bornes effectives des fonctions
 d'approximation des solutions formelles d'\'{e}quations binomiales},
