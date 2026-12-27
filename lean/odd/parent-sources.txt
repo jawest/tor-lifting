@@ -1,0 +1,10 @@
+AToricScalar419.lean
+AToricPeriodicExact419.lean
+AToricPeriodicBundle419.lean
+AToricJetSpecialize419.lean
+AToricTransport419.lean
+AToricAdjacentChain419.lean
+AToricFixed419.lean
+AToricAdjacentTor419.lean
+AToricHomologyTest419.lean
+AToricPlateauRing419.lean

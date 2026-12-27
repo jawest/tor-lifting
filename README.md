@@ -1,8 +1,10 @@
 # tor-lifting
 
-A working Lean 4 formalization and companion note on **detecting arc liftability with Tor** for balanced jets on the Type-A surface singularities $xy=z^m$.
+**When does a jet on $xy=z^m$ lift to a formal arc, and what can Tor see?** This project gives criteria, exact lifting cutoffs, and counterexamples on Type-A surface singularities. Lean checks the calculations and the stated lifting results.
 
 For a prescribed inclusion of rank-one ideals, the source of the induced $\operatorname{Tor}_1$ map and the image of that map each have a least annihilating power of $t$. On the stated balanced, normalized family, their two exponents detect a formal arc and give the exact maximum finite lifting precision when no arc exists. The result holds over any field. The note explains the calculation and gives examples in which either test on its own fails.
+
+For odd $m$, the individual periodic complexes of all the standard ideals can agree for two jets while the central inclusion-induced Tor map distinguishes their lifting outcomes. The [odd Type-A theorem](lean/odd/SeriesActual419.lean) computes the actual Mathlib Tor exponents. The all-ideal comparison and precise lifting cutoff are in [SeriesAll419](lean/odd/SeriesAll419.lean) and [SeriesLift419](lean/odd/SeriesLift419.lean).
 
 - Companion proof draft: [PDF](paper/tor-lifting.pdf) · [LaTeX source](paper/tor-lifting.tex)
 - [Reviewed prior-art comparison](paper/literature-review.md)
@@ -16,6 +18,7 @@ Use Lean **4.19.0** and a populated Lake checkout with Mathlib at **c44e0c8ee63c
 
 ```sh
 bash lean/replay.sh /path/to/pinned-lake-checkout
+bash lean/odd/replay.sh /path/to/pinned-lake-checkout
 python3 checks/wide-raw.py
 ```
 

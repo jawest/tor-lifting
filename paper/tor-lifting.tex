@@ -31,7 +31,7 @@
 \DeclareMathOperator{\diag}{diag}
 
 \title[Detecting arc liftability by Tor]{Detecting Arc Liftability by Tor:\\
-A Criterion for Balanced Jets on Type-$A$ Surface Singularities}
+Criteria and Counterexamples on Type-$A$ Surface Singularities}
 \author{Working research note}
 \date{27 December 2026}
 
@@ -43,7 +43,9 @@ $t$-annihilator tests on the $\Tor_1$ map induced by an inclusion of
 rank-one reflexive ideals. The source group and the image of the map
 supply different information. We compute the precise finite lifting
 cutoff from the same data and exhibit two length-six jets showing the
-distinct roles of the two tests. This is a pointwise calculation, not
+distinct roles of the two tests. For odd exponents we also construct jets with
+isomorphic individual periodic complexes but different inclusion-induced
+Tor maps and lifting outcomes. These are pointwise calculations, not
 a claim about all Type-$A$ jets or a priority claim.
 \end{abstract}
 \maketitle
@@ -238,6 +240,73 @@ but not to precision $6$, let alone to an arc. The smaller source pivot
 has already reached its full exponent while the larger target pivot
 still registers the defect.
 \end{example}
+
+\clearpage
+\section{Why the arrows matter in odd Type A}
+For every odd \(m\ge3\) and every field, the individual periodic
+complexes can agree for every standard ideal even though the
+inclusion-induced Tor maps see different lifting behaviour.
+
+\begin{theorem}\label{thm:odd}
+Let \(m=2i+1\), \(s=ic\), \(i,c\ge1\), and take
+\(s<u\le b<d<N\), \(u+b=mc\). Compare the triples
+\[
+ (t^u,t^b,t^c), \qquad (t^u,t^b+t^d,t^c)
+\]
+over \(B=k[t]/(t^N)\). If \(u+d\ge N+s\), the individual specialised
+periodic complexes for \(I_j\), \(0\le j\le m\), are isomorphic for
+the two jets. This bound is sharp for agreement of the central
+complex, among parameters for which both triples are jets.
+For \(I_{i+1}\hookrightarrow I_i\) both source Tor exponents are \(s\),
+but the image exponents are \(2s-u\) and \(2s-u+N-d\), respectively.
+The first jet lifts to a formal arc; the second has last precision
+\(u+d\).
+\end{theorem}
+
+\begin{proof}
+Set \(\rho=c\min(j,m-j)\le s\). The smaller diagonal power
+of \(z\) in the resolution matrix is \(p=t^\rho\), and every
+entry is divisible by \(p\). Pivoting on \(\pm p\) by elementary
+shears gives diagonal entries, up to signs,
+\(p\) and \((xy-z^m)/p\), using the displayed polynomial
+representatives before reduction. The adjugate changes by the
+inverse shears in the other parity, giving an isomorphism of
+periodic complexes. The second diagonal entry vanishes for both
+jets when \(u+d\ge N+s\). Conversely for \(j=i\) below this threshold
+the second entry of the perturbed matrix is nonzero, so even the
+dimension of its cokernel differs.
+
+For the central arrow put \(p=t^s\), \(X=t^{u-s}\), \(Z=t^c\) and
+write \(y=pY\), taking \(Y=t^{b-s}\) or \(t^{b-s}+t^{d-s}\).
+The signed shears make the degree-one cycle conditions
+\(p v=0\) in the source and \(p v_1=0\) in the target, where
+\((v_1,v_2)\) denotes target coordinates. Source boundaries are
+\((p)\oplus 0\) and target boundaries \(0\oplus(p)\).
+In these frames the inclusion matrix is
+\[
+ \begin{pmatrix}1&Y\\0&1\end{pmatrix}
+ \begin{pmatrix}Z&0\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-X&1\end{pmatrix}
+ =
+ \begin{pmatrix}Z-XY&Y\\-X&1\end{pmatrix}.
+\]
+The source exponent is \(s\). Multiplication by \(t^n\) kills the
+image precisely if \(t^n(Z-XY)=0\) and \(n\ge2s-u\), as seen
+on the source cycle \((1,0)\). Those conditions also suffice on
+\((0,t^{N-s})\), since \(X\mid Y\) and \(N>u\).
+Now \(Z-XY\) is \(0\) or \(-t^{u+d-2s}\), giving the two
+exponents. In particular no pair of Tor isomorphisms can
+identify the inclusion maps.
+Finally \(t^u t^b=t^{mc}\) gives the exact arc. For the perturbed
+jet all corrections enter \(xy-z^m\) at order at least \(N+u\),
+since \((m-1)c=2s\ge u\). They cannot change its leading term
+\(t^{u+d}\), which gives the claimed cutoff.
+\end{proof}
+
+For instance, take \(c=3\), \(u=s+1\), \(b=s+2\), \(d=s+3\) and
+\(N=s+4\). The first case (\(m=3\)) gives image exponents \(2\) and
+\(3\) at length \(7\), with the perturbed jet lifting to precision \(10\).
+The theorem does not assert that length \(7\) is minimal.
 
 \section{Scope and related work}
 The coordinate test uses ordinary $t$-adic algebra. The periodic
