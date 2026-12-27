@@ -1,0 +1,6 @@
+F2 complete 2x2, input N2, direct M=2/3/4 counts 2464 1834 1834
+direct enumeration agrees with depth for every jet
+N4 pivot orders (2,4) twice, e 0 raw valuations capped at 6 [(4, 65536)]
+N4 pivot orders (2,4) twice, e 1 raw valuations capped at 6 [(5, 65536)]
+N4 pivot orders (2,4) twice, e 2 raw valuations capped at 6 [(6, 65536)]
+joint correction gives exact zero, no one-sided precision 7 with B fixed or 6 with A fixed

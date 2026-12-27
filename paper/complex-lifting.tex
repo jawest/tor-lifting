@@ -1,0 +1,187 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\Large\bf Lifting jets of bounded free complexes}\par
+\smallskip Companion to \emph{Detecting Arc Liftability by Tor}
+\end{center}
+
+Let \(k\) be a field, \(D=k[[t]]\), \(R=D/(t^N)\), and \(N\ge1\).
+Let \(C=(R^\ell\xrightarrow{b}R^n\xrightarrow{a}R^m)\) be a complex
+of finite free modules. A lift to precision \(M\ge N\) means lifting
+both matrices to \(D/(t^M)\) with zero product. An arc lifts them to
+\(D\); the middle module is shared throughout.
+
+\begin{theorem}[The obstruction gives the exact cutoff]
+Choose representatives \(A,B\) over \(D\). The class
+\[
+ \theta_C=[AB/t^N\bmod t^N]\quad\text{in}\quad
+ \mathcal O_C=\operatorname{Mat}_{m,\ell}(R)/\{aU+Vb\}
+\]
+is independent of the representatives. A lift to precision \(N+d\)
+exists if and only if \(\theta_C\in t^{\min(d,N)}\mathcal O_C\).
+An arc exists if and only if \(\theta_C=0\).
+If \(\theta_C\ne0\), the last precision is \(N\) plus its greatest
+divisibility depth in \(\mathcal O_C\).
+Passing precision \(2N-1\) suffices for an exact arc, and for
+\(N\ge2\) this uniform threshold is sharp.
+\end{theorem}
+
+\paragraph{The linear range.}
+The hypothesis \(ab=0\) gives \(AB=t^N E\). Changing the
+representatives by \(t^N V,t^N U\) changes \(E\bmod t^N\)
+by \(aU+Vb\). For \(0\le d\le N\), the quadratic tail
+\(t^{2N}VU\) does not affect precision \(N+d\).
+Thus the equation is solvable just when the class of \(E\) lies
+in \(t^d\mathcal O_C\).
+
+\paragraph{Why precision \(2N-1\) is enough.}
+Assume the input lifts that far. Make a Smith change on \(a\) at
+precision \(N\), applying the matching intermediate change to \(b\).
+Lift the invertible basis changes to \(D\). Each visible row of a
+lifted \(A\) then has the form \(t^{a_i}\lambda_i\) with
+\(a_i<N\) and \(\lambda_i=e_i^{\mathsf T}+t^{N-a_i}v_i\).
+The product equation at precision \(2N-1\) forces
+\(\lambda_i b=0\) over \(R\), since \(2N-1-a_i\ge N\).
+Extend the \(\lambda_i\) by standard rows to an invertible middle
+change \(W\equiv I\pmod t\). Lift \(Wb\) with these visible rows
+identically zero, and undo \(W\). With \(A'=\operatorname{diag}(t^{a_i})W\),
+using zero rows for the invisible pivots, the resulting product is
+exactly zero. More generally the same argument uses just
+precision \(N+\max_i a_i\) if there is a visible pivot of \(a\).
+When \(a=0\), set its lift to zero. At \(N=1\) the constant pair
+suffices. For \(N\ge2\), the scalar pair \(t^{N-1},t^{N-1}\)
+has last precision \(2N-2\), proving sharpness.
+
+\newpage
+\section*{What the obstruction sees}
+
+\paragraph{A relative-position calculation.}
+Write separate Smith forms on series representatives,
+\[
+ A=L_0 \operatorname{diag}(t^{\alpha_i})P_0,\qquad
+ B=Q_0 \operatorname{diag}(t^{\beta_j})R_0.
+\]
+Retain the relative intermediate change \(S=P_0Q_0\).
+In the outer frames, the boundary ideal in position \(i,j\)
+is \(t^{\min(\alpha_i,\beta_j)}R\). The corresponding obstruction
+entry is the class of \(t^{\alpha_i+\beta_j}S_{ij}/t^N\).
+A zero pivot contributes no obstruction.
+Thus a finite pair contributes only if
+\[
+ \alpha_i+\beta_j+\operatorname{ord}(S_{ij})-N
+       <\min(N,\alpha_i,\beta_j).
+\]
+The least contributing depth gives the last precision.
+Separate Smith data without \(S\) cannot give this readout.
+
+For example, at \(N=4\) take
+\(A=\operatorname{diag}(t^2,0)\) and
+\(B_e=\left(\begin{smallmatrix}t^{2+e}&0\\t^2&0\end{smallmatrix}\right)\)
+for \(e=0,1,2\). All three pairs have the same separate Smith data;
+their outcomes are last precisions four, five, and an arc,
+respectively. The first visible row tests the entry \(t^e\) of the
+obstruction modulo \(t^2\).
+
+\paragraph{Both matrices can need to move.}
+At \(N=4\) take
+\[
+ A=(t^3,t^3,t^2),\qquad
+ B=\begin{pmatrix}t&0\\ t^2&t^3\\-t^2&0\end{pmatrix}.
+\]
+The product is \((t^5,t^6)\).
+Fixing this representative of \(A\) prevents precision six,
+since all changes to \(AB\) then have order at least six.
+Fixing this representative of \(B\) prevents precision seven,
+since the second column cannot change below order seven.
+But replacing \(A_{11}\) by \(t^3-t^4\) and \(B_{32}\) by \(-t^4\)
+makes the product exactly zero.
+
+\paragraph{Homological meaning and checked scope.}
+In degrees \(-2,-1,0\), the degree-two cohomology of the
+endomorphism complex is exactly \(\mathcal O_C\) in coordinates.
+For a chain map \((F,G,H):C\to C'\), lift its components and
+divide the discrepancies \(FA-A'G\), \(GB-B'H\) by \(t^N\).
+The identity
+\[
+ FAB-A'B'H=(FA-A'G)B+A'(GB-B'H)
+\]
+makes the difference of transported obstructions a mixed boundary.
+This yields naturality in the mixed Hom quotient and invariance
+of the lifting profile under homotopy equivalence.
+Lean checks the obstruction, exact thresholds, naturality and
+descent along homotopy retracts. Its pivot induction does not require
+supplied Smith data. Identification with bundled derived-category
+Hom is not part of the formal comparison.
+Independent enumeration compares all 2,464 length-two
+\(2\times2\) complexes over \(\mathbb F_2\) with the criterion.
+
+\newpage
+\section*{Assembling longer complexes}
+Let \(a_i\) denote the arrows of a bounded complex of finite free
+\(R\)-modules, indexed so that \(a_i a_{i+1}=0\).
+The following criterion is about existence of a lift of the original
+jet, not preservation of a particular collection of higher tails.
+
+\begin{theorem}[Pairwise lifts suffice]
+For \(M\ge N\), a simultaneous lift through \(M\) exists exactly
+when every consecutive pair of arrows has a lift through \(M\).
+The same holds for arcs. The least finite cutoff among the pairs
+is the cutoff for the whole complex. In particular \(2N-1\) is
+again a sufficient and uniformly sharp precision for an arc.
+\end{theorem}
+
+\paragraph{Splicing the shared arrow.}
+If \(X,Y\) over \(D\) agree modulo \(t^N\), there are matrices
+\(P,Q\) such that \(Z=XQ=PY\) also agrees with both.
+Make left and right Smith changes on \(X\) and apply the same
+changes to \(Y\). In these frames keep just the rows of \(Y\) at
+visible pivots of \(X\), deleting all other rows. Every kept row
+is divisible by its pivot. The result has both factorizations;
+undo the changes to recover the assertion. Lean verifies this
+lemma by pivot induction without supplying Smith data.
+Given pairwise lifts \(L_i,R_i\) of \(a_i,a_{i+1}\), splice each
+shared arrow as \(D_i=R_{i-1}Q_{i-1}=P_i L_i\),
+keeping the initial and terminal arrows when unshared.
+Then \(D_iD_{i+1}=P_i(L_iR_i)Q_i\), so all products vanish at
+the desired precision. This proves the theorem.
+
+\paragraph{The curvature class.}
+The tuple \(E_i=A_i A_{i+1}/t^N\) of divided products of series lifts
+defines a class \(\theta\) in \(H^2(\operatorname{End} C)\).
+Associativity proves the cocycle relation; changing the lifts
+adds the boundary \(a_iU_{i+1}+U_i a_{i+1}\).
+The criterion through \(N+d\) is equivalent to divisibility of
+\(\theta\) by \(t^d\) in that cohomology, or in the larger quotient
+of all degree-two cochains by boundaries. Indeed, for a higher
+lift \(D_i\), the tuple \(D_iD_{i+1}/t^{N+d}\) is itself a
+cocycle after reduction, again by associativity. It witnesses
+divisibility \emph{inside} cohomology. Conversely, use the boundary
+correction as in the two-step case and the proven arc horizon.
+This is not a saturation assertion for arbitrary classes: over
+\(k[t]/(t^2)\) with successive scalar maps \(t,0,0\), the cocycle
+\((0,t)\) is divisible by \(t\) in the larger quotient but not in
+cohomology. Its second component is unchanged by boundaries,
+and the second component of a cocycle must be killed by \(t\).
+
+\paragraph{A four-term control.}
+At \(N=4\) take successive matrices
+\[
+ A=(t,-t^2),\qquad B=\begin{pmatrix}t^3&0\\t^2&t^3\end{pmatrix},
+ \qquad C=(t^2,-t)^{\mathsf T}.
+\]
+The common correction \(J=B+t^4E_{12}\) makes \(AJ=JC=0\).
+The isolated correction \(J+t^5E_{11}+t^4E_{21}\) kills the first
+product but not the second; \(J+t^4E_{21}+t^5E_{22}\) does the reverse.
+The checked result is joint existence, not agreement of these two
+particular corrections. Lean verifies the splice, cutoff,
+coordinate curvature and mixed naturality. Independent enumeration
+at ranks \(1,2,2,1\) found no pairwise versus joint mismatch among
+all 2,464 length-two complexes over \(\mathbb F_2\).
+
+\end{document}
+
