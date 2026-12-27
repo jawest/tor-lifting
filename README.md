@@ -10,6 +10,7 @@ For even $m=2i$, a single middle ideal detects every jet, without a balance or v
 
 - Companion proof draft: [PDF](paper/tor-lifting.pdf) · [LaTeX source](paper/tor-lifting.tex)
 - [Reviewed prior-art comparison](paper/literature-review.md)
+- [Reference sources, reading guide, and local download helper](references/README.md)
 - [Formal arc criterion](lean/AToricPlateauFormal419.lean)
 - [Exact finite-precision profile](lean/AToricWideFinite419.lean), theorem `exact_tor_precision_profile`
 - [Signed numerical controls](checks/wide-raw.py)
