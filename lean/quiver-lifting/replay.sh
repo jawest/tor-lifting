@@ -81,3 +81,12 @@ done
 diff -u "$here/expected-selected-axioms.txt" BIAudit.log
 python3 -B "$repo/checks/quiver-selected-relations.py" >selected-finite.log
 diff -u "$here/expected-selected-finite.txt" selected-finite.log
+
+# Check the exact graph cutoff for independent rows and columns at a two-dimensional vertex.
+for m in SLGraph SLPoint SLNormal SLDet SLMain SLArc SLMatrix SLChart SLSharp SLRect SLAudit; do
+  cp "$here/$m.lean" "$scratch/"
+  "$lean" -j1 -DElab.async=false -DwarningAsError=true -o "$m.olean" "$m.lean" >"$m.log"
+done
+diff -u "$here/expected-slope-axioms.txt" SLAudit.log
+python3 -B "$repo/checks/quiver-slope-minimax.py" >slope-finite.log
+diff -u "$here/expected-slope-finite.txt" slope-finite.log

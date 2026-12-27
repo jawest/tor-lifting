@@ -1,0 +1,10 @@
+F2 N=2 M=2 joint=4288 both-stars=4288
+F2 N=2 M=3 joint=3244 both-stars=3244
+F2 N=2 M=4 joint=3220 both-stars=3244
+Pass both stars, fail joint at M=4: 24
+Survive M=3 and fail M=4: 24
+Minimax vs direct projected solutions M=2, inputs=65536, disagreements=0
+Minimax vs direct projected solutions M=3, inputs=65536, disagreements=0
+Minimax vs direct projected solutions M=4, inputs=65536, disagreements=0
+F3 N=4, FU=T^9 GV=-T^3 GU=FV=0, reversed sign GU=2T^6
+All checks passed.

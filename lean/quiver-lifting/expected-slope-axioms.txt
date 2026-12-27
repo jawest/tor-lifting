@@ -1,0 +1,86 @@
+'Slope.Active' does not depend on any axioms
+'Slope.Reach' does not depend on any axioms
+'Slope.Reach.mono' does not depend on any axioms
+'Slope.Reach.bound' depends on axioms: [propext, Quot.sound]
+'Slope.Conflict' does not depend on any axioms
+'Slope.Consistent' does not depend on any axioms
+'Slope.Minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.minimax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Assignment' does not depend on any axioms
+'Slope.propagate' depends on axioms: [propext, Quot.sound]
+'Slope.consistency' depends on axioms: [propext, Quot.sound]
+'Slope.chooseDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Point' depends on axioms: [propext, Quot.sound]
+'Slope.Close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Close.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Close.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Close.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Data.pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.remove_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.normalize_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.alter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Data.dig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.wedge_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.unshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Pres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.of_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.arc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Row' depends on axioms: [propext, Quot.sound]
+'Slope.Col' depends on axioms: [propext, Quot.sound]
+'Slope.samples' depends on axioms: [propext, Quot.sound]
+'Slope.graph' does not depend on any axioms
+'Slope.Joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.matrix_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.matrix_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.matrix_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.matrix_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.matrix_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Missing' does not depend on any axioms
+'Slope.hardA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.hardB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.all_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.realize_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.sharp_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Rect' does not depend on any axioms
+'Slope.adj' does not depend on any axioms
+'Slope.rect_adj' does not depend on any axioms
+'Slope.near' does not depend on any axioms
+'Slope.same' depends on axioms: [propext, Quot.sound]
+'Slope.short' depends on axioms: [propext, Quot.sound]
+'Slope.short_cost' depends on axioms: [propext, Quot.sound]
+'Slope.rect_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.rect_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reach.refl' does not depend on any axioms
+'Slope.Reach.edge' does not depend on any axioms
+'Slope.Reach.symm' does not depend on any axioms
+'Slope.Reach.trans' does not depend on any axioms

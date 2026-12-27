@@ -2,11 +2,11 @@
 
 Read the [consolidated paper](paper/arc-lifting.pdf) first. The old notes and their Lean entry points remain as replayable records of individual results.
 
-## 1. Finish one genuinely larger quiver theorem
+## 1. Go beyond the two-dimensional quiver criterion
 
-The rectangular case and the sharp missing-corner horizon are settled. Next, test the per-jet slope rule at a two-dimensional vertex with one-dimensional outer spaces. The proposed computation is a bottleneck path problem on the graph of selected products. Check both directions against exact finite enumeration, then separate the common-chart theorem from any chart-free or exact-rank extension.
+The rectangular case, the missing corner, and the bottleneck cutoff for a two-dimensional center are now checked. In dimension two the data are projective directions, and every selected product propagates equal coefficients. In dimension three a row gives a plane rather than a line; selected products become incidence conditions, not equality. Begin with one small nonrectangular graph and independent visible rows and columns. Test whether the horizon still depends only on the presence of a missing corner when the center has dimension three.
 
-**Go/no-go:** require a formula for the exact cutoff on arbitrary relation graphs in a clearly stated family, with the three-edge missing corner recovered as a special case. A sharper general theorem would need to explain how the graph bound changes with larger central dimension. Do not infer a general upper bound from one extremal example.
+**Go/no-go:** either prove an upper bound and exhibit the extremizer for one graph beyond the dimension-two argument, or show a higher-dimensional example where the slope prediction fails. Keep identified arrow variables and prescribed positive ranks on invisible arrows separate.
 
 ## 2. Find what an exceptional-type detector needs to remember
 
