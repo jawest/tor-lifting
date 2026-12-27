@@ -16,6 +16,8 @@ For every split $D_{2m}$ with $m\ge3$ in characteristic different from two, the 
 
 For split $D_6$, the original paper shows how a directed triangle retains the square class lost by some two-arrow subdiagrams. This is a paper proof with [finite-field controls](checks/d6-patterns.py), not yet part of the Lean replay.
 
+For odd $D_{2r+1}$, the [invisible-$x$ detector](lean/odd-d/EdgeAll.lean) covers every jet with supplied $y,z$ orders. The [companion note](paper/odd-d-invisible-x.pdf) explains the divided maps, the exact cutoff, and the rational example where the obstruction is a quadratic norm rather than a square. This is checked periodic homology, not a bundled Mathlib Tor identification.
+
 For [determinantal jets](paper/determinantal-lifting.pdf), the first derived scalar extension of the universal cokernel determines the exact finite cutoff on rejection. On the determinant hypersurface, adding the submaximal-minor ideal decides whether there is an arc. The [Lean replay](lean/determinantal/replay.sh) checks the determinant hypersurface and the rank-at-most-one $2\times3$ case, given a Smith presentation. The companion also gives a paper proof for larger rank-one matrices.
 
 - Companion proof draft: [PDF](paper/tor-lifting.pdf) · [LaTeX source](paper/tor-lifting.tex)
@@ -37,6 +39,8 @@ bash lean/asymmetric/replay.sh /path/to/pinned-lake-checkout
 bash lean/odd-all/replay.sh /path/to/pinned-lake-checkout
 bash lean/split-d4/replay.sh /path/to/pinned-lake-checkout
 bash lean/split-even-d/replay.sh /path/to/pinned-lake-checkout
+bash lean/odd-d/replay.sh /path/to/pinned-lake-checkout
+python3 checks/odd-d-edge.py
 bash lean/determinantal/replay.sh /path/to/pinned-lake-checkout
 python3 checks/even-d-square.py
 python3 checks/d4-dispatch.py

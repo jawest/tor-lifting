@@ -1,0 +1,159 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\Large\bf Arc lifting on odd Type \(D\) when \(x\) is invisible}\par
+\smallskip Companion to \emph{Detecting Arc Liftability by Tor}
+\end{center}
+
+Let \(k\) be a field of characteristic different from two, \(r\ge2\),
+and \(n=2r-1\). The equation of odd Type \(D_{2r+1}\) is
+\[
+ x^2=z(y^2-z^n).
+\]
+Work with a jet over \(B=k[t]/(t^N)\), \(N\ge1\), with \(x=0\) in \(B\).
+An invisible coordinate is zero in \(B\). The orders of \(y,z\), capped at
+\(N\), are supplied. A lift may change all higher coefficients in the
+three coordinates. A last precision \(H\) means there is a solution
+modulo \(t^H\) but none modulo \(t^{H+1}\) with the given reduction.
+
+\begin{theorem}[Coordinate criterion]
+If \(z\) is invisible, the jet lifts. Otherwise write \(z=t^a A\)
+with \(A(0)=A_0\ne0\).
+\begin{enumerate}
+\item If \(y\) is invisible, put \(H=2ra\).
+If \(H<2N\) there is no arc. For \(H\ge2N\), an arc exists exactly when
+\[
+ \begin{cases}
+ -1\in(k^\times)^2,& a\text{ odd or }na<2N,\\
+ u^2-A_0v^2=-1\text{ has a solution in }k,& a\text{ even and }na\ge2N.
+ \end{cases}
+\]
+Every rejection has last precision \(H\).
+\item If \(y=t^b U\) is visible and \(2b\ne na\), the last precision
+on rejection is \(H=\min(a+2b,2ra)\). An arc exists exactly when
+\(H\ge2N\) and
+\[
+ \begin{cases}
+ a\text{ is even and }A_0\in(k^\times)^2,&2b<na,\\
+ -1\in(k^\times)^2,&2b>na.
+ \end{cases}
+\]
+\item If \(2b=na\), write \(a=2q\), \(b=nq\), and
+\(V=U^2-A^n\) modulo \(t^{N-b}\). If this residue is zero, an arc
+exists. Otherwise put \(j=\ord V\), \(H=4rq+j\).
+An arc exists exactly when \(H\ge2N\), \(j\) is even and the leading
+coefficient of \(AV\) is a square. Rejection stops exactly at \(H\).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Proof of the coordinate rule.}
+An invisible \(z\) can be set to zero with \(x=0\).
+For two visible factors with unequal orders, the leading term of the
+right-hand side is fixed by the jet. In the equal-order case it is
+fixed unless \(V=0\) in the stated window; then hold \(z\) fixed and
+choose the signed square root of \(z^n\) with the prescribed \(y\)-jet.
+This works also when \(z,y\) are units. A visible leading term of
+order \(H\) must be matched by a square of order at least \(2N\).
+Parity and the leading scalar suffice because a power-series unit
+with square constant coefficient has a square root in characteristic
+different from two.
+
+If \(y\) is invisible, \(x=y=0\) attains precision \(H=2ra\).
+When \(a\) is odd, \(x^2\) and \(zy^2\) have opposite degree parity
+and cannot cancel below \(H\); when \(na<2N\), the term \(zy^2\)
+starts above \(H\). In either case the degree-\(H\) equation requires
+a square root of \(-1\). In the remaining high regime, if \(A_0\) is
+nonsquare, the leading binary form is anisotropic, so there is no
+cancellation below \(H\). The degree-\(H\) equation then gives the stated
+norm equation. For square \(A_0\) that equation is automatically
+solvable. For sufficiency write \(Z=t^a A\) for a lift of \(z\)
+and use a solution \((u,v)\) to set
+\[
+ X=Z^r u,\qquad Y=t^{na/2} A^r v\sqrt{A_0/A}.
+\]
+These reduce to zero, and solve the equation exactly. When \(-1\)
+is square in the non-norm branch, take \(Y=0\) and \(X=\sqrt{-1}\,Z^r\).
+
+\newpage
+\section*{What the labelled periodic modules read}
+Use the periodic resolutions for \(I_1=(x,z)\) and the rank-two descent
+\(M_2\). Write \(J=\left(\begin{smallmatrix}x&-z^r\\z^r&x\end{smallmatrix}\right)\).
+The two maps for \(M_2\) are
+\[
+ \Phi=\begin{pmatrix}yI&J^{\mathsf T}\\-J&-zyI\end{pmatrix},
+ \qquad
+ \Psi=\begin{pmatrix}-zyI&-J^{\mathsf T}\\J&yI\end{pmatrix}.
+\]
+The checked labelled maps are \(f:I_1\to M_2\), \(g:M_2\to I_1\),
+and \(\tau:M_2\to M_2\), with \(gf=y\) and \(\tau^2=z\).
+All readings below are on evaluated periodic first homology. A
+division by \(t^d\) uses multiplication by \(t^d\) to identify an
+appropriate quotient with the target layer; it is not cancellation
+of a zero divisor in \(B\).
+
+\paragraph{Invisible \(y\) and unequal visible orders.}
+For invisible \(y\), the evaluated matrices are opposite invertible
+constant multiples of \(z^r\). Put \(p=\min(N,ra)\), taking \(p=N\)
+when \(z\) is invisible. The annihilator exponent on \(M_2\) is
+\(E=2p-N\). If \(E<N\), the last precision is \(N+E\); otherwise
+the module is free of rank four over \(B\), and the scalar action of
+\(\tau^2\) reads the entire \(z\)-jet. This gives the norm test.
+
+For visible \(y,z\) with \(2b<na\) and \(a+2b\ge2N\), the terms
+\(z^r,zy\) vanish in \(B\). The homology of \(M_2\) is four cyclic
+summands of length \(b\). Put \(d=N-b\). Dividing \(\tau\) by
+\(t^d\) and squaring on the quotient of length \(2b-N\) gives
+\(t^{a-2d}A\) times the identity, reading \(A\) modulo \(t^{N-a}\).
+The leading coefficient is visible even when the scalar \(z\)-action
+on the original module is zero. The other unequal-order case needs
+no leading coefficient from the diagram.
+
+\paragraph{Balanced visible orders.}
+Take \(a=2q\), \(b=nq\), \(q>0\), and write \(N=2rq+s\).
+If \(s=-e<0\), visibility gives \(0<e<q\).
+After dividing \(f,g\) by \(t^{(n-1)q-e},t^{q-e}\), their composite
+on the quotient of length \(q+e\) is \(t^{2e}U\) times the identity.
+This reads \(U\) modulo \(t^{q-e}\). The scalar \(\tau^2\) reads
+enough of \(A\) for the same window.
+
+For \(s\ge0\), let \(C_0=4rq\) and \(\delta=\ord V\) in power-series
+representatives, interpreting a zero residual as infinite order.
+First measure the annihilator exponent
+\(E=\min(b,C_0+\delta-N)\) of \(H_1(M_2)\).
+If \(E<b\), this gives the last precision \(N+E\). On the remaining
+plateau, the image exponent of \(f\) is
+\(J_0=q+\max(0,s-\delta)\). If \(J_0>q\), the last precision is
+\(C_0+q+s-J_0\). These readings do not require \(\delta\) as an input.
+
+Otherwise the divided arrows give the loop
+\[
+ \widetilde g\,\widetilde\tau\,\widetilde f
+  =\begin{pmatrix}0&-t^{-s}V\\-t^s A&0\end{pmatrix}\pmod{t^q}.
+\]
+If its depth is \(v<\min(q,s)\), the last precision is \(C_0+s+v\).
+At full depth with \(s\ge q\), \(V\) is invisible in its relevant
+window and the jet repairs. At full depth with \(s<q\), dividing
+by \(t^s\) and squaring reads the scalar \(AV/t^{2s}\)
+modulo \(t^{q-s}\). It vanishes for a repairable residual; otherwise
+its first nonzero term gives the parity and square-class test, with
+last precision \(2N\) plus its order on rejection.
+
+\paragraph{Signed controls and scope.}
+On \(D_7/\mathbb Q\) at \(N=5\), with \(x=y=0\), the choice
+\(z=2t^2\) lifts via \(X=8t^6,Y=8t^5\), whereas \(z=3t^2\) stops
+at precision 12: a primitive integer solution to the corresponding
+norm equation would force all three integers divisible by 3.
+On \(D_5/\mathbb F_5\) at \(N=5\), take \(y=t^3,z=A_0t^4\).
+The scalar \(z\) acts by zero; divided \(\tau\) distinguishes
+\(A_0=1\) (arc) from \(A_0=2\) (last precision 10).
+The pinned theorem \texttt{DFour.Odd.Edge.detector} covers these
+regimes with supplied orders. This is evaluated periodic homology,
+not a comparison with Mathlib's bundled Tor functor, and it does
+not assert recovery of the order labels or minimality of the diagram.
+\end{document}
