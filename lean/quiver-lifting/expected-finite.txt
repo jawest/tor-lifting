@@ -1,0 +1,5 @@
+F2 N=2 M=2. Loop actual, two copies, rank cap 1, joint fork, separate: 28 28 28 640 640
+F2 N=2 M=3. Loop actual, two copies, rank cap 1, joint fork, separate: 16 16 16 532 556
+F2 N=2 M=4. Loop actual, two copies, rank cap 1, joint fork, separate: 16 16 16 532 556
+F3 N=3 M=5. All 3^8 tails per path. Allowed T^3 digits of B[0]: [{0}, {1}]
+All checks passed.

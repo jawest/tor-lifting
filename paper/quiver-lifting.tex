@@ -1,0 +1,36 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Lifting quiver jets with all paths of length two zero}
+\date{}\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite quiver with rank caps on its arrows, a jet lifts if and only if every stacked vertex pair lifts and every arrow meets its determinantal lifting condition. Checking paths individually does not suffice. We give exact cutoffs and a sharp uniform arc horizon, including for loops.
+\end{abstract}
+Let \(D=k[[t]]\) for a field \(k\), and fix matrices \(A_e: D^{n_{s(e)}}\to D^{n_{t(e)}}\) modulo \(t^N\), \(N\ge1\). Impose \(A_eA_f=0\) for every composable pair and the vanishing of all size-\((r_e+1)\) minors on each arrow. A length-\(M\) lift fixes the original jet and solves these equations modulo \(t^M\); an arc solves them over \(D\). At a vertex \(v\) let \(L_v\) stack the outgoing arrows and \(R_v\) concatenate the incoming arrows.
+\begin{theorem}
+At any length \(M\ge N\), and for arcs, the joint lifting condition is equivalent to independent lifting of the equations \(L_vR_v=0\) at every vertex and independent determinantal lifting at every arrow.
+\end{theorem}
+\begin{proof}
+Choose local representatives for each stacked vertex pair, allowing the two occurrences of a loop to differ. For any arrow \(e\), let \(B_e\) be its outgoing representative and \(C_e\) its incoming representative. They have the same reduction. The common-representative lemma gives \(D_e=P_eB_e=C_eQ_e\) with that reduction. Thus \(D_eD_f=P_e(B_eC_f)Q_f=0\) at the required precision, including when \(e=f\). Given separate rank-bounded lifts \(G_e\), two further splices produce \(D'_e=P'_eD_e=D_eQ'_e=U_eG_eV_e\). The first two expressions preserve each product and the third preserves every minor condition by Cauchy--Binet.
+\end{proof}
+
+\paragraph{Exact cutoff.} Write \(\theta_v=[L_vR_v/t^N]\) modulo \(t^N\) in the quotient of the space of matrices by \(L_vU+VR_v\). The two-step criterion gives a vertex cutoff \(N+\max\{j\ge0:\theta_v\in t^j\mathrm{Ob}_v\}\) for \(\theta_v\ne0\), and infinity for zero. The arrow cutoff is the sum of the first \(r_e+1\) capped Smith orders if those pivots are all visible, and infinity otherwise. Ignore vacuous bounds. The joint cutoff is the minimum of these contributions, with infinity meaning an arc. Lean checks this reading with supplied individual Smith presentations.
+
+\begin{theorem}
+Call an arrow enabled if both endpoint dimensions and its cap are positive. Put \(h=\max(\{1\}\cup S\cup P)\), where \(P=\{2\}\) if a composable pair of enabled arrows exists (possibly the same loop), and \(P=\varnothing\) otherwise. The set \(S\) consists of \(r_e+1\) for nonvacuous bounds, omitting positive loop caps with \(2(r_e+1)>n_{s(e)}\). Then the sharp uniform deciding precision is \(1+h(N-1)\).
+\end{theorem}
+\begin{proof}
+The two-step and minor tests give the upper bound using horizons \(2N-1\) and \(1+(r_e+1)(N-1)\), respectively. An omitted positive loop cap is automatic on arcs, since an endomorphism of square zero has rank at most half the dimension. If there is no enabled path, setting disabled arrows to zero leaves no product condition. For sharpness an enabled path admits a jet with single-entry \(t^{N-1}\) maps whose product has order \(2N-2\), also for a repeated loop. For an effective minor cap use a rank-\((r_e+1)\) corner times \(t^{N-1}\) in one arrow, with all others zero. For a loop place the corner in disjoint source and target coordinates so it squares to zero. The leading product or minor cannot be altered by changing any tail. The cases \(h=1\) and \(N=1\) are immediate from \(M\ge N\).
+\end{proof}
+
+\paragraph{Why paths alone do not suffice.}
+For \(N\ge3\) take the incoming column \(B=(0,t^{N-1})^{\mathsf T}\) and outgoing rows \(A_1=(t^{N-2},0)\) and \(A_2=(t^{N-2},-t^{N-1})\). Each path admits an arc independently; on the second path change \(B_1\) to \(t^N\). With a common column the product difference has fixed leading term \(-t^{2N-2}\). The original representatives attain length \(2N-2\), and no lift attains the next length.
+
+\paragraph{A capacity warning for exact ranks.} At \(N=2\), take two incoming columns that form \(tI_2\) and an outgoing zero row. The incoming aggregate has generic rank two in every lift, so the outgoing arrow must stay zero. Prescribing rank one on each arrow is impossible even though the two maxima of individual prescribed ranks add to two.
+
+\paragraph{Lean.}
+The replay in \texttt{lean/quiver-lifting} checks gluing, the cutoff with supplied data, the sharp uniform horizon, and signed examples. This is a local two-step obstruction calculation, not a comparison with a global quiver cohomology group or derived Tor.
+\end{document}
