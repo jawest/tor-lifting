@@ -1,6 +1,6 @@
 # tor-lifting
 
-**When does a jet on $xy=z^m$ lift to a formal arc, and what can Tor see?** This project gives criteria, exact lifting cutoffs, and counterexamples on Type-A and Type-D surface singularities. Lean checks the calculations and the stated lifting results.
+**When does a jet on $xy=z^m$ lift to a formal arc, and what can Tor see?** This project gives criteria, exact lifting cutoffs, and counterexamples on Type-A, Type-D, and determinantal varieties. Lean checks the calculations and the stated lifting results.
 
 For a prescribed inclusion of rank-one ideals, the source of the induced $\operatorname{Tor}_1$ map and the image of that map each have a least annihilating power of $t$. On the stated balanced, normalized family, their two exponents detect a formal arc and give the exact maximum finite lifting precision when no arc exists. The result holds over any field. The note explains the calculation and gives examples in which either test on its own fails.
 
@@ -15,6 +15,8 @@ For split $D_4$, an [all-jet detector](lean/split-d4/D4All.lean) uses the period
 For every split $D_{2m}$ with $m\ge3$ in characteristic different from two, the [all-jet detector](lean/split-even-d/EvenComplete.lean) gives formal liftability and the exact last finite precision without an $x$-visibility flag. The [companion note](paper/split-even-d.pdf) gives the two-branch rule and a signed $D_8$ example in characteristic three. This is a periodic-homology comparison, not a bundled Mathlib Tor identification.
 
 For split $D_6$, the original paper shows how a directed triangle retains the square class lost by some two-arrow subdiagrams. This is a paper proof with [finite-field controls](checks/d6-patterns.py), not yet part of the Lean replay.
+
+For [determinantal jets](paper/determinantal-lifting.pdf), the first derived scalar extension of the universal cokernel determines the exact finite cutoff on rejection. On the determinant hypersurface, adding the submaximal-minor ideal decides whether there is an arc. The [Lean replay](lean/determinantal/replay.sh) checks the determinant hypersurface and the rank-at-most-one $2\times3$ case, given a Smith presentation. The companion also gives a paper proof for larger rank-one matrices.
 
 - Companion proof draft: [PDF](paper/tor-lifting.pdf) · [LaTeX source](paper/tor-lifting.tex)
 - [Reviewed prior-art comparison](paper/literature-review.md)
@@ -35,6 +37,7 @@ bash lean/asymmetric/replay.sh /path/to/pinned-lake-checkout
 bash lean/odd-all/replay.sh /path/to/pinned-lake-checkout
 bash lean/split-d4/replay.sh /path/to/pinned-lake-checkout
 bash lean/split-even-d/replay.sh /path/to/pinned-lake-checkout
+bash lean/determinantal/replay.sh /path/to/pinned-lake-checkout
 python3 checks/even-d-square.py
 python3 checks/d4-dispatch.py
 python3 checks/d6-patterns.py

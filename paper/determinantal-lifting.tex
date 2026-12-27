@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\coker}{\operatorname{coker}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\Large\bf Tor and exact lifting of determinantal jets}\par
+\smallskip Companion to \emph{Detecting Arc Liftability by Tor}
+\end{center}
+
+Let \(k\) be a field, \(B=k[t]/(t^N)\) with \(N>0\), and
+\(B_j=B/(t^j)\), including \(B_0=0\).
+For a matrix jet \(Y\) over \(B\), the Smith orders are capped at
+\(N\): an order of \(N\) denotes a zero pivot.
+A finite lift to precision \(M\ge N\) is a matrix over \(k[t]/(t^M)\)
+satisfying the given rank equations and reducing to \(Y\).
+An arc is such a lift over \(k[[t]]\).
+Write \(X\) for the universal matrix on the chosen rank locus, with
+coordinate ring \(R\). The probe here is \(\Tor_1^R(\coker X,B)\)
+for the jet map \(R\to B\), as a \(B\)-module.
+
+\section*{The determinant hypersurface}
+For a square \(d\times d\) matrix jet with zero determinant, let
+\(a_1\le\cdots\le a_d\) be its Smith orders and put
+\(H=\sum_i a_i\ge N\).
+
+\begin{theorem}
+The Tor module has cyclic lengths \(\ell_i=\min(a_i,H-N)\).
+With \(s=\max_i\ell_i\) and \(L=\sum_i\ell_i\), one has
+\[
+ \text{arc exists}\quad\Longleftrightarrow\quad
+ \Ann_B(\Tor_1^R(\coker X,B))=I_{d-1}(Y).
+\]
+Here \(I_{d-1}\) is the submaximal-minor ideal; equivalently, test
+\(t^s\in I_{d-1}(Y)\). On rejection the last precision is
+\(\max(L,N+s)\). If \(d\ge3\) and \(Y\) is centered at the zero
+matrix, the Tor module alone decides: accept iff \(s=N\) or
+\(s>0\) and \(L=2s\).
+\end{theorem}
+
+\paragraph{Calculation.}
+The alternating resolution is \((X,\operatorname{adj}X)\). Exactness
+over the determinant quotient follows by lifting to the polynomial
+ring and cancelling the nonzero polynomial \(\det X\) in
+\(X\operatorname{adj}X=(\det X)I\), in either order.
+After Smith reduction, coordinate \(i\) has cycles
+\(t^{N-a_i}B\) and boundaries \(t^{H-a_i}B\); their quotient has length
+\(\min(a_i,H-N)\). An invisible pivot permits an exact rank-dropping
+lift. If every pivot is visible, any lift of the Smith diagonal
+factors as \(\operatorname{diag}(t^{a_i})G\) with
+\(G\equiv I\pmod t\). Its determinant therefore has order \(H\),
+so it reaches exactly up to \(H\). The submaximal-minor ideal has
+exponent \(\min(N,H-a_d)\), equal to \(s\) exactly in the arc case.
+In the finite case either \(s=H-N\) or every cyclic length is
+unclipped, giving the displayed cutoff. If \(0<s<N\) in the arc case
+there is one invisible pivot, and the other lengths sum to \(s\).
+In the centered finite case, a unique maximal length forces the
+sum of the others to exceed \(s\); if the maximum repeats, a
+third positive length does the same. At \(s=0\) a centered jet rejects.
+
+\paragraph{Small collisions.}
+At \(N=2\), Smith profiles \((0,0,2)\) and \((0,1,1)\) both give zero
+Tor, but only the first lifts to an arc. The first positive-length
+example is \((0,1,3)\) versus \((0,2,2)\) at \(N=3\): both give
+\(B_1^2\), while the latter stops at precision four.
+
+\newpage
+\section*{Rank at most one}
+Here let \(X\) be an \(n\times m\) matrix with \(2\le n\le m\),
+and impose all \(2\times2\) minors. Write the Smith orders as
+\(a_1\le\cdots\le a_n\), padded with \(a_j=N\) for \(j>n\).
+Set \(a=a_1\), \(q=a_1+a_2-N\ge0\).
+
+\begin{theorem}
+The cyclic lengths of the universal cokernel's Tor are
+\[
+ \underbrace{q,q}_{\text{first two coordinates}},\qquad
+ a+a_j-N\quad(3\le j\le m).
+\]
+A jet has an arc iff \(a=q\). On rejection the last precision is
+\(N+q\). If \(m>n\), Tor alone suffices: its smallest
+cyclic length, after padding to \(m\) summands, is \(q\) and its
+largest is \(a\). If \(m=n\), the sole ambiguous Tor profiles are all
+\(m\) lengths equal to the same \(q\) with \(0\le q\le N-2\);
+the order of the ideal of entries repairs every collision.
+\end{theorem}
+
+\paragraph{The free segment.}
+Identify \(R\) with the Segre subring \(k[u_i v_j]\)
+of \(k[u_1,\ldots,u_n,v_1,\ldots,v_m]\). The minor relations permit
+swapping column labels between row factors, so monomials with the
+same row and column multisets agree; their images give the distinct
+monomials \(u^\alpha v^\beta\) with \(|\alpha|=|\beta|\).
+For a basis vector \(e_j\) of \(R^m\), the map \(X\) sends
+\(u^\alpha v^\beta e_j\) to \((u_i u^\alpha v^{\beta+e_j})_i\).
+In each fixed weight \((\alpha,\gamma=\beta+e_j)\) its kernel is the
+space of coefficient lists with sum zero. If distinct \(j,l\) occur
+in that weight then \(|\alpha|=|\gamma|-1\ge1\); choose \(i\) with
+\(\alpha_i>0\). The difference of the two basis elements is a sign
+times
+\[
+ u^{\alpha-e_i}v^{\gamma-e_j-e_l}
+       (X_{ij} e_l-X_{il} e_j).
+\]
+Thus the row relations generate the kernel, giving an exact
+free segment through \(X\). Its row and column transformations
+preserve the boundary module (row combinations and the alternating
+two-column expression). At the Smith diagonal the cycles in
+coordinate \(j\) are \(t^{N-a_j}B\) and the boundaries are
+\(t^{\min_{l\ne j}a_l}B\), giving the claimed lengths.
+
+\paragraph{Lifting and collisions.}
+A zero second pivot gives a rank-one lift after lifting the
+invertible Smith changes of basis. Otherwise the first two pivots
+force order \(a_1+a_2\) in their minor and the Smith representatives
+attain this precision simultaneously for every minor.
+In the square case an arc has all lengths equal to \(q=a\).
+A finite jet with the same profile exists exactly when one can
+choose \(a>q\) and set all remaining orders to \(N+q-a<N\),
+with \(a\le N+q-a\). This is equivalent to \(q\le N-2\).
+Reading the order \(a\) of the entry ideal then decides.
+In the \(2\times3\) case the lengths are \((q,q,a)\):
+the least power of \(t\) making the Tor module cyclic is \(q\),
+and the least annihilating power is \(a\).
+
+\paragraph{Formal scope.}
+The pinned Lean 4.19 replay checks Theorem~1 and the \(2\times3\)
+case of Theorem~2, given a Smith presentation, using Mathlib's
+actual first left-derived extension of scalars along the jet map.
+Existence of Smith form is an external standard input. The wider
+rank-one calculation above is a paper proof, not a claim about the
+scope of the Lean declarations or about higher rank loci.
+\end{document}
