@@ -8,6 +8,10 @@ For odd $m$, the individual periodic complexes of all the standard ideals can ag
 
 For even $m=2i$, a single middle ideal detects every jet, without a balance or visibility hypothesis. The capped entry order and the Tor annihilator exponent give the precise finite cutoff. See [the detector](lean/even/EvenComplete419.lean) and [the finite-jet comparison](lean/even/EvenJetLift419.lean).
 
+The repaired asymmetric criterion tests the endpoint with the larger pivot first. The source-only rule is valid under a strict target bound; at the boundary a smaller counterexample already occurs at length three. See [the formal and finite criteria](lean/asymmetric/AsymFinal419.lean).
+
+For split $D_6$, the paper shows how a directed triangle retains the square class lost by some two-arrow subdiagrams. This is a paper proof with [finite-field controls](checks/d6-patterns.py), not yet part of the Lean replay.
+
 - Companion proof draft: [PDF](paper/tor-lifting.pdf) · [LaTeX source](paper/tor-lifting.tex)
 - [Reviewed prior-art comparison](paper/literature-review.md)
 - [Reference sources, reading guide, and local download helper](references/README.md)
@@ -23,6 +27,8 @@ Use Lean **4.19.0** and a populated Lake checkout with Mathlib at **c44e0c8ee63c
 bash lean/replay.sh /path/to/pinned-lake-checkout
 bash lean/odd/replay.sh /path/to/pinned-lake-checkout
 bash lean/even/replay-all.sh /path/to/pinned-lake-checkout
+bash lean/asymmetric/replay.sh /path/to/pinned-lake-checkout
+python3 checks/d6-patterns.py
 python3 checks/wide-raw.py
 ```
 
