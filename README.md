@@ -12,6 +12,7 @@ A few results and examples on detecting arc liftability via Tor. Given a jet ove
 | **Odd $D_{2r+1}$**, characteristic ≠ 2 | With truncated coordinate orders supplied, the labelled diagram gives the exact lifting profile whether or not $x$ vanishes in the jet. A quadratic norm can obstruct invisible-$x$ jets, and a divided loop detects deep cancellation for visible $x$. Lean checks the comparison of all three maps with the first derived extension of scalars. | [Invisible-$x$ paper](paper/odd-d-invisible-x.pdf) · [Visible-$x$ and Tor paper](paper/odd-d-visible-tor.pdf) · [Lean replay](lean/odd-d-native/replay.sh) |
 | **Determinantal jets of every rank** | The universal cokernel’s $\mathrm{Tor}_1$ gives the exact cutoff on rejection. It decides liftability for matrices with more columns than rows; for square matrices, the order of the rank-size minor ideal resolves exactly the ambiguous cases. Appending a zero column also resolves them. | [All-rank paper](paper/determinantal-all-ranks.pdf) · [Lean replay](lean/determinantal-all-ranks/replay.sh) |
 | **Alternating (Pfaffian) jets**, any characteristic | Across two successive precisions, $\mathrm{Tor}_1$ of the universal cokernel decides liftability and gives the exact cutoff. One module suffices in odd size. In even size, a matching zero row and column repairs every single-module collision. | [Paper](paper/pfaffian-lifting.pdf) · [Lean replay](lean/pfaffian/replay.sh) |
+| **Symmetric determinantal jets**, any characteristic | Tor at two successive precisions gives the exact lifting profile. The same two-level test applies to ordinary matrices, even when one Tor module is ambiguous. Symmetry does not reduce liftability or the last finite precision. | [Paper](paper/symmetric-lifting.pdf) · [Lean replay](lean/symmetric/replay.sh) |
 
 ## Why the maps matter
 
@@ -21,7 +22,7 @@ A few results and examples on detecting arc liftability via Tor. Given a jet ove
 
 ## Formalization scope
 
-The Type-A results compute actual Mathlib $\mathrm{Tor}_1$ invariants. The Type-D detectors are computed using the first homology of explicit periodic complexes. In odd Type D, the [natural comparison](lean/odd-d-native/NDDiagram.lean) identifies both endpoints and all three labelled maps with Mathlib’s first left-derived extension of scalars. For split $D_4$, the [endpoint comparison](lean/split-d4/D4Derived.lean) identifies the three endpoints with Mathlib’s first left-derived extension of scalars in the invisible-$x$, short-product case; it does not identify the full arrow diagram. The all-rank determinantal Lean replay checks the actual universal cokernel subject to syzygy exactness and a transported Smith frame; those inputs are justified on paper. The Pfaffian replay also assumes syzygy exactness and a transported alternating congruence frame, proved in its companion. The [earlier companion](paper/determinantal-lifting.pdf) treats rank one and the determinant hypersurface separately.
+The Type-A results compute actual Mathlib $\mathrm{Tor}_1$ invariants. The Type-D detectors are computed using the first homology of explicit periodic complexes. In odd Type D, the [natural comparison](lean/odd-d-native/NDDiagram.lean) identifies both endpoints and all three labelled maps with Mathlib’s first left-derived extension of scalars. For split $D_4$, the [endpoint comparison](lean/split-d4/D4Derived.lean) identifies the three endpoints with Mathlib’s first left-derived extension of scalars in the invisible-$x$, short-product case; it does not identify the full arrow diagram. The all-rank determinantal Lean replay checks the actual universal cokernel subject to syzygy exactness and a transported Smith frame; those inputs are justified on paper. The symmetric two-level replay checks the geometric lifting comparison under supplied ordinary Smith data and two transported frames; universal syzygy exactness is proved on paper. The Pfaffian replay also assumes syzygy exactness and a transported alternating congruence frame, proved in its companion. The [earlier companion](paper/determinantal-lifting.pdf) treats rank one and the determinant hypersurface separately.
 
 Start with [*Detecting Arc Liftability by Tor*](paper/tor-lifting.pdf) ([LaTeX](paper/tor-lifting.tex)). See also the [prior-art comparison](paper/literature-review.md) and [references and reading guide](references/README.md).
 
@@ -44,6 +45,7 @@ bash lean/determinantal/replay.sh /path/to/pinned-lake-checkout
 bash lean/determinantal-all-ranks/replay.sh /path/to/pinned-lake-checkout
 python3 checks/determinantal-square-collisions.py
 bash lean/pfaffian/replay.sh /path/to/pinned-lake-checkout
+bash lean/symmetric/replay.sh /path/to/pinned-lake-checkout
 python3 checks/even-d-square.py
 python3 checks/d4-dispatch.py
 python3 checks/d6-patterns.py

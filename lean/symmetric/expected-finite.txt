@@ -1,0 +1,7 @@
+F2 N 2 size 2 diagonal [1, 1] cross [2, 2]
+F2 N 2 size 3 diagonal [1, 1, 1] cross [2, 2, 2]
+F2 N 3 size 2 diagonal [1, 1] cross [1, 1]
+F2 N 3 size 3 diagonal [1, 1, 1] cross [1, 1, 2]
+Higher corrections, all residuals exactly T^4 mod T^5 {'symmetric': 64, 'nonsymmetric': 192}
+non-diagonal under all 1536 invertible congruences
+F5 incorrect sign gives 2 rather than 0

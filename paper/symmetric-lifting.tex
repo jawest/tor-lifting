@@ -1,0 +1,131 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\coker}{\operatorname{coker}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\Large\bf Two Tor modules detect symmetric matrix lifts}\par
+\smallskip Companion to \emph{Tor and lifting on determinantal loci of every rank}
+\end{center}
+
+Let \(k\) be a field of arbitrary characteristic and \(B_N=k[t]/(t^N)\).
+For the universal symmetric \(n\times n\) matrix \(X\) on the locus of
+rank at most \(r\), \(1\le r<n\), write \(R=k[X]/I_{r+1}(X)\).
+The probe of a \(B_N\)-valued jet is the \(B_N\)-module
+\(\Tor_1^R(\coker X,B_N)\). In the ordinary case use the same probe
+with \(R\) the rectangular determinantal ring for the chosen format.
+An arc is a lift to \(k[[t]]\) satisfying the same rank equations;
+in the symmetric case its matrices must remain symmetric.
+
+\begin{theorem}
+The Tor lengths for symmetric jets are given by the ordinary
+determinantal formula for the ordered, capped Smith orders \(a_i\):
+\[
+ \ell_i=a_i+\min\left(N,\sum_{\text{\rm first }r\text{ orders excluding }i}a_j\right)-N .
+\]
+In the ordinary rectangular case with more columns than rows,
+the orders are padded by \(N\). For both families the following
+criterion uses no minor-ideal measurement. When \(N\ge2\), put
+\(L=\ell_{r+1}\) and \(P=\sum_{i\le r}\ell_i\); let \(L'\) be the
+critical length recomputed for the same jet at precision \(N-1\).
+Then an arc exists exactly when
+\[
+    L=N\quad\text{or}\quad (P<N\ \text{and}\ L'\le L).
+\]
+Otherwise the exact last attainable precision is \(\max(P+L,N+L)\).
+At \(N=1\) there is always a constant lift. The second probe is
+computed at precision \(N-1\), not obtained by reducing the first
+Tor module.
+\end{theorem}
+
+\paragraph{The universal kernel in the symmetric case.}
+The signed \(r\)-minor vectors of the ordinary presentation also
+generate the kernel over the symmetric determinantal ring.
+To see this, adjoin a generic symmetric row and column \(w\) and
+a corner \(v\). The factorization \(X=Q C Q^{\mathsf T}\), with
+\(C\) a generic symmetric \(r\times r\) matrix, embeds the quotient
+in the polynomial ring of the factor entries. Indeed the quotient
+is a domain \cite[Theorem 1.13]{Conca}, and on the top \(r\)-minor
+open the Schur complement is \(E^{\mathsf T}C^{-1}E\).
+The choice \(Q=\left(\begin{smallmatrix}I_r\\E^{\mathsf T}C^{-1}\end{smallmatrix}\right)\)
+recovers the entire localized generic matrix. The top minor is
+nonzero by the rank-\(r\) diagonal specialization.
+
+Lift a syzygy \(f\) to the polynomial ring. In the enlarged
+factorization the new row times \(f\) vanishes: full generic column
+rank of \(Q\) gives \(C Q^{\mathsf T} f=0\). By the embedding
+\(w f\) belongs to the enlarged minor ideal. Give \(w\) weight one
+and \(v\) weight two, and extract the terms of weight one.
+Minors using the new index twice have weight two, while those using
+it once give the signed \(r\)-minor vectors after expansion in \(w\).
+Terms from the old minors vanish modulo \(I_{r+1}(X)\).
+This proves exactness of the free segment without dividing by two.
+The ordinary Smith calculation in the companion then gives the
+cyclic lengths, since exterior contraction transports the evaluated
+minor-vector image under invertible row and column changes.
+
+\newpage
+\paragraph{Why symmetry costs no lifting precision.}
+Consider a symmetric jet whose \((r+1)\)-st ordinary Smith pivot
+is invisible. If \(U\) is its left Smith change, the rows past
+\(r\) of \(UY\) vanish, since right multiplication by an invertible
+matrix does not change which rows vanish. Hence the symmetric matrix
+\(UYU^{\mathsf T}\) has both rows and columns past \(r\) zero.
+Lift the leading symmetric block and the invertible \(U\) to
+\(k[[t]]\); undoing the congruence gives the desired symmetric arc.
+In the visible-pivot case the ordinary Smith minor gives an upper
+bound \(H=\sum_{i\le r+1}a_i\) on the last precision.
+
+In fact any symmetric power-series representative attains precision \(H\).
+To see this, apply lifted left and right Smith operations solely to test its
+minor ideal. Row \(i\) of the resulting matrix is divisible by \(t^{a_i}\),
+since it equals the Smith diagonal modulo \(t^N\) and \(a_i\le N\).
+Every \((r+1)\)-minor is therefore divisible by \(t^H\). The minor
+ideal is unchanged by these operations. This calculation makes no
+assumption about diagonalization by congruence, including in characteristic
+two.
+
+\paragraph{Recovering the decision from two levels.}
+Write \(A=a_{r+1}\) and \(C=\min(N,\sum_{i\le r}a_i)\).
+With \(H=\sum_{i\le r+1} a_i\), the first \(r+1\) lengths are
+\(\min(a_i,H-N)\); in particular \(L=A+C-N\).
+On truncation the orders are capped at \(N-1\), so
+\[
+ L'=\min(N-1,A)+\min(N-1,C)-(N-1).
+\]
+Thus \(L'>L\) iff both \(A,C<N\). If \(C=N\), then \(H-N\ge A\)
+and \(P=\sum_{i\le r}a_i\ge N\); if \(C<N\) then \(P\le C<N\).
+These observations recover the criterion \(A=N\) without reading
+\(C\) directly. When \(A<N\), the length formula also gives
+\(H=\max(P+L,N+L)\), as in the ordinary companion.
+
+\paragraph{A characteristic-two control.}
+For \(r=1,N=3\) over \(\mathbb F_2\), compare
+\(\left(\begin{smallmatrix}t&0\\0&0\end{smallmatrix}\right)\) and
+\(\left(\begin{smallmatrix}0&t^2\\t^2&0\end{smallmatrix}\right)\).
+Both give lengths \((1,1)\). At precision two the former still gives
+\((1,1)\), while the latter gives \((2,2)\); their outcomes are an arc
+and last precision four, respectively. Appending a matching zero
+row and column adds length one or two, respectively, so a single
+larger symmetric probe also distinguishes this pair.
+
+\paragraph{Checked scope.}
+Lean uses the actual universal cokernels and Mathlib's first
+left-derived extension of scalars at both precisions.
+The universal kernel exactness and the two transported free-segment
+Smith frames remain explicit inputs. The geometric lifting
+comparison under ordinary Smith data and the characteristic-two
+regression are checked in Lean. The separate raw calculation checks
+the example under all invertible binary congruences and enumerates
+the possible corrections through precision five.
+
+\begin{thebibliography}{9}
+\bibitem{Conca} A.~Conca, \emph{Symmetric ladders},
+Nagoya Math.\ J.\ 136 (1994), 35--56.
+\href{https://doi.org/10.1017/S0027763000024958}{DOI:10.1017/S0027763000024958}.
+\end{thebibliography}
+\end{document}
