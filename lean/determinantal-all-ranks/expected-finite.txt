@@ -1,0 +1,5 @@
+4x4 [0, 1, 3, 3] dim ker 7 dim im 4 T-filtration [3, 0, 0, 0] lengths [0, 1, 1, 1] bad plus signs 9 of 24
+4x4 [0, 2, 2, 2] dim ker 6 dim im 3 T-filtration [3, 0, 0, 0] lengths [0, 1, 1, 1] bad plus signs 22 of 24
+4x5 [0, 1, 3, 3] dim ker 10 dim im 6 T-filtration [4, 0, 0, 0] lengths [0, 1, 1, 1, 1] bad plus signs 18 of 60
+4x5 [0, 2, 2, 2] dim ker 9 dim im 4 T-filtration [5, 1, 0, 0] lengths [0, 1, 1, 1, 2] bad plus signs 55 of 60
+Leading degree 4 survives every T^3 entry correction.
