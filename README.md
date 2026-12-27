@@ -6,7 +6,7 @@ For a prescribed inclusion of rank-one ideals, the source of the induced $\opera
 
 For odd $m$, the individual periodic complexes of all the standard ideals can agree for two jets while the central inclusion-induced Tor map distinguishes their lifting outcomes. The [odd Type-A theorem](lean/odd/SeriesActual419.lean) computes the actual Mathlib Tor exponents. The all-ideal comparison and precise lifting cutoff are in [SeriesAll419](lean/odd/SeriesAll419.lean) and [SeriesLift419](lean/odd/SeriesLift419.lean).
 
-For even $m=2i$, a single middle ideal detects every jet, without a balance or visibility hypothesis. The capped entry order and the Tor annihilator exponent give the precise finite cutoff. See [the detector](lean/even/EvenComplete419.lean) and [the finite-jet comparison](lean/even/EvenJetLift419.lean).
+For even $m=2i$, the middle ideal’s Tor group and capped entry order give the [exact lifting profile](lean/even/EvenComplete419.lean). For odd $m=2i+1$, the central Tor arrow and smaller outer-coordinate order give an [all-jet criterion](lean/odd-all/UnivAll419.lean) without separately measuring the order of $z$. Both hold over any field, with no balance or visibility assumption.
 
 The repaired asymmetric criterion tests the endpoint with the larger pivot first. The source-only rule is valid under a strict target bound; at the boundary a smaller counterexample already occurs at length three. See [the formal and finite criteria](lean/asymmetric/AsymFinal419.lean).
 
@@ -28,10 +28,12 @@ bash lean/replay.sh /path/to/pinned-lake-checkout
 bash lean/odd/replay.sh /path/to/pinned-lake-checkout
 bash lean/even/replay-all.sh /path/to/pinned-lake-checkout
 bash lean/asymmetric/replay.sh /path/to/pinned-lake-checkout
+bash lean/odd-all/replay.sh /path/to/pinned-lake-checkout
 python3 checks/d6-patterns.py
+python3 checks/odd-all-f2.py
 python3 checks/wide-raw.py
 ```
 
 The replay uses a temporary output directory. It preserves the toolchain pin and checks the named axiom reports against the expected results. Numeric controls are independent tests, not substitutes for the formal proof.
 
-This is work in progress, not a general classification of Type-A jets or a claim of publication priority. The manuscript is a reviewed, condensed revision of a Gemini-assisted draft.
+This is work in progress. The Type-A results concern pointwise formal and finite liftability; they do not classify components of jet schemes or establish publication priority. The manuscript is a reviewed, condensed revision of a Gemini-assisted draft.

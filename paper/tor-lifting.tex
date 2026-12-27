@@ -1,7 +1,7 @@
 \documentclass[10pt,leqno]{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 % Compact single-column layout; keep the mathematics and labels unchanged.
-\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.67in,headsep=0.18in]{geometry}
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.62in,headsep=0.18in]{geometry}
 \usepackage{microtype}
 \linespread{0.96}
 \setlength{\intextsep}{6pt plus 2pt minus 2pt}
@@ -37,20 +37,15 @@ Criteria and Counterexamples in Types $A$ and Split $D_6$}
 
 \begin{document}
 \begin{abstract}
-On a specified family of balanced jets of the hypersurface $xy=z^m$ over
-an arbitrary field, formal arc liftability is detected by two
-$t$-annihilator tests on the $\Tor_1$ map induced by an inclusion of
-rank-one reflexive ideals. The source group and the image of the map
-supply different information. We compute the precise finite lifting
-cutoff from the same data and exhibit two length-six jets showing the
-distinct roles of the two tests. For odd exponents we also construct jets with
-isomorphic individual periodic complexes but different inclusion-induced
-Tor maps and lifting outcomes. For even exponents, a single middle ideal
-detects the full lifting profile of every jet. We also give a corrected
-asymmetric criterion and identify where a single endpoint suffices. These are pointwise calculations, not
-a claim about arbitrary odd Type-$A$ jets or a priority claim.
-For split $D_6$, a directed triangle recovers a square class that
-some two-arrow diagrams cannot see.
+We give pointwise criteria for formal arc liftability on \(xy=z^m\)
+over any field, including exact finite cutoffs. For even exponents,
+the Tor group of the middle ideal and its entry content suffice.
+For odd exponents, the central inclusion-induced Tor arrow and
+the smaller outer-coordinate order suffice. We exhibit jets
+with isomorphic individual periodic complexes but distinct arrows,
+and explain why a tempting asymmetric test fails at the boundary.
+On split \(D_6\), a directed triangle recovers the square class
+missed by some two-arrow diagrams.
 \end{abstract}
 \maketitle
 
@@ -438,6 +433,68 @@ over \(\mathbf F_2[t]/t^3\) on \(xy=z^4\), the jet
 \((L_s,L_t,Q)=(1,1,1)\), \(r=1\), and last precision \(4\).
 The source and image alone pass, but the larger target pivot is \(2\).
 
+\section{One test for every jet with odd exponent}
+
+\begin{theorem}\label{thm:odd-all}
+Let \(k\) be any field, \(i,N\ge1\), and let \((x,y,z)\) be an
+\(N\)-jet on \(xy=z^{2i+1}\). Use the central inclusion
+\(I_{i+1}\hookrightarrow I_i\), and let \(L,Q\) be the source
+and image Tor exponents. Put \(u=\min(N,\operatorname{ord}_t x,
+\operatorname{ord}_t y)\), with zero of infinite order.
+A formal arc exists exactly when \(Q+u\le2L\).
+Otherwise the last finite precision is \(N+2L-Q\).
+No order of \(z\) needs to be supplied.
+\end{theorem}
+
+\begin{proof}
+Use power-series representatives and set \(Z=z,\ A=Z^i\),
+\(F=xy-A^2 Z,\ h=\operatorname{ord}_t F\), and \(a=\operatorname{ord}_t A\).
+We prove \(2L-Q=\min(u,h-N)\). If \(u\le a\) and \(u<N\),
+pivot on an outer coordinate. For example if \(x\) attains \(u\), write
+\(A=x B_0\), \(E=y-AZB_0\). In source and target replace the first
+coordinate \(v\) by \(v+B_0w\) and \(v+ZB_0w\), respectively,
+leaving the second coordinate \(w\) fixed. In these frames both
+cycle groups are \(\operatorname{Ann}(x)\oplus\operatorname{Ann}(E)\)
+and both boundary groups are \((E)\oplus(x)\). The inclusion
+is \(\operatorname{diag}(Z,1)\). Each quotient summand has exponent
+\(\min(u,h-N)\), since \(F=xE\), and the identity on the second
+summand gives \(Q=L\). If \(y\) is the pivot, the shears instead
+replace \(w\) by \(w+ZB_0v\) and \(w+B_0v\), with \(A=yB_0\);
+the same conclusion follows with the factors interchanged.
+If \(u=N\le a\), both differentials vanish,
+\(Q=L=N\), and \(h\ge2N\).
+
+If \(a<u\), write \(x=AX,\ y=AY\), and set
+\(d=\operatorname{ord}_t(Z-XY)\) and \(\beta=\min(N,a+d)\).
+The source and target shears from the asymmetric calculation
+give source cycles \((t^{N-\beta})\oplus(t^{N-a})\) and
+target boundaries \((t^\beta)\oplus(t^a)\).
+The source exponent is \(L=a+\beta-N\), and the arrow matrix is
+\(\left(\begin{smallmatrix}Z-XY&Y\\-X&1\end{smallmatrix}\right)\).
+If \(\beta<N\), the first cycle generator maps in the target's
+first coordinate to an element of order \(N-a\), giving \(Q=L\).
+If \(\beta=N\), the two cycle generators give
+\(Q=\max(0,N-d,2a-u)\); the second coordinates require no
+larger exponent because \(u\le N\).
+In this case \(u\le2a\): otherwise \(XY\) has order greater than
+\(2a\), whereas \(Z\) has order at most \(a\), so \(a+d\le2a<N\),
+a contradiction. With \(h=2a+d\) this proves the identity.
+
+Finally, if \(2a\ge u\), any correction modulo \(t^N\) changes
+\(F\) only from order \(N+u\). When \(h\ge N+u\), hold \(z\) and
+a smaller-order outer coordinate fixed and solve for the other
+by division. If both outer coordinates are zero in the jet,
+take \(x=t^N,\ y=z^{2i+1}/t^N\).
+If \(2a<u\), the leading term of \(z^{2i+1}\) occurs at
+\(2a+\operatorname{ord}_t Z<2u\), and cannot be changed:
+\(Z\) is visible and its corrections begin at order \(N+2a\).
+This gives exact last precision \(h\) in that case as well.
+\end{proof}
+
+For instance, on \(xy=z^3\) at length two, \((0,t,t)\) and
+\((0,0,t)\) each have \(L=Q=1\). Their outer contents \(1,2\)
+distinguish a formal arc from a jet that stops at precision three.
+
 \section{The square class carried by the split \texorpdfstring{\(D_6\)}{D6} triangle}
 
 This section is a reviewed, corrected version of a Gemini-assisted
@@ -530,11 +587,9 @@ Three arrows are necessary over \(\mathbf Q,\mathbf R\) and every
 finite field of odd order other than \(\mathbf F_3,\mathbf F_5\).
 \end{itemize}
 
-For the last assertion, holding \(c_1=1\) fixed gives the conic
-\(s^2=c_2(c_2+2)\), which has square and nonsquare outcomes
-over every finite field of odd size at least \(5\): of the
-nonzero values away from the two roots, \((q-3)/2\) are squares
-and \((q-1)/2\) are nonsquares, counted by the inputs \(c_2\).
+Fixing \(c_1=1\), the conic \(s^2=c_2(c_2+2)\) gives
+\((q-3)/2\) square and \((q-1)/2\) nonsquare cases among the \(q-2\)
+nonroot inputs \(c_2\) over an odd finite field of size \(q\ge5\).
 Over \(\mathbf Q,\mathbf R\) take \(c_2=2/3\) or \(1\).
 For the other two opposite pairs, negating \(z\) preserves both
 \(f_2,f_3\) but reverses the square class when \(-1\) is a nonsquare.
@@ -570,8 +625,7 @@ matrix factorizations, not the derived jet functor. Related work includes
 binomial approximation~\cite{rond}, jet components of toric surfaces and
 rational double points~\cite{mourtada,dfw}, and differential invariant
 factors~\cite{dfd}. For related matrix and derived-jet settings see
-\cite{docampo,dmow,st}. The separate literature report records the scope
-of the comparison; we do not claim priority.
+\cite{docampo,dmow,st}. The literature report records the comparison; no priority claim is made.
 
 \begin{thebibliography}{9}
 \bibitem{rond} G. Rond, \href{https://arxiv.org/abs/1301.2418}{\emph{Bornes effectives des fonctions
