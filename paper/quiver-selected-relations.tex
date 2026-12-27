@@ -1,0 +1,44 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Lifting quiver jets with selected length-two relations}
+\author{}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+A complete-bipartite condition on the graph of selected relations reduces lifting to the square-zero case. For loopless quivers the condition is also necessary for the uniform \(2N-1\) horizon without rank caps. The three-edge missing corner has sharp horizon \(3N-2\), even though both of its maximal stars can lift independently.
+\end{abstract}
+Let \(D=k[[t]]\) over a field of any characteristic. Fix a finite quiver and require \(A_iA_j=0\) for selected composable pairs \(iRj\). The matrices of a jet are specified modulo \(t^N\), \(N\ge1\). At a vertex form a bipartite graph of outgoing and incoming arrow occurrences, with edge \(iRj\); the two occurrences of a loop are distinct. Say the pattern is rectangular if every nonisolated component is complete bipartite.
+\begin{theorem}
+For a rectangular pattern, split each vertex into the components of its role graph. The exact lifting test is the square-zero test on this split quiver: stack the outgoing and incoming arrows separately at each component, and independently test each arrow's minors if rank caps are imposed. The least uniform deciding precision is \(1+h(N-1)\), with \(h\) the maximum of \(1\), \(2\) if an enabled selected path exists, and the effective minor sizes \(r_i+1\). An arrow is enabled if its cap and both endpoint dimensions are positive. A bound is effective if it is nonvacuous, except that a positive cap on a loop is omitted when its square is selected and \(2(r_i+1)>n_{s(i)}\).
+\end{theorem}
+\begin{proof}
+Give each role component, including isolated occurrences, its own copy of the original vertex space. Keep each arrow once, with endpoints given by its two roles. Rectangularity makes the pairs composable in this new quiver exactly the selected pairs. Thus the sharp horizon, exact cutoff as a minimum of stacked vertex and minor cutoffs, and the exact generic-rank criterion all follow from the square-zero results. In particular the aggregate rank budgets are per component, not per original vertex. A loop becomes a loop after the split exactly when its self-product was selected.
+\end{proof}
+For arbitrary patterns, splitting by components no longer preserves the equations. One can still use separate role representatives \(O_i,I_i\), each shared across all relations in its role: the common-representative lemma gives \(D_i=P_iO_i=I_iQ_i\), so \(D_iD_j=P_i(O_iI_j)Q_j\). A second splice adds independent minor constraints. The difficulty is satisfying overlapping requirements on a \emph{single} role representative.
+
+\begin{theorem}[The missing corner]
+For conformable matrices with equations \(FU=GU=FV=0\), the sharp dimension-independent deciding precision is \(3N-2\). Both maximal stars can lift to arcs even when the whole jet does not.
+\end{theorem}
+\begin{proof}
+Use asymmetric pivot repair with a fixed kernel: if \(AB\) vanishes modulo \(t^{p+q-1}\) and \(AZ=0\) exactly, one can repair \(A,B\) modulo \(t^p,t^q\), respectively, to make their product zero while still killing \(Z\). In the row-pivot induction, a selected pivot of order \(d<p\) divides its row, and the normalized row still kills \(Z\) by cancellation. Row eliminations preserve that equation; the pivot costs \(d\) digits of precision in the corresponding correction to \(B\). This is the anchored version of two-step repair checked in Lean.
+
+Apply it first to \([F;G],U\), with \(p=2N-1,\ q=N\) and zero anchor. The corrected \(f,g,u\) satisfy \(fu=gu=0\) and \(fV\equiv0\bmod t^{2N-1}\). Apply the repair to \(f,V\) with \(p=q=N\), anchoring the exact kernel vector or matrix \(u\).
+
+For sharpness, take two rows and two columns through \(D^2\). For \(a,b,c<N\) with \(a+c,b+c\ge N\), use
+\[
+ F=(t^a,0),\quad G=(1,-t^c),\quad U=(0,t^b)^{\mathsf T},\quad V=(0,1)^{\mathsf T}.
+\]
+The \(F\)-star is already exact. The \(U\)-star lifts by changing \(F\) to \((t^a,-t^{a+c})\) and \(U\) to \((t^{b+c},t^b)^{\mathsf T}\). Changing only \(U\) gives a common lift to length \(a+b+c\). For any representatives of these four arrows,
+\[
+ f_0u_1(gv)=f_0v_1(gu)+g_0u_1(fv)-g_0v_1(fu).
+\]
+The left side has exact order \(a+b+c\), fixed by the jet, so no higher length is possible. Set \(a=b=c=N-1\) for \(N\ge2\); for \(N=1\) the upper bound already equals \(N\).
+\end{proof}
+
+\paragraph{Loopless dichotomy.}
+Every nonrectangular role component contains an induced missing corner: take two rows with a shared neighbor and an unequal neighbor set. In a loopless quiver the two outgoing and two incoming labels at that vertex are four distinct arrows. Put the example into these arrows, padding with zeros at dimension-two endpoints, and put all other arrows zero. Any extra relations among the four arrows at other vertices compose in reverse order there. The example can be arranged with each outgoing image in the first coordinate and each incoming column factoring through the second coordinate of its source, so reverse products vanish in the exhibited lift. For any lifted matrices, the \((1,2)\) entries of the three selected products are precisely the scalar products of those first rows with those second columns. The same identity therefore excludes every higher lift even if the unused rows and columns are changed. The formal embedding is \texttt{Selected.dichotomy}. Thus the \(2N-1\) horizon is uniform over dimensions for loopless, uncapped patterns exactly when the role graph is rectangular (for \(N\ge2\)). Necessity with arbitrary loops is not asserted.
+
+\paragraph{Lean.}
+See \texttt{Selected.roles}, \texttt{Selected.horizon}, \texttt{Selected.ranks}, \texttt{Selected.corner\_limit}, and \texttt{Selected.dichotomy}. The numerical cutoff uses supplied Smith data; the sharp horizon does not. The replay includes signed controls and independent finite-field enumeration.
+\end{document}

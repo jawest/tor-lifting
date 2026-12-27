@@ -72,3 +72,12 @@ done
 diff -u "$here/expected-exact-rank-axioms.txt" QRAudit.log
 python3 -B "$repo/checks/quiver-exact-ranks.py" >exact-rank-finite.log
 diff -u "$here/expected-exact-rank-finite.txt" exact-rank-finite.log
+
+# Check the selected-relation theorem and the anchored missing-corner repair.
+for m in BIShape BISelect BIRoles BIAnchor BICorner BIBarrier BISharp BIFlat BIInduced BIClass BIRank BIAudit; do
+  cp "$here/$m.lean" "$scratch/"
+  "$lean" -j1 -DElab.async=false -DwarningAsError=true -o "$m.olean" "$m.lean" >"$m.log"
+done
+diff -u "$here/expected-selected-axioms.txt" BIAudit.log
+python3 -B "$repo/checks/quiver-selected-relations.py" >selected-finite.log
+diff -u "$here/expected-selected-finite.txt" selected-finite.log

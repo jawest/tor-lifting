@@ -1,0 +1,1957 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ResearchLink}{HTML}{194778}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\ann}{ann}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Pf}{Pf}
+\setlength{\parskip}{2.5pt}
+\title{Arc lifting: Tor detectors, rank conditions, and quiver relations}
+\author{}
+\date{}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\renewcommand{\labelitemii}{\ensuremath{-}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a jet over \(k[t]/(t^N)\), when can it lift to an arc, and if not, how many more coefficients can be lifted? We give criteria and counterexamples for surface singularities of types \(A\) and \(D\), ordinary, symmetric and alternating rank loci, and complexes and quivers. Three kinds of information enter: genuine derived functors where these have been identified, labelled homology of explicit periodic resolutions, and direct obstruction quotients. The distinctions matter: an unlabelled module can fail to distinguish a lift from a nonlift, and separate local lifts may fail to assemble.
+\end{abstract}
+\small
+\setcounter{tocdepth}{1}
+\tableofcontents
+\normalsize
+\section*{How to read this paper}
+The cutoff is the largest attainable modulus exponent, with infinity for an arc when the criterion identifies the two. An order is capped at the jet length except when a series order is explicitly used. A local coordinate theorem is not a statement about the derived jet functor. We identify the periodic-to-derived comparison where available; in particular the odd-\(D\) comparison is with the first left-derived extension of scalars. The direct quiver obstruction quotient is not being identified with a derived functor.
+
+Part I shows when a labelled map or a divided square-class reading carries information lost from individual modules. Part II uses Smith data to distinguish actual Tor detection from square collisions and explains when consecutive precisions suffice. Part III moves from single matrices to simultaneous products: curvature gives the unrestricted complex obstruction, certain arrow ranks can be trimmed without disturbing neighboring products, and a missing relation in a quiver can increase the uniform horizon.
+
+The repository retains the original notes and Lean replay entry points so that each argument can be traced to its checked packet. The original notes are archival sources, not further papers to read in order.
+\clearpage
+\part{Surface singularities}
+
+% Source: paper/tor-lifting.tex
+\section{Type A and the first split-even Tor diagram}\label{sec:surface-type-a}
+\subsection{Statement}
+Let $k$ be any field. Take integers $j,d\ge1$ and $1\le g\le2j$, and set
+\[
+m=2j+g,\quad q=2d,\quad a=qj,\quad s=dg,\quad
+b=a+s,\quad r=a-s,\quad N=b+e,
+\qquad 1\le e\le b.
+\]
+In particular $qm=2b$, $q\le b$, $r\ge0$, and $N\le2b$.
+Put $R=k[x,y,z]/(xy-z^m)$ and $B=k[t]/(t^N)$. Given $U,V\in B$, let
+$\varphi:R\to B$ send $x,y,z$ to $t^bU,t^bV,t^q$ respectively.
+It is a $k$-algebra map, since $t^{2b}=0$ in $B$. No unit assumption is
+made on $U,V$. Let $I_i=(x,z^i)\subset R$ and write
+\[
+f:\Tor_1^R(I_{j+g},B)\longrightarrow\Tor_1^R(I_j,B)
+\]
+for the map induced by inclusion. Denote by $L$ the least exponent
+annihilating the source, and by $Q$ the least exponent annihilating
+$\im f$. An exponent is zero for the zero module.
+
+\begin{theorem}\label{thm:main}
+The jet $\varphi$ is the reduction of a $k$-algebra map $R\to k[[t]]$
+if and only if $L=a$ and $Q\le r$. Equivalently, $t^{a-1}$ does not kill
+the source and $t^r$ kills the image. These conditions are also equivalent
+to $t^e\mid UV-1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:finite}
+For $M\ge N$, ask whether $\varphi$ lifts to a $k$-algebra map
+$R\to k[t]/(t^M)$. If $L<a$, the greatest possible $M$ is $N+L$.
+If $L=a$ and $Q>r$, it is $N+2a-Q$. If $L=a$ and $Q\le r$, there is a
+formal arc. In particular, the two exponents recover the whole finite
+lifting profile on this family.
+\end{theorem}
+
+\begin{figure}[!ht]
+\setlength{\abovecaptionskip}{3pt}
+\centering
+\begingroup
+\small\setlength{\unitlength}{1pt}\setlength{\fboxsep}{3pt}
+\newcommand{\testnode}[2]{\colorbox{ResearchLink!10}{\makebox[#1][c]{\strut #2}}}
+\newcommand{\resultnode}[3]{\fcolorbox{#1!55}{#1!6}{\makebox[#2][c]{\strut #3}}}
+\begin{picture}(420,66)
+% First branch: test the source. Second branch: test the image only at L=a.
+{\color{ResearchLink!88}
+\put(166,54){\line(0,-1){6}}
+\put(72,48){\line(1,0){205}}
+\put(72,48){\vector(0,-1){33}}
+\put(277,48){\vector(0,-1){6}}
+\put(277,28){\line(0,-1){6}}
+\put(204,22){\line(1,0){145}}
+\put(204,22){\vector(0,-1){7}}
+\put(349,22){\vector(0,-1){7}}
+}
+\put(166,60){\makebox(0,0){\testnode{115pt}{Test source exponent \(L\)}}}
+\put(61,39){\makebox(0,0)[r]{\(L<a\)}}
+\put(289,49){\makebox(0,0)[l]{\(L=a\)}}
+\put(277,35){\makebox(0,0){\testnode{113pt}{Test image exponent \(Q\)}}}
+\put(195,21){\makebox(0,0)[r]{\(Q>r\)}}
+\put(358,21){\makebox(0,0)[l]{\(Q\le r\)}}
+\put(72,7){\makebox(0,0){\resultnode{black}{119pt}{Last precision \(N+L\)}}}
+\put(204,7){\makebox(0,0){\resultnode{black}{119pt}{Last precision \(N+2a-Q\)}}}
+\put(349,7){\makebox(0,0){\resultnode{ResearchLink}{104pt}{Formal arc exists}}}
+\end{picture}
+\endgroup
+\caption{From the two Tor exponents to the lifting profile of a balanced jet.}
+\label{fig:tor-decision}
+\end{figure}
+
+\subsection{The coordinate calculation}
+Work with representatives of $U,V$ in $k[[t]]$.
+Changing the representatives of $x,y,z$ by multiples of $t^N$ changes
+$xy-z^m$ by a multiple of $t^{N+b}$. Indeed the cross terms for $xy$
+have order at least $N+b$, and those for $z^m$ have order at least
+$(m-1)q+N=2b-q+N\ge N+b$.
+With $\Delta=UV-1$ the residual for the displayed representatives is
+$t^{2b}\Delta$. Therefore, if $\nu=\operatorname{ord}_t\Delta<e$, the
+last possible precision is $2b+\nu$: the displayed representatives
+attain it, and changes modulo $t^N$ cannot affect its leading coefficient.
+If $t^e\mid\Delta$, then $U$ is a unit in $k[[t]]$, and
+$(t^bU,t^bU^{-1},t^q)$ is an exact lift. Both statements depend only on
+$U,V$ modulo $t^e$.
+
+\subsection{A signed computation of the Tor diagram}\label{sub:signed-tor-diagram}
+The row $(x,z^i)$ augments the periodic resolution with alternating
+matrices
+\[
+ A_i=\begin{pmatrix}-z^i&-y\\ x&z^{m-i}\end{pmatrix},
+ \qquad C_i=\adj(A_i).
+\]
+For exactness in positive degrees, work first over $k[x,y,z]$, where
+$A_i C_i=C_i A_i=(xy-z^m)1$. If $A_i v=(xy-z^m)w$, multiplying by
+$C_i$ and cancelling $xy-z^m$ gives $v=C_iw$; the other degree is
+identical with the roles reversed. Exactness at the augmentation follows
+as well: if $xu+z^iv=(xy-z^m)w$, then
+$x(u-yw)+z^i(v+z^{m-i}w)=0$. Coprimality of $x$ and $z^i$ expresses
+$(u,v)$ as a combination of the two columns.
+The chain lift of the inclusion uses $\diag(1,z^g)$ in even degrees
+and $\diag(z^g,1)$ in odd degrees. The identities follow by multiplying
+with $A_i$ and $C_i$, respectively. Thus after evaluation in $B$, the
+map on degree-one cycles is $(u,v)\mapsto(t^{2s}u,v)$.
+
+Put $h=a+2s$, $D=t^h\Delta$, and $\beta=\operatorname{ord}_t(D)$
+with $\beta=N$ when $D=0$. The ideal of elements divisible by
+$t^i$ in $B$ is written $(t^i)$. In the source, the evaluated relation
+matrix and boundary matrix are
+\[
+ \begin{pmatrix}-t^h&-Vt^b\\Ut^b&t^a\end{pmatrix},
+ \qquad
+ \begin{pmatrix}t^a&Vt^b\\-Ut^b&-t^h\end{pmatrix}.
+\]
+Use the invertible shear $(u,v)\mapsto(u,w=v+Ut^s u)$.
+The equations for a cycle become $Du=0$ and $t^a w=0$.
+The boundaries become exactly $(t^a)\oplus(t^\beta)$ in the sheared
+variables: the first coordinate is $t^a(p+Vt^s q)$ and the second
+is $Dq$. Since $h\ge N-a$, we have $\beta\ge N-a$.
+Writing $\alpha=N-\beta$, the Tor group is consequently
+\[
+ ((t^\alpha)/(t^a))\oplus((t^{N-a})/(t^\beta)).
+\]
+Both summands have length $a-\alpha$, so $L=a-(N-\beta)$ and $L=a$
+exactly when $D=0$.
+
+Now suppose $D=0$. Source cycles are precisely
+$(u,-Ut^s u+t^{N-a}z)$ for $u,z\in B$. In the target, the boundary
+matrix is
+$\left(\begin{smallmatrix}t^h&Vt^b\\-Ut^b&-t^a\end{smallmatrix}\right)$.
+Under $(p,q)\mapsto(p+Vt^s q,q)$ its image is
+$ (0)\oplus(t^a)$, since the new first coordinate of every boundary
+equals $-D$ times the first input. For $i\ge0$, apply $t^{r+i}$ to
+the image of a general source cycle. Its sheared target first
+coordinate is
+\[
+ -t^{b+i}\Delta u+Vt^{N+i}z=-t^{b+i}\Delta u,
+\]
+and its second coordinate belongs to $(t^a)$: the two terms have
+orders at least $r+i+s=a+i$ and $r+i+N-a=a+e+i$.
+Taking $u=1,z=0$ shows necessity as well as sufficiency, so
+\begin{equation}\label{eq:plateau}
+ Q\le r+i\quad\Longleftrightarrow\quad t^{b+i}\Delta=0.
+\end{equation}
+For $i=0$ this is equivalent to $t^e\mid\Delta$. Such divisibility
+forces $D=0$ even before imposing the source test, proving
+Theorem~\ref{thm:main}.
+
+If $D\ne0$, then $\nu=\beta-h<e$ and
+$2b+\nu=a+\beta=N+L$. If $D=0$ but $t^e\nmid\Delta$, then $\nu<e$,
+and \eqref{eq:plateau} says $Q=r+e-\nu$. Hence
+$2b+\nu=N+2a-Q$. This proves Theorem~\ref{thm:finite}.
+
+\begin{example}
+Set $j=d=g=1$, $e=3$, so $m=3$, $N=6$, $a=2$ and $r=1$.
+The jet $(t^3,t^3,t^2)$ lifts. For $(t^3,t^3+t^4,t^2)$ the source
+exponent drops to $1$, hence $t$ kills its image too, but it does not
+lift past precision $7$. For $(t^3,t^3+t^5,t^2)$ the source exponent is
+again $2$, but the image exponent is $2$, so the second test fails
+and its last precision is $8$. An image-only test misses the first
+obstruction, and a source-only test misses the second.
+\end{example}
+
+\begin{example}[A failed asymmetric two-ideal criterion]\label{ex:asymmetric}
+For an inclusion $I_j\hookrightarrow I_i$ with $i\le m/2\le j$,
+one might replace the two equal pivots in the balanced calculation by
+$a_{\rm tgt}=i\operatorname{ord}_t z$ and
+$a_{\rm src}=(m-j)\operatorname{ord}_t z$. A plausible guess is that
+full source exponent $L=a_{\rm src}$ and image exponent
+$Q\le a_{\rm tgt}+a_{\rm src}-u$, where
+$u=\min(\operatorname{ord}_t x,\operatorname{ord}_t y)$, still suffice
+for a lift. This recovers the balanced thresholds when
+$a_{\rm tgt}=a_{\rm src}=a$ and $u=b$, but fails even with $Q>0$.
+
+Over $\mathbf F_5$, take $m=5$, $N=4$ and
+$(x,y,z)=(t^2,2t^3,t)$, and test $I_4\hookrightarrow I_2$.
+Here $(a_{\rm tgt},a_{\rm src},u)=(2,1,2)$.
+In the evaluated source resolution the cycles are
+$(p,-tp+t^3w)$ with $p,w\in B$; the boundaries are
+$B(t,-t^2)$. Thus the source has exponent $1$ and is generated by
+the classes of $(1,-t)$ and $(0,t^3)$. The target cycles are
+$(t^2)\oplus(t)$, and the target boundaries are
+$(t^3)\oplus(t^2)$. Under the odd-degree inclusion lift
+$\diag(t^2,1)$ the two source classes map to $(t^2,-t)$ and zero.
+The first class is nonzero and killed by $t$, so $L=Q=1$ and both
+proposed tests pass. The target exponent is only $1$, not $2$.
+
+Nevertheless $xy-z^5=t^5$ for the displayed representatives.
+Changes divisible by $t^4$ affect $xy$ only from order $6$ and
+$z^5$ only from order $8$. The jet therefore lifts to precision $5$
+but not to precision $6$, let alone to an arc. The smaller source pivot
+has already reached its full exponent while the larger target pivot
+still registers the defect.
+\end{example}
+
+\subsection{Why the arrows matter in odd Type A}
+For every odd \(m\ge3\) and every field, the individual periodic
+complexes can agree for every standard ideal even though the
+inclusion-induced Tor maps see different lifting behaviour.
+
+\begin{theorem}\label{thm:odd}
+Let \(m=2i+1\), \(s=ic\), \(i,c\ge1\), and take
+\(s<u\le b<d<N\), \(u+b=mc\). Compare the triples
+\[
+ (t^u,t^b,t^c), \qquad (t^u,t^b+t^d,t^c)
+\]
+over \(B=k[t]/(t^N)\). If \(u+d\ge N+s\), the individual specialised
+periodic complexes for \(I_j\), \(0\le j\le m\), are isomorphic for
+the two jets. This bound is sharp for agreement of the central
+complex, among parameters for which both triples are jets.
+For \(I_{i+1}\hookrightarrow I_i\) both source Tor exponents are \(s\),
+but the image exponents are \(2s-u\) and \(2s-u+N-d\), respectively.
+The first jet lifts to a formal arc; the second has last precision
+\(u+d\).
+\end{theorem}
+
+\begin{proof}
+Set \(\rho=c\min(j,m-j)\le s\). The smaller diagonal power
+of \(z\) in the resolution matrix is \(p=t^\rho\), and every
+entry is divisible by \(p\). Pivoting on \(\pm p\) by elementary
+shears gives diagonal entries, up to signs,
+\(p\) and \((xy-z^m)/p\), using the displayed polynomial
+representatives before reduction. The adjugate changes by the
+inverse shears in the other parity, giving an isomorphism of
+periodic complexes. The second diagonal entry vanishes for both
+jets when \(u+d\ge N+s\). Conversely for \(j=i\) below this threshold
+the second entry of the perturbed matrix is nonzero, so even the
+dimension of its cokernel differs.
+
+For the central arrow put \(p=t^s\), \(X=t^{u-s}\), \(Z=t^c\) and
+write \(y=pY\), taking \(Y=t^{b-s}\) or \(t^{b-s}+t^{d-s}\).
+The signed shears make the degree-one cycle conditions
+\(p v=0\) in the source and \(p v_1=0\) in the target, where
+\((v_1,v_2)\) denotes target coordinates. Source boundaries are
+\((p)\oplus 0\) and target boundaries \(0\oplus(p)\).
+In these frames the inclusion matrix is
+\[
+ \begin{pmatrix}1&Y\\0&1\end{pmatrix}
+ \begin{pmatrix}Z&0\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-X&1\end{pmatrix}
+ =
+ \begin{pmatrix}Z-XY&Y\\-X&1\end{pmatrix}.
+\]
+The source exponent is \(s\). Multiplication by \(t^n\) kills the
+image precisely if \(t^n(Z-XY)=0\) and \(n\ge2s-u\), as seen
+on the source cycle \((1,0)\). Those conditions also suffice on
+\((0,t^{N-s})\), since \(X\mid Y\) and \(N>u\).
+Now \(Z-XY\) is \(0\) or \(-t^{u+d-2s}\), giving the two
+exponents. In particular no pair of Tor isomorphisms can
+identify the inclusion maps.
+Finally \(t^u t^b=t^{mc}\) gives the exact arc. For the perturbed
+jet all corrections enter \(xy-z^m\) at order at least \(N+u\),
+since \((m-1)c=2s\ge u\). They cannot change its leading term
+\(t^{u+d}\), which gives the claimed cutoff.
+\end{proof}
+
+For instance, take \(c=3\), \(u=s+1\), \(b=s+2\), \(d=s+3\) and
+\(N=s+4\). The first case (\(m=3\)) gives image exponents \(2\) and
+\(3\) at length \(7\), with the perturbed jet lifting to precision \(10\).
+The theorem does not assert that length \(7\) is minimal.
+
+\subsection{One middle ideal detects every jet for even exponents}
+
+\begin{theorem}\label{thm:even-all}
+Let \(k\) be any field, \(i,N\ge1\), and let \((x,y,z)\) be an
+\(N\)-jet on \(R=k[x,y,z]/(xy-z^{2i})\).
+In \(B=k[t]/(t^N)\), put
+\[
+ p=\min\{N,\operatorname{ord}_t x,\operatorname{ord}_t y,
+                    i\operatorname{ord}_t z\},
+ \qquad e=\exp_t\Tor_1^R(B,(x,z^i)).
+\]
+The order of a zero coordinate is interpreted as infinity.
+The jet lifts to a formal arc if and only if \(e=p\).
+Otherwise its last finite lifting precision is \(N+e\).
+No visibility or balance assumption is needed.
+\end{theorem}
+
+\begin{proof}
+Take lifts to \(k[[t]]\), and write \(h=\operatorname{ord}_t(xy-z^{2i})\).
+First suppose \(p<N\). The first Smith exponent of the middle
+relation matrix \(A_i\) over \(k[[t]]\) is \(p\), the minimum of
+its four entry orders. Its second Smith exponent is \(h-p\),
+with a zero entry if the determinant vanishes. The adjugate
+changes by the inverse basis changes in the other parity, up
+to a unit. Reducing this pair modulo \(t^N\), the first homology
+is the sum of two cyclic modules with exponent
+\[
+ e=p+\min(N,h-p)-N=\min(p,h-N).
+\]
+Indeed, for \(q=\min(N,h-p)\) the two quotients are
+\((t^{N-p})/(t^q)\) and \((t^{N-q})/(t^p)\) in \(B\).
+The free resolution in Section~\ref{sub:signed-tor-diagram} identifies this homology with
+the indicated Tor group.
+
+All entries \(x,y,z^i\) have order at least \(p\).
+Changing any coordinate by a multiple of \(t^N\) changes the
+residual \(xy-(z^i)^2\) by a multiple of \(t^{N+p}\).
+If \(h<N+p\), the chosen representatives attain precision \(h\)
+and no correction reaches \(h+1\). Otherwise at least one of
+\(x,y\) must have order \(p\): if \(z^i\) alone attains it then
+\(h=2p<N+p\). Holding an outer coordinate of order \(p\) and \(z\)
+fixed, divide \(z^{2i}\) by that coordinate to solve for the
+other. Its change has order at least \(N\), giving an arc.
+
+If \(p=N\), both evaluated differentials vanish and \(e=N\).
+Keep a lift of \(z\), and set \(x=t^N\) and \(y=z^{2i}/t^N\),
+which both vanish modulo \(t^N\). This gives the required arc.
+\end{proof}
+
+The content \(p\) is needed as well as the exponent \(e\).
+For \(i=2,\ N=7\), the jets \((t^3,t^5+t^6,t^2)\) and
+\((t^2,t^6,t^2)\) both have \(e=2\), but their contents are
+\(3\) and \(2\), respectively. The first stops at precision \(9\);
+the second lifts to an arc.
+
+\subsection{Repairing the asymmetric criterion}
+
+\begin{theorem}\label{thm:asym-repair}
+Let \(x=t^{b_x}U,\ y=t^{b_y}V,\ z=t^qW\) give an \(N\)-jet on
+\(xy=z^m\), with \(q,b_x,b_y\ge1,\ b_x+b_y=qm,\ W\) a unit,
+and \(N>\max(b_x,b_y)\). Put \(u=\min(b_x,b_y)\).
+For \(I_j\hookrightarrow I_i\), \(1\le i<j<m\), put
+\(a_1=qi,\ a_2=q(m-j),\ r=a_1+a_2-u\), and assume \(a_1,a_2\le u\),
+\(r\ge0\). Write \(L_s,L_t,Q\) for the source, target and image
+Tor exponents. For the order \(h\) of the residual \(xy-z^m\)
+on the chosen series lifts, one has
+\[
+ L_s=\min(a_2,h-N),\qquad L_t=\min(a_1,h-N).
+\]
+A formal arc exists precisely when the endpoint with the larger
+pivot attains that pivot and \(Q\le r\).
+If \(a_1<u\), one may instead test \(L_s=a_2\) and \(Q\le r\).
+If there is no arc, the last precision is \(N+\max(L_s,L_t)\)
+when the larger pivot is not attained, and \(N+a_1+a_2-Q\) otherwise.
+\end{theorem}
+
+\begin{proof}
+Set \(\Delta=UV-W^m\) and use the displayed representatives in \(k[[t]]\).
+Changing the three coordinates modulo \(t^N\) cannot alter the
+residual below order \(N+u\): the outer cross terms start there,
+and \(q(m-1)\ge u\). Thus \(h<N+u\) gives last precision \(h\).
+If \(h\ge N+u\), then \(U,V\) are units (since \(N>\max(b_x,b_y)\));
+fix \(z\) and the smaller-order outer coordinate and solve by
+division, preserving the jet.
+
+Use the signed resolution of Section~\ref{sub:signed-tor-diagram}. At either endpoint the
+smaller pivot has order \(a_k\), \(k=1,2\). The other diagonal
+entry has order \(\beta_k=\min(N,h-a_k)\) after truncation.
+The same cyclic-quotient computation as in Theorem~\ref{thm:even-all}
+gives the two endpoint exponents.
+
+For the arrow, take the source shear \((v,w)\mapsto(v,w+C v)\)
+and target shear \((v,w)\mapsto(v+D w,w)\), where
+\(C=t^{b_x-a_2}U W^{-(m-j)}\) and \(D=t^{b_y-a_1}V W^{-i}\).
+In these frames its matrix is
+\[
+ \begin{pmatrix}
+ -t^{q(j-i)}W^{j-i-m}\Delta & D\\
+ -C &1
+ \end{pmatrix}.
+\]
+When \(L_s=a_2\), source cycles are generated by \((1,0)\) and
+\((0,t^{N-a_2})\), and target boundaries are
+\((t^{\beta_1})\oplus(t^{a_1})\).
+After multiplication by \(t^{r+n}\), \(n\ge0\), all entries land
+in the appropriate boundary ideals except possibly the upper
+left one, whose order is \(h-u+n\) before truncation. Thus
+\[
+ Q\le r+n
+ \quad\Longleftrightarrow\quad
+ h+n\ge N+u \ \text{or}\ a_1+n\ge u .
+\]
+In particular the target can absorb the obstruction at \(n=0\)
+only on the boundary \(a_1=u\), as in Example~\ref{ex:asymmetric}.
+Fullness at the larger pivot makes \(\beta_1=\beta_2=N\) and
+restores the arc test with no exception. If that pivot is short,
+\(h=N+\max(L_s,L_t)\); if both are full but the jet is obstructed,
+the least additional power is \(Q-r=N+u-h\), giving the other
+cutoff.
+\end{proof}
+
+The boundary failure already occurs at length three:
+over \(\mathbf F_2[t]/t^3\) on \(xy=z^4\), the jet
+\((t^2,0,t)\) and \(I_3\hookrightarrow I_2\) give
+\((L_s,L_t,Q)=(1,1,1)\), \(r=1\), and last precision \(4\).
+The source and image alone pass, but the larger target pivot is \(2\).
+
+\subsection{One test for every jet with odd exponent}
+
+\begin{theorem}\label{thm:odd-all}
+Let \(k\) be any field, \(i,N\ge1\), and let \((x,y,z)\) be an
+\(N\)-jet on \(xy=z^{2i+1}\). Use the central inclusion
+\(I_{i+1}\hookrightarrow I_i\), and let \(L,Q\) be the source
+and image Tor exponents. Put \(u=\min(N,\operatorname{ord}_t x,
+\operatorname{ord}_t y)\), with zero of infinite order.
+A formal arc exists exactly when \(Q+u\le2L\).
+Otherwise the last finite precision is \(N+2L-Q\).
+No order of \(z\) needs to be supplied.
+\end{theorem}
+
+\begin{proof}
+Use power-series representatives and set \(Z=z,\ A=Z^i\),
+\(F=xy-A^2 Z,\ h=\operatorname{ord}_t F\), and \(a=\operatorname{ord}_t A\).
+We prove \(2L-Q=\min(u,h-N)\). If \(u\le a\) and \(u<N\),
+pivot on an outer coordinate. For example if \(x\) attains \(u\), write
+\(A=x B_0\), \(E=y-AZB_0\). In source and target replace the first
+coordinate \(v\) by \(v+B_0w\) and \(v+ZB_0w\), respectively,
+leaving the second coordinate \(w\) fixed. In these frames both
+cycle groups are \(\operatorname{Ann}(x)\oplus\operatorname{Ann}(E)\)
+and both boundary groups are \((E)\oplus(x)\). The inclusion
+is \(\operatorname{diag}(Z,1)\). Each quotient summand has exponent
+\(\min(u,h-N)\), since \(F=xE\), and the identity on the second
+summand gives \(Q=L\). If \(y\) is the pivot, the shears instead
+replace \(w\) by \(w+ZB_0v\) and \(w+B_0v\), with \(A=yB_0\);
+the same conclusion follows with the factors interchanged.
+If \(u=N\le a\), both differentials vanish,
+\(Q=L=N\), and \(h\ge2N\).
+
+If \(a<u\), write \(x=AX,\ y=AY\), and set
+\(d=\operatorname{ord}_t(Z-XY)\) and \(\beta=\min(N,a+d)\).
+The source and target shears from the asymmetric calculation
+give source cycles \((t^{N-\beta})\oplus(t^{N-a})\) and
+target boundaries \((t^\beta)\oplus(t^a)\).
+The source exponent is \(L=a+\beta-N\), and the arrow matrix is
+\(\left(\begin{smallmatrix}Z-XY&Y\\-X&1\end{smallmatrix}\right)\).
+If \(\beta<N\), the first cycle generator maps in the target's
+first coordinate to an element of order \(N-a\), giving \(Q=L\).
+If \(\beta=N\), the two cycle generators give
+\(Q=\max(0,N-d,2a-u)\); the second coordinates require no
+larger exponent because \(u\le N\).
+In this case \(u\le2a\): otherwise \(XY\) has order greater than
+\(2a\), whereas \(Z\) has order at most \(a\), so \(a+d\le2a<N\),
+a contradiction. With \(h=2a+d\) this proves the identity.
+
+Finally, if \(2a\ge u\), any correction modulo \(t^N\) changes
+\(F\) only from order \(N+u\). When \(h\ge N+u\), hold \(z\) and
+a smaller-order outer coordinate fixed and solve for the other
+by division. If both outer coordinates are zero in the jet,
+take \(x=t^N,\ y=z^{2i+1}/t^N\).
+If \(2a<u\), the leading term of \(z^{2i+1}\) occurs at
+\(2a+\operatorname{ord}_t Z<2u\), and cannot be changed:
+\(Z\) is visible and its corrections begin at order \(N+2a\).
+This gives exact last precision \(h\) in that case as well.
+\end{proof}
+
+For instance, on \(xy=z^3\) at length two, \((0,t,t)\) and
+\((0,0,t)\) each have \(L=Q=1\). Their outer contents \(1,2\)
+distinguish a formal arc from a jet that stops at precision three.
+
+\subsection{The square class carried by the split \texorpdfstring{\(D_6\)}{D6} triangle}
+
+This section is a reviewed, corrected version of a Gemini-assisted
+calculation. It is a paper proof with finite-field controls, not part
+of the Lean replay for the Type-A theorems.
+Write \(R_6=k[x,y,z]/(x^2-f_1f_2f_3)\), where
+\[
+ f_1=z,\qquad f_2=y-z^2,\qquad f_3=y+z^2,\qquad \operatorname{char}k\ne2 .
+\]
+Take a length-\(N\) jet with \(x=0\) in \(B=k[t]/(t^N)\).
+Assume all three factors have visible positive orders \(v_i<N\),
+with leading coefficients \(c_i\ne0\), and \(H=v_1+v_2+v_3\ge2N\).
+The \(J_i=(x,f_i)\) form a labeled diagram: the arrow \(i\to j\)
+multiplies by \(x/f_i\), sending \(f_i\) to \(x\) and \(x\) to
+\(f_jf_k\), where \(k\) is the omitted index.
+
+\begin{theorem}\label{thm:d6}
+The leading determinant coefficients of the three divided maps on
+\(\Tor_1^{R_6}(J_i,B)\), multiplied around the directed triangle and
+negated, give \(c_1c_2c_3\), independently of bases.
+The jet lifts to an arc exactly when \(H\) is even and this product
+is a square in \(k^\times\). Otherwise its last precision is \(H\).
+\end{theorem}
+
+\begin{proof}
+Put \(g_i=f_j f_k\). The first relation matrix is
+\(A_i=\left(\begin{smallmatrix}-f_i&x\\x&-g_i\end{smallmatrix}\right)\);
+the next is its adjugate. Multiplication gives the hypersurface
+relation up to sign, and exactness follows by cancellation and
+coprimality of \(x,f_i\), as in Section~\ref{sub:signed-tor-diagram}. The arrow lifts in even
+degrees by \(\left(\begin{smallmatrix}0&1\\f_k&0\end{smallmatrix}\right)\)
+and in odd degrees by \(\left(\begin{smallmatrix}0&f_k\\1&0\end{smallmatrix}\right)\),
+as direct multiplication verifies.
+Since \(g_i=0\) in \(B\), first homology has the two coordinates
+\(t^{N-v_i}B\oplus B/(t^{v_i})\).
+Write \(\delta=H-2N\), \(d=v_i+v_j-N\), and \(f_k=t^{v_k}u_k\).
+The arrow matrix in the indicated coordinates is divisible by
+\(t^{N-v_i}\). Interpreting division in the target as the inverse of
+\(B/(t^d)\simeq t^{N-v_i}(B/(t^{v_j}))\), it induces
+\[
+ D_{ij}=\begin{pmatrix}0&t^\delta u_k\\1&0\end{pmatrix}
+ \quad\text{on rank-two modules over } k[t]/t^d .
+\]
+Here \(0\le\delta<d\). Changes of bases, lifted to \(k[[t]]\) if
+needed, multiply the determinant coefficient of degree \(\delta\)
+by the ratio of the residue determinants. These ratios telescope
+around the triangle, and the three coefficients are \(-c_k\).
+Notice that ordinary compositions need not retain this information.
+
+Corrections to \(y,z\) modulo \(t^N\) fix the product's leading term
+\(c_1c_2c_3 t^H\), since every \(v_i<N\). An arc therefore requires
+the stated square condition. If it holds, keep \(y,z\) fixed and
+take a square root of the product: a choice of square root of its
+leading coefficient determines the unit square root by Hensel's
+lemma. Its order is \(H/2\ge N\). If the condition fails,
+\(x=0\) attains precision \(H\) and no choice of lifts attains \(H+1\).
+\end{proof}
+
+\paragraph{How many arrows?}
+All minima here are for labeled subdiagrams chosen using the order
+profile alone, not arbitrary modules or adaptive measurements.
+An opposite pair, divided as above on the same truncation, composes
+to \(t^\delta u_k\) times the identity, and so recovers \(c_k\).
+In fact it recovers \(u_k\bmod t^{N-v_k}\), while its isomorphism
+class depends only on that omitted factor and the orders.
+Any two non-opposite arrows form a tree and their units may be
+removed independently by diagonal changes of basis at the leaves.
+For odd \(H\) or quadratically closed \(k\) the orders suffice.
+
+The relation \(f_3-f_2=2f_1^2\) gives four visible-order patterns.
+For even \(H\) over a field with a nonsquare:
+\begin{itemize}
+\item If \(v_2=v_3<2v_1\), the square class is \(c_1\); use the
+opposite pair between vertices \(2,3\).
+\item If \(v_2=2v_1<v_3\), the square class is \(-2c_1c_3\)
+and three arrows are necessary. For fixed \(f_1\), vary
+\(c_3\) by a nonsquare; for fixed \(f_3\), vary \(c_1\).
+To fix \(f_2\), prescribe \(f_2=-2t^{2v_1}\),
+\(f_3=c_3t^{v_3}\), and take
+\(z=t^{v_1}(1+(c_3/2)t^{v_3-2v_1})^{1/2}\) with unit constant
+\(1\). Then \(y=f_3-z^2\). Choosing the initial coefficients to
+make \(-2c_1c_3\) a square gives both outcomes in each case.
+The case \(v_3=2v_1<v_2\) follows by \(y\mapsto-y\).
+The first possible even-total-order lengths are \(N=8\),
+with orders \((3,6,7)\) and \((3,7,6)\).
+\item If \(v_2=v_3=2v_1\), the product is
+\(c_1c_2(c_2+2c_1^2)\).
+The earliest profile is \(N=5,\ (v_1,v_2,v_3)=(2,4,4)\).
+Three arrows are necessary over \(\mathbf Q,\mathbf R\) and every
+finite field of odd order other than \(\mathbf F_3,\mathbf F_5\).
+\end{itemize}
+
+Fixing \(c_1=1\), the conic \(s^2=c_2(c_2+2)\) gives
+\((q-3)/2\) square and \((q-1)/2\) nonsquare cases among the \(q-2\)
+nonroot inputs \(c_2\) over an odd finite field of size \(q\ge5\).
+Over \(\mathbf Q,\mathbf R\) take \(c_2=2/3\) or \(1\).
+For the other two opposite pairs, negating \(z\) preserves both
+\(f_2,f_3\) but reverses the square class when \(-1\) is a nonsquare.
+For finite fields of size \(q\ge13\) with \(-1\) square, fix
+\(c_2=-1\) or \(c_3=1\). The curve \(s^2=c_1(1-2c_1^2)\)
+and its nonsquare twist are smooth genus-one curves: the cubic has
+distinct roots in odd characteristic. Each has more than four
+points by the Hasse bound, so each has a point away from infinity
+and the roots. They give the two outcomes with the chosen factor fixed.
+
+For \(\mathbf F_9=\mathbf F_3[\iota]/(\iota^2+1)\), the following
+triples give the respective square and nonsquare cases holding the
+indicated coefficient fixed:
+\[
+\begin{array}{c|cc}
+ &\text{square}&\text{nonsquare}\\ \hline
+ c_1&(1,2,1)&(1,\iota,2+\iota)\\
+ c_2&(\iota,1+\iota,2+\iota)&(1,1+\iota,\iota)\\
+ c_3&(\iota,1+\iota,2+\iota)&(1,\iota,2+\iota)
+\end{array}
+\]
+At \(N=5\) use monomials for \(z\) and the two branches; a fixed
+coefficient then means the entire omitted factor agrees.
+In \(\mathbf F_3\) the product class is determined by \(c_1\);
+in \(\mathbf F_5\) it is square exactly when \(c_2\in\{3,4\}\),
+equivalently \(c_3\in\{1,2\}\). Thus two arrows suffice in this
+profile over those two fields; the first three-arrow failures
+are the length-eight cancellation cases.
+
+\subsection{Scope and related work}
+These calculations use ordinary \(t\)-adic algebra and standard hypersurface
+matrix factorizations, not the derived jet functor. Related work includes
+binomial approximation~\cite{rond}, jet components of toric surfaces and
+rational double points~\cite{mourtada,dfw}, and differential invariant
+factors~\cite{dfd}. For related matrix and derived-jet settings see
+\cite{docampo,dmow,st}. The literature report records the comparison; no priority claim is made.
+
+% Source: paper/split-d4.tex
+\section{Split \texorpdfstring{\(D_4\)}{D_4}: the all-jet triangle}\label{sec:split-d4}
+Let \(k\) be a field of characteristic different from two, let
+\(B=k[t]/(t^N)\) with \(N>0\), and write
+\[
+ R=k[x,y,z]/(x^2-yzw),\qquad w=(y+z)/2 .
+\]
+A length-\(N\) jet is a \(k\)-algebra map \(R\to B\). It reaches
+precision \(M\) if it is the reduction of a solution modulo \(t^M\)
+(for \(M\geq N\)); an arc solves the equation in \(k[[t]]\).
+All three coordinates may be corrected above the prescribed precision.
+
+\paragraph{What is measured.}
+For a permutation \((f,g,h)\) of \((y,z,w)\), use the free
+two-periodic resolution of \((f,x)\) with augmentation row \((f,x)\)
+and alternating differentials
+\[
+ d_f=\begin{pmatrix}x&-gh\\-f&x\end{pmatrix},
+ \qquad e_f=\begin{pmatrix}x&gh\\f&x\end{pmatrix}.
+\]
+After evaluating the entries at the jet, put \(H_f=\ker d_f/\im e_f\).
+In both degrees the matrix
+\(\left(\begin{smallmatrix}0&h\\1&0\end{smallmatrix}\right)\)
+gives a cross map \(H_f\to H_g\); opposite maps compose to
+multiplication by \(h\). For a finite \(B\)-module \(U\), let
+\(\ell(U)=\min\{j:t^jU=0\}\), including \(\ell(0)=0\).
+Set
+\[
+ A=\ell(H_y),\quad B'=\ell(H_z),\quad C=\ell(H_w),\qquad
+ r=\min(A,B',C),\quad s=\max(A,B',C).
+\]
+Let \(i\) be the minimum of the image exponents of the arrows
+\(y\to z,\ y\to w,\ z\to w\), and set \(D=2r-i\).
+The jet is \emph{centered} if both \(y\) and \(z\) have zero constant
+coefficient; its defining equation then forces the same for \(x\).
+
+\paragraph{The divided reading at \(D=N\).}
+If \(s<N\), put \(d=A+B'+C-2N\). For the omitted label \(h\),
+let \(F:H_f\to H_g\) and \(G:H_g\to H_f\) be opposite arrows and
+write \(a=\ell(H_f),\ b=\ell(H_g)\).
+The reading \(c_h\) is the constant term of a series \(P\) satisfying
+\[
+ F(u)=t^{N-a}v\quad\Longrightarrow\quad
+ G(v)=t^{N-b+d}P u\qquad(u\in H_f,\ v\in H_g).
+\]
+Such a \(P\) exists and its constant term is unique. This construction
+does not divide the ordinary composite on the whole module: it reads
+the two arrows on their prescribed layers. In this regime \(c_h\)
+equals the leading coefficient of the omitted factor.
+
+\begin{theorem}
+One has \(D\leq N\). In the following table, a jet lifts to an arc
+if and only if it satisfies the acceptance condition.
+On rejection, it reaches exactly the precisions up to the stated bound.
+\[
+\begin{array}{c|l|c}
+ \text{Regime}& \text{Acceptance condition} & \text{Last precision on rejection}\\ \hline
+ D<N & \text{not centered, or } (r>0\text{ and }s+2i=2r) & N+D\\[1pt]
+ D=N & s=N,\text{ or }(d\text{ even and } c_yc_zc_w\in(k^\times)^2) & 2r+s
+\end{array}
+\]
+The readings in the second row are taken only when \(s<N\).
+\end{theorem}
+
+\paragraph{A square-class example.}
+Over \(\mathbb F_5\) at \(N=3\), compare
+\((x,y,z)=(0,t^2,t^2)\) and \((0,t^2,2t^2)\).
+Both have \(A=B'=C=2\) and \(D=N\). The first product is \(t^6\)
+and lifts by taking \(x=t^3\). The second product starts with
+\(3t^6\), so it reaches precision six but not seven. The divided
+arrow readings recover the difference that the endpoint lengths miss.
+
+
+\paragraph{Proof structure.}
+One can choose simultaneous power-series representatives for \(y,z,w\)
+with orders capped at \(N\), still satisfying \(2w=y+z\).
+The least order among the three occurs at least twice; write the
+sorted orders \(a,a,b\). Write \(L\) for the capped order of \(x\)
+and \(j=\min(L,2a,\ord(x^2-yzw)-N)\), interpreting
+\(\ord(0)=\infty\). The periodic calculation gives
+\[
+ r=\min(a,j),\qquad j+i=2r,\qquad
+ \min(b,j)\leq s\leq\min(b,2a).
+\]
+The second identity follows by bounding every cross-image exponent
+from below and finding a pair attaining the bound. Thus \(D=j\)
+without needing the orders as inputs.
+For \(j<N\), an exact correction exists at the saturated depth
+\(j=\min(L,2a)\); the leading terms either cancel or an invisible
+factor can be repaired. The displayed relations and the leading-order
+mismatch test translate saturation precisely into the first row.
+If the depth is not saturated, corrections by multiples of \(t^N\)
+do not change the nonzero residual term of degree \(N+j\).
+
+For \(j=N\), \(x\) is invisible and the homology exponents are
+the capped factor orders. If a factor is invisible, it and \(x\) can
+be set to zero by compatible corrections. Otherwise the product has
+fixed order \(H=2r+s\geq2N\) and fixed leading coefficient.
+It has a square root of order at least \(N\) exactly when \(H\)
+is even and this coefficient is a square: a unit with square constant
+term has a square root in \(k[[t]]\) since two is invertible.
+A failed test obstructs the coefficient at degree \(H\). The canonical
+divided readings recover the three leading coefficients, giving
+the second row.
+
+\paragraph{Why the centering bit cannot be discarded.}
+At \(N=2\), compare \((x,y,z)=(1,1,1)\) with \((t,t,t)\).
+All three homology modules are zero in both cases. The first jet is
+an arc; the second fails at precision three because the term \(t^2\)
+in \(x^2-yzw\) cannot be changed. No such extra bit is needed
+if the family is restricted to centered jets.
+
+\paragraph{Verification and scope.}
+The all-jet theorem is \texttt{DFour.Dispatch.detector} in the pinned
+Lean replay; it works with the explicit periodic homologies and cross
+maps. In the separate invisible-\(x\) sector with all factors visible and
+\(N\leq H<2N\), \texttt{DFour.Derived.sample} also reads the three
+endpoints in Mathlib's first left-derived extension of scalars along the
+same jet map. Their exponents are
+\(L_f=\min(\ord f,H-N)\); there is no arc and the last precision is
+\(\max(\sum_f L_f,N+\max_f L_f)=H\).
+This supplement does not identify the entire six-arrow test with a
+bundled derived functor, nor claim a minimal number of arrows.
+
+% Source: paper/split-even-d.tex
+\section{Split even Type \texorpdfstring{\(D\)}{D}: the higher-rank triangle}\label{sec:split-even-d}
+Let \(k\) be a field of characteristic different from two, let \(m\ge3\),
+and set \(q=m-1\). The split \(D_{2m}\) equation is
+\[
+ x^2=zuv,\qquad u=y-z^q,\qquad v=y+z^q.
+\]
+A length-\(N\) jet is a solution over \(B=k[T]/(T^N)\), with \(N\ge1\).
+A lift of this jet may change all three coordinates \(x,y,z\) by
+multiples of \(T^N\) and recomputes \(u,v\). An arc is a lift over
+\(k[[T]]\); a finite lift to precision \(M\) solves the equation modulo
+\(T^M\). The detector need not know whether \(x\) is zero in \(B\).
+
+\paragraph{The diagram.}
+For each factor \(f\in\{z,u,v\}\), let \(g\) be the product of the other
+two and take the degree-one homology \(H_f\) of the explicit periodic
+complex over \(B\) with alternating differentials
+\[
+ d_f=\begin{pmatrix}x&-g\\-f&x\end{pmatrix},\qquad
+ e_f=\begin{pmatrix}x&g\\f&x\end{pmatrix},\qquad H_f=\ker d_f/\im e_f.
+\]
+If \((f,g_0,h)\) is a permutation of \((z,u,v)\), the cross arrow
+\(H_f\to H_{g_0}\) is \((P,Q)\mapsto (hQ,P)\).
+Read the least annihilating powers of \(T\) of \(H_z,H_u,H_v\)
+as \(r,s,t\), and the least annihilating power of the image of
+\(z\to u\) as \(i\). The exponent of a zero module is zero. Put
+\[
+ S=r+s+t,\qquad L=\max(r,s,t),\qquad D=r+s-i.
+\]
+Let \(C\) mean that the jet is centered, that is, \(y(0)=z(0)=0\).
+In the high branch defined below one also uses three divided
+opposite-arrow readings.
+
+\begin{theorem}
+For any length-\(N\) jet, the following rule accepts exactly those jets
+that lift to an arc. On rejection the stated last precision is attained,
+and the next precision is impossible.
+\[
+\begin{array}{c|l|c}
+\text{Branch} &\text{Accept if}&\text{Last precision on rejection}\\ \hline
+L<N,\ S\ge2N,\ D\ge N
+ & S-2N\text{ even and }c_z c_u c_v\in(k^\times)^2 & S\\[2pt]
+\text{otherwise}
+ & L\ge N\ \text{or}\ \neg C\ \text{or}\ (r>0\text{ and }S\le2D) & N+D
+\end{array}
+\]
+Here \(c_f\) is the divided reading of the opposite pair between the
+other two factors, as specified below. No restriction on
+\(\operatorname{char} k\) dividing \(q\) is needed.
+\end{theorem}
+
+\paragraph{Where the arrow is needed.}
+Already on \(D_6\) with \(N=4\), take \(y=z=T^2\).
+The jets \(x=0\) and \(x=T^3\) both give
+\((r,s,t)=(2,2,2)\). The first stops at precision six and has \(i=2\);
+the second lifts and has \(i\le1\).
+Thus the endpoint exponents by themselves need not decide the question.
+
+
+\paragraph{The low branch and recognition of the high branch.}
+When \(x\) vanishes in \(B\), cap the factor orders at \(N\), obtaining
+\(a,b,c\), and set \(H=a+b+c\), \(j=\min(N,H-N)\).
+The three endpoint exponents are \(\min(a,j),\min(b,j),\min(c,j)\);
+in particular \(H=\max(S,N+L)\). When every factor is visible and
+\(H<2N\), the product has a fixed leading term in degree \(H\);
+\(x^2\) cannot reach that degree, so \(H\) is the last precision.
+If any factor vanishes in \(B\), set \(x=0\) and set that factor to zero
+using \(z=0\), \(y=z^q\), or \(y=-z^q\), as appropriate.
+The comparison of the distinguished image with the endpoints gives
+\(\min(N,D)=j\) in the invisible-\(x\) case.
+For visible \(x\) write \(\ell,a,b,c\) for the orders of
+\(x,z,u,v\) in suitable finite-order representatives, and let
+\(d_0=\min(\ell,a+b,a+c,b+c)\).
+Changing the jet representatives changes the residual
+\(F=x^2-zuv\) only in degrees \(\ge N+d_0\).
+If \(F\) has that order or higher, the proof repairs it exactly.
+At \(d_0=\ell\) one corrects \(x\) by a square root. At
+\(d_0=a+b\) or \(a+c\), the unequal branch orders permit a square-root
+correction of \(y\) with \(z\) fixed. At \(d_0=b+c\) with \(a>b+c\),
+take \(Z=z+F/(uv)\) and solve
+\(Y^2=y^2+Z^{2q}-z^{2q}\). The divisibility
+\(Z-z\mid Z^q-z^q\) supplies the precision needed for the root
+\(Y\equiv y\pmod{T^N}\), without dividing by \(q\).
+The signed periodic comparison measures the truncated residual depth
+\(j_0=\min(d_0,\ord F-N)\): the endpoint exponents are
+\(\min(a,j_0),\min(b,j_0),\min(c,j_0)\). On rejection the distinguished
+arrow gives \(D=j_0<d_0\), and the sum test separates the two cases.
+In particular, the first row is recognized exactly when \(x\) vanishes
+in \(B\), all three factors are visible and their total order is at
+least \(2N\). This is the content of the checked dispatch.
+
+\paragraph{Divided readings.}
+In the first row the measured endpoint exponents are the actual factor
+orders. For an ordered pair \((f,g_0)\) of orders \(a,b\), write
+\(A:H_f\to H_{g_0}\) and \(B':H_{g_0}\to H_f\) for opposite arrows,
+and \(d=S-2N\). The reading \(c_h\) of the omitted factor is the constant
+term of a series \(W\) such that
+\[
+ A(P)=T^{N-a}Q\quad\Longrightarrow\quad
+ B'(Q)=T^{N-b+d}W P
+ \qquad(P\in H_f,\ Q\in H_{g_0}).
+\]
+The relation has a solution and determines its constant term uniquely;
+it is invariant under isomorphisms intertwining both arrows.
+In the cyclic-coordinate model it recovers the omitted unit modulo
+\(T^{N-\ord(h)}\), so \(c_h\) is its leading coefficient. In particular
+this must be read from the two arrows, not from the ordinary composite
+on the whole module. For arbitrary lifts the product retains order
+\(S\) and the same leading coefficient. A squared series with leading
+coefficient nonzero has even order and square leading coefficient;
+these two conditions are also sufficient by square-root recursion
+for the remaining unit. The choice \(x=0\) always reaches \(S\).
+This proves the first-row lifting and cutoff rule.
+
+\paragraph{Signed \(D_8\) controls.}
+Over \(\mathbb F_3\) or \(\mathbb Q\), let \(N=21\), \(x=0\), and \(z=T^6\).
+The factor powers are \(q=3\), including characteristic three.
+\[
+\begin{array}{c|c|c|l}
+y & (\ord z,\ord u,\ord v) & \text{Leading product coefficient} & \text{Outcome}\\ \hline
+T^{18}+2T^{20} & (6,20,18) & 4 & \text{Arc}\\
+T^{18}-2T^{20} & (6,20,18) & -4 & \text{Last precision }44\\
+T^{18}+2T^{19} & (6,19,18) & 4 & \text{Last precision }43
+\end{array}
+\]
+The second row isolates the square-class obstruction; the third
+isolates parity. The test at fixed orders can therefore distinguish
+jets with the same endpoint lengths.
+
+\paragraph{Formal scope.}
+\texttt{DFour.EvenSplit.complete} proves the rule and
+\texttt{DFour.EvenSplit.all\_jets} supplies the measurements.
+The pinned replay checks explicit periodic first homology and induced
+maps, not their identification with Mathlib's bundled Tor functors.
+The three opposite pairs suffice in the high branch; no general
+minimality of the arrow set is asserted. The separate split \(D_4\)
+companion treats the three linear factors and a partial derived-functor
+comparison.
+
+% Source: paper/odd-d-invisible-x.tex
+\section{Odd Type \texorpdfstring{\(D\)}{D}: invisible \texorpdfstring{\(x\)}{x}}\label{sec:odd-d-invisible}
+Let \(k\) be a field of characteristic different from two, \(r\ge2\),
+and \(n=2r-1\). The equation of odd Type \(D_{2r+1}\) is
+\[
+ x^2=z(y^2-z^n).
+\]
+Work with a jet over \(B=k[t]/(t^N)\), \(N\ge1\), with \(x=0\) in \(B\).
+An invisible coordinate is zero in \(B\). The orders of \(y,z\), capped at
+\(N\), are supplied. A lift may change all higher coefficients in the
+three coordinates. A last precision \(H\) means there is a solution
+modulo \(t^H\) but none modulo \(t^{H+1}\) with the given reduction.
+
+\begin{theorem}[Coordinate criterion]
+If \(z\) is invisible, the jet lifts. Otherwise write \(z=t^a A\)
+with \(A(0)=A_0\ne0\).
+\begin{enumerate}
+\item If \(y\) is invisible, put \(H=2ra\).
+If \(H<2N\) there is no arc. For \(H\ge2N\), an arc exists exactly when
+\[
+ \begin{cases}
+ -1\in(k^\times)^2,& a\text{ odd or }na<2N,\\
+ u^2-A_0v^2=-1\text{ has a solution in }k,& a\text{ even and }na\ge2N.
+ \end{cases}
+\]
+Every rejection has last precision \(H\).
+\item If \(y=t^b U\) is visible and \(2b\ne na\), the last precision
+on rejection is \(H=\min(a+2b,2ra)\). An arc exists exactly when
+\(H\ge2N\) and
+\[
+ \begin{cases}
+ a\text{ is even and }A_0\in(k^\times)^2,&2b<na,\\
+ -1\in(k^\times)^2,&2b>na.
+ \end{cases}
+\]
+\item If \(2b=na\), write \(a=2q\), \(b=nq\), and
+\(V=U^2-A^n\) modulo \(t^{N-b}\). If this residue is zero, an arc
+exists. Otherwise put \(j=\ord V\), \(H=4rq+j\).
+An arc exists exactly when \(H\ge2N\), \(j\) is even and the leading
+coefficient of \(AV\) is a square. Rejection stops exactly at \(H\).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Proof of the coordinate rule.}
+An invisible \(z\) can be set to zero with \(x=0\).
+For two visible factors with unequal orders, the leading term of the
+right-hand side is fixed by the jet. In the equal-order case it is
+fixed unless \(V=0\) in the stated window; then hold \(z\) fixed and
+choose the signed square root of \(z^n\) with the prescribed \(y\)-jet.
+This works also when \(z,y\) are units. A visible leading term of
+order \(H\) must be matched by a square of order at least \(2N\).
+Parity and the leading scalar suffice because a power-series unit
+with square constant coefficient has a square root in characteristic
+different from two.
+
+If \(y\) is invisible, \(x=y=0\) attains precision \(H=2ra\).
+When \(a\) is odd, \(x^2\) and \(zy^2\) have opposite degree parity
+and cannot cancel below \(H\); when \(na<2N\), the term \(zy^2\)
+starts above \(H\). In either case the degree-\(H\) equation requires
+a square root of \(-1\). In the remaining high regime, if \(A_0\) is
+nonsquare, the leading binary form is anisotropic, so there is no
+cancellation below \(H\). The degree-\(H\) equation then gives the stated
+norm equation. For square \(A_0\) that equation is automatically
+solvable. For sufficiency write \(Z=t^a A\) for a lift of \(z\)
+and use a solution \((u,v)\) to set
+\[
+ X=Z^r u,\qquad Y=t^{na/2} A^r v\sqrt{A_0/A}.
+\]
+These reduce to zero, and solve the equation exactly. When \(-1\)
+is square in the non-norm branch, take \(Y=0\) and \(X=\sqrt{-1}\,Z^r\).
+
+
+\subsection*{What the labelled periodic modules read}
+Use the periodic resolutions for \(I_1=(x,z)\) and the rank-two descent
+\(M_2\). Write \(J=\left(\begin{smallmatrix}x&-z^r\\z^r&x\end{smallmatrix}\right)\).
+The two maps for \(M_2\) are
+\[
+ \Phi=\begin{pmatrix}yI&J^{\mathsf T}\\-J&-zyI\end{pmatrix},
+ \qquad
+ \Psi=\begin{pmatrix}-zyI&-J^{\mathsf T}\\J&yI\end{pmatrix}.
+\]
+The checked labelled maps are \(f:I_1\to M_2\), \(g:M_2\to I_1\),
+and \(\tau:M_2\to M_2\), with \(gf=y\) and \(\tau^2=z\).
+All readings below are on evaluated periodic first homology. A
+division by \(t^d\) uses multiplication by \(t^d\) to identify an
+appropriate quotient with the target layer; it is not cancellation
+of a zero divisor in \(B\).
+
+\paragraph{Invisible \(y\) and unequal visible orders.}
+For invisible \(y\), the evaluated matrices are opposite invertible
+constant multiples of \(z^r\). Put \(p=\min(N,ra)\), taking \(p=N\)
+when \(z\) is invisible. The annihilator exponent on \(M_2\) is
+\(E=2p-N\). If \(E<N\), the last precision is \(N+E\); otherwise
+the module is free of rank four over \(B\), and the scalar action of
+\(\tau^2\) reads the entire \(z\)-jet. This gives the norm test.
+
+For visible \(y,z\) with \(2b<na\) and \(a+2b\ge2N\), the terms
+\(z^r,zy\) vanish in \(B\). The homology of \(M_2\) is four cyclic
+summands of length \(b\). Put \(d=N-b\). Dividing \(\tau\) by
+\(t^d\) and squaring on the quotient of length \(2b-N\) gives
+\(t^{a-2d}A\) times the identity, reading \(A\) modulo \(t^{N-a}\).
+The leading coefficient is visible even when the scalar \(z\)-action
+on the original module is zero. The other unequal-order case needs
+no leading coefficient from the diagram.
+
+\paragraph{Balanced visible orders.}
+Take \(a=2q\), \(b=nq\), \(q>0\), and write \(N=2rq+s\).
+If \(s=-e<0\), visibility gives \(0<e<q\).
+After dividing \(f,g\) by \(t^{(n-1)q-e},t^{q-e}\), their composite
+on the quotient of length \(q+e\) is \(t^{2e}U\) times the identity.
+This reads \(U\) modulo \(t^{q-e}\). The scalar \(\tau^2\) reads
+enough of \(A\) for the same window.
+
+For \(s\ge0\), let \(C_0=4rq\) and \(\delta=\ord V\) in power-series
+representatives, interpreting a zero residual as infinite order.
+First measure the annihilator exponent
+\(E=\min(b,C_0+\delta-N)\) of \(H_1(M_2)\).
+If \(E<b\), this gives the last precision \(N+E\). On the remaining
+plateau, the image exponent of \(f\) is
+\(J_0=q+\max(0,s-\delta)\). If \(J_0>q\), the last precision is
+\(C_0+q+s-J_0\). These readings do not require \(\delta\) as an input.
+
+Otherwise the divided arrows give the loop
+\[
+ \widetilde g\,\widetilde\tau\,\widetilde f
+  =\begin{pmatrix}0&-t^{-s}V\\-t^s A&0\end{pmatrix}\pmod{t^q}.
+\]
+If its depth is \(v<\min(q,s)\), the last precision is \(C_0+s+v\).
+At full depth with \(s\ge q\), \(V\) is invisible in its relevant
+window and the jet repairs. At full depth with \(s<q\), dividing
+by \(t^s\) and squaring reads the scalar \(AV/t^{2s}\)
+modulo \(t^{q-s}\). It vanishes for a repairable residual; otherwise
+its first nonzero term gives the parity and square-class test, with
+last precision \(2N\) plus its order on rejection.
+
+\paragraph{Signed controls and scope.}
+On \(D_7/\mathbb Q\) at \(N=5\), with \(x=y=0\), the choice
+\(z=2t^2\) lifts via \(X=8t^6,Y=8t^5\), whereas \(z=3t^2\) stops
+at precision 12: a primitive integer solution to the corresponding
+norm equation would force all three integers divisible by 3.
+On \(D_5/\mathbb F_5\) at \(N=5\), take \(y=t^3,z=A_0t^4\).
+The scalar \(z\) acts by zero; divided \(\tau\) distinguishes
+\(A_0=1\) (arc) from \(A_0=2\) (last precision 10).
+The pinned theorem \texttt{DFour.Odd.Edge.detector} covers these
+regimes with supplied orders. This is evaluated periodic homology,
+not a comparison with Mathlib's bundled Tor functor, and it does
+not assert recovery of the order labels or minimality of the diagram.
+
+% Source: paper/odd-d-visible-tor.tex
+\section{Odd Type \texorpdfstring{\(D\)}{D}: visible \texorpdfstring{\(x\)}{x} and derived comparison}\label{sec:odd-d-visible}
+Let \(k\) be a field of characteristic different from two, \(r\ge2\),
+\(F=x^2-zy^2+z^{2r}\), and \(B=k[t]/(t^N)\).
+An arc lifts a given jet to \(k[[t]]\); a last precision \(M\)
+means that a lift exists modulo \(t^M\) but not modulo \(t^{M+1}\).
+Write \(a,b\) for the capped orders of \(z,y\), and suppose
+\(\ell=\ord x<N\). All lifts may change all three coordinates
+by multiples of \(t^N\). Put
+\[
+ L=\min\{\ell,a+b,2b,(2r-1)a\},\qquad c=ra.
+\]
+Use \(H_I,H_M\) for the degree-one evaluated periodic homology
+of \(I_1=(x,z)\) and the rank-two probe \(M_2\), with the labelled
+maps \(f:H_I\to H_M\), \(g:H_M\to H_I\), \(\tau:H_M\to H_M\).
+
+\begin{theorem}[Visible-\(x\) test]
+For \(0\le j\le L\), apply the following tests.
+\begin{enumerate}
+\item If \(j\le c\), let \(v=\min(j,\max(a,b))\). For \(v>0\),
+multiplication by \(t^{v-1}\) must be nonzero on \(H_I\) if \(v\le a\),
+and on \(H_M\) otherwise. If \(j>\max(a,b)\), also require that
+\(t^{a+b-j}\) kills \(\operatorname{im}f\).
+\item If \(j>c\), require \(2b=(2r-1)a\) and the preceding test at
+\(c\). Set \(q=a/2\), \(i=j-c\). For every \(v\in H_I\) require
+\(p,w\in H_M\), \(u\in H_I\) satisfying
+\[
+ f(v)=t^{(r-1)a}p,\qquad \tau(p)=t^qw,\qquad g(w)=t^{q+i}u.
+\]
+These are equations on homology classes, not cancellation in \(B\).
+\end{enumerate}
+An arc exists exactly when the test at \(L\) passes.
+For \(k_0\ge0\), a lift to precision \(N+k_0\) exists exactly when
+the test at \(\min(k_0,L)\) passes.
+\end{theorem}
+
+\paragraph{Why there are two tests.}
+The measured margin is the smaller of the Jacobian depth and
+\(\ord F-N\), evaluated on representatives in \(k[[t]]\).
+For a valid jet it also equals \(\min(L,\ord F-N)\).
+The endpoint tests read the clipped lengths; once the visible
+orders cap these lengths, the forward image reads the extra depth
+up to \(c\). Beyond \(c\), the residual can have that much cancellation
+only when \(2b=(2r-1)a\). In that case write \(P=t^{(r-1)a}\),
+\(S=t^q\), \(h=t^{N-c}\), \(x=PS^2W\), \(y=PSU\), \(z=S^2A\), and
+\(\alpha=A^{r-1}\) in the pivot frames. The successively divided
+loop has entries
+\[
+ \begin{pmatrix} W&-KU\\-hA&-W\end{pmatrix},
+ \qquad AKU=\bigl(A(U^2-A\alpha^2)-W^2\bigr)/h .
+\]
+Here \(A,U\) are units. In the requested window of length \(i\),
+\(W,h\) vanish; the upper-right entry tests the missing residual digits.
+The Lean proofs check the quotient equations and their invariance
+under simultaneous diagram isomorphisms. They use square-root
+corrections and do not invert \(r\) or \(2r-1\).
+
+\paragraph{A signed example.}
+On \(D_5/\mathbb F_5\), with \(N=10,z=t^4,x=t^9\) and
+\(y=t^6(1+v t^2)\), the jet \(v=3\) lifts to an arc
+and \(v=1\) stops at precision \(18\). The endpoint-and-forward tests
+agree through depth \(8\); the divided loop distinguishes the next digit.
+A separate finite linear algebra check gives an isomorphism of the two
+opposite arrows together with scalar \(z\) in these examples.
+
+
+\subsection*{Comparison with the first derived extension of scalars}
+For \(S=k[x,y,z]\) and \(R=S/(F)\), set \(u=z^{r-1}\) and \(d=y^2-zu^2\).
+The \(I_1\) periodic factors are
+\[
+ A_I=\begin{pmatrix}x&-d\\-z&x\end{pmatrix},
+ \qquad B_I=\begin{pmatrix}x&d\\z&x\end{pmatrix}.
+\]
+The degree-zero augmentation is \((z,x)\). On \(R^4\), let
+\[
+ D_M(a_1,a_2,a_3,a_4)=(-zu a_2+zy a_3,\,zu a_1+zy a_4,\,
+ y a_1+zu a_4,\,y a_2-zu a_3).
+\]
+Take \(M_2=\operatorname{coker}(xI-D_M)\), with alternating maps
+\(xI-D_M\), \(xI+D_M\).
+In these frames the common degreewise arrow formulas are
+\[
+\begin{aligned}
+ f(s,t_0)&=(-yt_0,0,-s,ut_0),\\
+ g(a_1,a_2,a_3,a_4)&=(ua_2-ya_3,-a_1),\\
+ \tau(a_1,a_2,a_3,a_4)&=(-za_3,za_4,-a_1,a_2).
+\end{aligned}
+\]
+
+\begin{theorem}[Natural comparison]
+For every evaluation \(R\to B\), the two evaluated periodic first
+homologies identify with \(\Tor_1^R(I_1,B)\) and \(\Tor_1^R(M_2,B)\)
+as \(B\)-modules. The same two identifications intertwine all three maps.
+In particular \(gf=y\), \(\tau^2=z\), and \(g\tau f=-x\) hold as
+ordinary composites. The latter is not the divided loop.
+\end{theorem}
+
+\begin{proof}
+Direct multiplication over \(S\) gives \(AB=BA=FI\) for each pair.
+If \(\bar A\bar v=0\) over \(R\), lift to \(Av=Fw\) over \(S\).
+Then \(Fv=FBw\), so \(v=Bw\) since \(S\) is a domain and \(F\ne0\).
+Interchanging the factors proves exactness at all positive degrees.
+For \(I_1\), a syzygy of \((z,x)\) lifts to \(zs+xt=wF\); subtract
+\(w\) times the second column of \(A_I\) and use that the ordinary
+syzygies of \(z,x\) over \(S\) are generated by \((x,-z)\).
+This proves exactness at degree zero. For \(M_2\), degree-zero
+exactness is its cokernel definition.
+Multiplication checks the displayed arrow formulas commute with
+the two differentials. They descend at degree zero and lift the
+corresponding module maps. Tensor the free resolutions with \(B\)
+and use functorial homology; the three identities follow by composing
+the indicated matrices.
+\end{proof}
+
+\paragraph{Scope of the checked comparison.}
+Lean constructs the two Mathlib projective resolutions and checks
+the simultaneous comparison with the \(B\)-module-valued first left
+derived functor of extension of scalars. The visible-\(x\) tests above
+are transported to that actual diagram, including the divided equations.
+The comparison itself has no visibility assumption; with the separate
+invisible-\(x\) detector this gives a rule for every odd Type-\(D\) jet
+with the indicated order and visibility data supplied.
+No identification with Mathlib's separate source-valued monoidal
+Tor bifunctor, or recovery of the supplied labels, is claimed.
+\clearpage
+\part{Matrix rank loci}
+
+% Source: paper/determinantal-lifting.tex
+\section{Determinant hypersurfaces and rank one}\label{sec:determinantal-first}
+Let \(k\) be a field, \(B=k[t]/(t^N)\) with \(N>0\), and
+\(B_j=B/(t^j)\), including \(B_0=0\).
+For a matrix jet \(Y\) over \(B\), the Smith orders are capped at
+\(N\): an order of \(N\) denotes a zero pivot.
+A finite lift to precision \(M\ge N\) is a matrix over \(k[t]/(t^M)\)
+satisfying the given rank equations and reducing to \(Y\).
+An arc is such a lift over \(k[[t]]\).
+Write \(X\) for the universal matrix on the chosen rank locus, with
+coordinate ring \(R\). The probe here is \(\Tor_1^R(\coker X,B)\)
+for the jet map \(R\to B\), as a \(B\)-module.
+
+\subsection*{The determinant hypersurface}
+For a square \(d\times d\) matrix jet with zero determinant, let
+\(a_1\le\cdots\le a_d\) be its Smith orders and put
+\(H=\sum_i a_i\ge N\).
+
+\begin{theorem}\label{thm:det-small-1}
+The Tor module has cyclic lengths \(\ell_i=\min(a_i,H-N)\).
+With \(s=\max_i\ell_i\) and \(L=\sum_i\ell_i\), one has
+\[
+ \text{arc exists}\quad\Longleftrightarrow\quad
+ \Ann_B(\Tor_1^R(\coker X,B))=I_{d-1}(Y).
+\]
+Here \(I_{d-1}\) is the submaximal-minor ideal; equivalently, test
+\(t^s\in I_{d-1}(Y)\). On rejection the last precision is
+\(\max(L,N+s)\). If \(d\ge3\) and \(Y\) is centered at the zero
+matrix, the Tor module alone decides: accept iff \(s=N\) or
+\(s>0\) and \(L=2s\).
+\end{theorem}
+
+\paragraph{Calculation.}
+The alternating resolution is \((X,\operatorname{adj}X)\). Exactness
+over the determinant quotient follows by lifting to the polynomial
+ring and cancelling the nonzero polynomial \(\det X\) in
+\(X\operatorname{adj}X=(\det X)I\), in either order.
+After Smith reduction, coordinate \(i\) has cycles
+\(t^{N-a_i}B\) and boundaries \(t^{H-a_i}B\); their quotient has length
+\(\min(a_i,H-N)\). An invisible pivot permits an exact rank-dropping
+lift. If every pivot is visible, any lift of the Smith diagonal
+factors as \(\operatorname{diag}(t^{a_i})G\) with
+\(G\equiv I\pmod t\). Its determinant therefore has order \(H\),
+so it reaches exactly up to \(H\). The submaximal-minor ideal has
+exponent \(\min(N,H-a_d)\), equal to \(s\) exactly in the arc case.
+In the finite case either \(s=H-N\) or every cyclic length is
+unclipped, giving the displayed cutoff. If \(0<s<N\) in the arc case
+there is one invisible pivot, and the other lengths sum to \(s\).
+In the centered finite case, a unique maximal length forces the
+sum of the others to exceed \(s\); if the maximum repeats, a
+third positive length does the same. At \(s=0\) a centered jet rejects.
+
+\paragraph{Small collisions.}
+At \(N=2\), Smith profiles \((0,0,2)\) and \((0,1,1)\) both give zero
+Tor, but only the first lifts to an arc. The first positive-length
+example is \((0,1,3)\) versus \((0,2,2)\) at \(N=3\): both give
+\(B_1^2\), while the latter stops at precision four.
+
+
+\subsection*{Rank at most one}
+Here let \(X\) be an \(n\times m\) matrix with \(2\le n\le m\),
+and impose all \(2\times2\) minors. Write the Smith orders as
+\(a_1\le\cdots\le a_n\), padded with \(a_j=N\) for \(j>n\).
+Set \(a=a_1\), \(q=a_1+a_2-N\ge0\).
+
+\begin{theorem}\label{thm:det-small-2}
+The cyclic lengths of the universal cokernel's Tor are
+\[
+ \underbrace{q,q}_{\text{first two coordinates}},\qquad
+ a+a_j-N\quad(3\le j\le m).
+\]
+A jet has an arc iff \(a=q\). On rejection the last precision is
+\(N+q\). If \(m>n\), Tor alone suffices: its smallest
+cyclic length, after padding to \(m\) summands, is \(q\) and its
+largest is \(a\). If \(m=n\), the sole ambiguous Tor profiles are all
+\(m\) lengths equal to the same \(q\) with \(0\le q\le N-2\);
+the order of the ideal of entries repairs every collision.
+\end{theorem}
+
+\paragraph{The free segment.}
+Identify \(R\) with the Segre subring \(k[u_i v_j]\)
+of \(k[u_1,\ldots,u_n,v_1,\ldots,v_m]\). The minor relations permit
+swapping column labels between row factors, so monomials with the
+same row and column multisets agree; their images give the distinct
+monomials \(u^\alpha v^\beta\) with \(|\alpha|=|\beta|\).
+For a basis vector \(e_j\) of \(R^m\), the map \(X\) sends
+\(u^\alpha v^\beta e_j\) to \((u_i u^\alpha v^{\beta+e_j})_i\).
+In each fixed weight \((\alpha,\gamma=\beta+e_j)\) its kernel is the
+space of coefficient lists with sum zero. If distinct \(j,l\) occur
+in that weight then \(|\alpha|=|\gamma|-1\ge1\); choose \(i\) with
+\(\alpha_i>0\). The difference of the two basis elements is a sign
+times
+\[
+ u^{\alpha-e_i}v^{\gamma-e_j-e_l}
+       (X_{ij} e_l-X_{il} e_j).
+\]
+Thus the row relations generate the kernel, giving an exact
+free segment through \(X\). Its row and column transformations
+preserve the boundary module (row combinations and the alternating
+two-column expression). At the Smith diagonal the cycles in
+coordinate \(j\) are \(t^{N-a_j}B\) and the boundaries are
+\(t^{\min_{l\ne j}a_l}B\), giving the claimed lengths.
+
+\paragraph{Lifting and collisions.}
+A zero second pivot gives a rank-one lift after lifting the
+invertible Smith changes of basis. Otherwise the first two pivots
+force order \(a_1+a_2\) in their minor and the Smith representatives
+attain this precision simultaneously for every minor.
+In the square case an arc has all lengths equal to \(q=a\).
+A finite jet with the same profile exists exactly when one can
+choose \(a>q\) and set all remaining orders to \(N+q-a<N\),
+with \(a\le N+q-a\). This is equivalent to \(q\le N-2\).
+Reading the order \(a\) of the entry ideal then decides.
+In the \(2\times3\) case the lengths are \((q,q,a)\):
+the least power of \(t\) making the Tor module cyclic is \(q\),
+and the least annihilating power is \(a\).
+
+\paragraph{Formal scope.}
+The pinned Lean 4.19 replay checks Theorem~\ref{thm:det-small-1} and the \(2\times3\)
+case of Theorem~\ref{thm:det-small-2}, given a Smith presentation, using Mathlib's
+actual first left-derived extension of scalars along the jet map.
+Existence of Smith form is an external standard input. The wider
+rank-one calculation above is a paper proof, not a claim about the
+scope of the Lean declarations or about higher rank loci.
+
+% Source: paper/determinantal-all-ranks.tex
+\section{Ordinary determinantal loci in every rank}\label{sec:determinantal-all}
+Let \(k\) be a field, \(N\ge1\), \(B=k[t]/(t^N)\), and \(B_e=B/(t^e)\)
+with \(B_0=0\). Fix \(1\le r<n\le m\). Let \(X\) be the universal
+\(n\times m\) matrix over \(R=k[X]/I_{r+1}(X)\).
+For a jet \(Y\) of rank at most \(r\), use the \(B\)-module
+\(\Tor_1^R(\coker X,B)\), where the evaluation map takes \(X\) to \(Y\).
+Write the ordered, capped Smith exponents \(a_1\le\cdots\le a_n\) of
+\(Y\) and pad by \(a_j=N\) for \(n<j\le m\). An arc lifts \(Y\) to a
+matrix over \(k[[t]]\) whose \((r+1)\)-minors vanish.
+
+\begin{theorem}[Lengths and exact liftability]
+The Tor module is \(\bigoplus_{j=1}^{m}B_{\ell_j}\) with ordered lengths
+\[
+ \ell_j=a_j+\min\left(N,\sum_{\text{\rm first }r\text{ orders excluding }j}a_i\right)-N.
+\]
+Let \(s=\ell_{r+1}\), \(L=\sum_{j\le r+1}\ell_j\), and let \(p\) be the
+capped exponent of the \(r\)-minor ideal, namely
+\[p=\min\left(N,\sum_{i\le r}a_i\right).\]
+There is an arc if and only if \(s=p\). Otherwise the last attainable
+precision is \(\max(L,N+s)\). If \(m>n\), then \(\ell_m=p\), so Tor alone
+determines the full lifting profile.
+\end{theorem}
+
+\paragraph{The universal free segment.}
+The kernel of \(X:R^m\to R^n\) is generated by the signed \(r\)-minor
+vectors on \(r+1\) columns and any \(r\) rows. The inclusion in the
+kernel is Laplace expansion. For the converse, lift a syzygy \(f\)
+to \(k[X]^m\) and add one generic row \(w\). In the generic
+factorization \([X;w]=[P;p_0]Q\) through rank \(r\), the syzygy gives
+\(P Q f(PQ)=0\). Since \(P\) has full column rank over the fraction
+field, \(Q f(PQ)=0\) and hence \(p_0 Q f(PQ)=0\).
+The generic-point embedding for the larger determinantal ring
+\cite[Theorem 7.2]{BV} puts \(w f(X)\) in the ideal of
+\((r+1)\)-minors of \([X;w]\). Extract the part of degree one in \(w\).
+Minors not using \(w\) contribute zero modulo \(I_{r+1}(X)\).
+For the terms using \(w\), the multipliers have degree zero in \(w\).
+Comparing its coefficients gives exactly the signed vectors.
+
+\paragraph{Smith calculation.}
+These vectors are contractions of \((r+1)\)-fold exterior products
+of source vectors against \(r\)-forms pulled back from the target.
+Thus their generated image is transported by invertible changes of
+rows and columns, after any evaluation. In Smith coordinates, cycles
+in coordinate \(j\) form \(t^{N-a_j}B\).
+A signed vector uses \(r\) distinct pivots other than \(j\), so
+boundaries there form the ideal with exponent equal to their
+smallest capped total order. Conversely each such nonzero product
+appears alone in coordinate \(j\), by taking exactly its pivot rows
+and the columns of those pivots together with \(j\). This gives the
+length formula, also when a boundary ideal is zero.
+
+
+\paragraph{The last precision.}
+Put \(H=\sum_{j\le r+1} a_j\ge N\). For \(j\le r+1\), the length
+is \(\min(a_j,H-N)\); for \(j>r+1\) it is \(a_j+p-N\), and the
+two lists concatenate in order. An invisible \((r+1)\)-st pivot
+permits an exact lift: keep the first \(r\) pivots and set the rest to
+zero. If that pivot is visible, in the leading \((r+1)\times(r+1)\)
+block of any power-series representative of a lift, divide row \(i\)
+by \(t^{a_i}\). The resulting matrix is the identity modulo \(t\),
+so its determinant has order zero, and the original minor has
+order exactly \(H\). Smith representatives attain precision \(H\)
+for every minor simultaneously. Invertible Smith row and column
+operations lift to \(k[[t]]\), so this test is independent of the frame.
+Since \(s=a_{r+1}+p-N\), \(s=p\) is exactly invisibility. Otherwise
+\(H=\max(L,N+s)\): if \(H-N\le a_{r+1}\) then \(N+s=H\);
+if \(H-N>a_{r+1}\) then \(L=H\) and \(N+s\le H\).
+
+\begin{theorem}[Every square collision]
+For \(m=n\), a Tor profile occurs for both an arc-liftable and a
+non-arc-liftable jet if and only if, after padding to \(n\) lengths,
+it consists of \(r-1\) zeros followed by \(n-r+1\) copies of one
+\(s\) with \(0\le s\le N-2\).
+Appending a zero column eliminates every such ambiguity.
+\end{theorem}
+
+\begin{proof}
+In an arc-liftable profile the first \(r\) lengths are the first
+\(r\) Smith orders and the tail is constant \(s\).
+For a nonlifting profile with the same lengths, \(s<p\le N\),
+so the common first \(r\) lengths sum to \(s\).
+Write \(h=H-N\ge s\) for the nonlifting jet. If \(s>0\) and two
+of its first \(r\) lengths are positive, they are all strictly
+below \(s\), hence all unclipped by \(h\). Their sum is then the
+sum of the actual first \(r\) Smith orders, giving \(p=s\),
+a contradiction. Thus at most one is positive. If \(s>0\),
+the first \(r-1\) Smith orders vanish, so
+\(s<p=a_r\le a_{r+1}<N\), which gives \(s\le N-2\).
+If \(s=0\), the bound just requires \(N\ge2\); at \(N=1\) no valid
+jet can have its \((r+1)\)-st pivot visible.
+Conversely take Smith vectors
+\((0^{r-1},s,N^{n-r})\) and \((0^{r-1},s+1,(N-1)^{n-r})\),
+where superscripts denote repetition. The formulas give identical
+Tor lengths and an arc versus last precision \(N+s\).
+The appended column reads \(p\) without changing the earlier lengths.
+\end{proof}
+
+At \(r=2,N=3,n=4\), the Smith profiles \((0,1,3,3)\) and
+\((0,2,2,2)\) both give \(B_1^3\), but only the former has an arc.
+The latter stops at precision \(4\). A zero column adds \(B_1\)
+in the first case and \(B_2\) in the second.
+
+\paragraph{Formal and computational scope.}
+The Lean replay uses the actual universal matrix and Mathlib's first
+left-derived extension of scalars. It assumes the universal syzygy
+segment is exact and a transported Smith frame is supplied. It proves
+the boundary ideals, cyclic decomposition, and lift criteria in that
+frame. The generic-row exactness and geometric frame transport above
+are paper arguments. The complete square collision classification
+above is likewise a paper proof, with an independent finite profile
+check. A separate raw calculation checks the \(4\times4\) collision
+and \(4\times5\) repair after basis mixing over \(\mathbb F_5[t]/(t^3)\).
+
+% Source: paper/symmetric-lifting.tex
+\section{Symmetric matrices: two successive probes}\label{sec:symmetric-matrices}
+Let \(k\) be a field of arbitrary characteristic and \(B_N=k[t]/(t^N)\).
+For the universal symmetric \(n\times n\) matrix \(X\) on the locus of
+rank at most \(r\), \(1\le r<n\), write \(R=k[X]/I_{r+1}(X)\).
+The probe of a \(B_N\)-valued jet is the \(B_N\)-module
+\(\Tor_1^R(\coker X,B_N)\). In the ordinary case use the same probe
+with \(R\) the rectangular determinantal ring for the chosen format.
+An arc is a lift to \(k[[t]]\) satisfying the same rank equations;
+in the symmetric case its matrices must remain symmetric.
+
+\begin{theorem}
+The Tor lengths for symmetric jets are given by the ordinary
+determinantal formula for the ordered, capped Smith orders \(a_i\):
+\[
+ \ell_i=a_i+\min\left(N,\sum_{\text{\rm first }r\text{ orders excluding }i}a_j\right)-N .
+\]
+In the ordinary rectangular case with more columns than rows,
+the orders are padded by \(N\). For both families the following
+criterion uses no minor-ideal measurement. When \(N\ge2\), put
+\(L=\ell_{r+1}\) and \(P=\sum_{i\le r}\ell_i\); let \(L'\) be the
+critical length recomputed for the same jet at precision \(N-1\).
+Then an arc exists exactly when
+\[
+    L=N\quad\text{or}\quad (P<N\ \text{and}\ L'\le L).
+\]
+Otherwise the exact last attainable precision is \(\max(P+L,N+L)\).
+At \(N=1\) there is always a constant lift. The second probe is
+computed at precision \(N-1\), not obtained by reducing the first
+Tor module.
+\end{theorem}
+
+\paragraph{The universal kernel in the symmetric case.}
+The signed \(r\)-minor vectors of the ordinary presentation also
+generate the kernel over the symmetric determinantal ring.
+To see this, adjoin a generic symmetric row and column \(w\) and
+a corner \(v\). The factorization \(X=Q C Q^{\mathsf T}\), with
+\(C\) a generic symmetric \(r\times r\) matrix, embeds the quotient
+in the polynomial ring of the factor entries. Indeed the quotient
+is a domain \cite[Theorem 1.13]{Conca}, and on the top \(r\)-minor
+open the Schur complement is \(E^{\mathsf T}C^{-1}E\).
+The choice \(Q=\left(\begin{smallmatrix}I_r\\E^{\mathsf T}C^{-1}\end{smallmatrix}\right)\)
+recovers the entire localized generic matrix. The top minor is
+nonzero by the rank-\(r\) diagonal specialization.
+
+Lift a syzygy \(f\) to the polynomial ring. In the enlarged
+factorization the new row times \(f\) vanishes: full generic column
+rank of \(Q\) gives \(C Q^{\mathsf T} f=0\). By the embedding
+\(w f\) belongs to the enlarged minor ideal. Give \(w\) weight one
+and \(v\) weight two, and extract the terms of weight one.
+Minors using the new index twice have weight two, while those using
+it once give the signed \(r\)-minor vectors after expansion in \(w\).
+Terms from the old minors vanish modulo \(I_{r+1}(X)\).
+This proves exactness of the free segment without dividing by two.
+The ordinary Smith calculation in the companion then gives the
+cyclic lengths, since exterior contraction transports the evaluated
+minor-vector image under invertible row and column changes.
+
+
+\paragraph{Why symmetry costs no lifting precision.}
+Consider a symmetric jet whose \((r+1)\)-st ordinary Smith pivot
+is invisible. If \(U\) is its left Smith change, the rows past
+\(r\) of \(UY\) vanish, since right multiplication by an invertible
+matrix does not change which rows vanish. Hence the symmetric matrix
+\(UYU^{\mathsf T}\) has both rows and columns past \(r\) zero.
+Lift the leading symmetric block and the invertible \(U\) to
+\(k[[t]]\); undoing the congruence gives the desired symmetric arc.
+In the visible-pivot case the ordinary Smith minor gives an upper
+bound \(H=\sum_{i\le r+1}a_i\) on the last precision.
+
+In fact any symmetric power-series representative attains precision \(H\).
+To see this, apply lifted left and right Smith operations solely to test its
+minor ideal. Row \(i\) of the resulting matrix is divisible by \(t^{a_i}\),
+since it equals the Smith diagonal modulo \(t^N\) and \(a_i\le N\).
+Every \((r+1)\)-minor is therefore divisible by \(t^H\). The minor
+ideal is unchanged by these operations. This calculation makes no
+assumption about diagonalization by congruence, including in characteristic
+two.
+
+\paragraph{Recovering the decision from two levels.}
+Write \(A=a_{r+1}\) and \(C=\min(N,\sum_{i\le r}a_i)\).
+With \(H=\sum_{i\le r+1} a_i\), the first \(r+1\) lengths are
+\(\min(a_i,H-N)\); in particular \(L=A+C-N\).
+On truncation the orders are capped at \(N-1\), so
+\[
+ L'=\min(N-1,A)+\min(N-1,C)-(N-1).
+\]
+Thus \(L'>L\) iff both \(A,C<N\). If \(C=N\), then \(H-N\ge A\)
+and \(P=\sum_{i\le r}a_i\ge N\); if \(C<N\) then \(P\le C<N\).
+These observations recover the criterion \(A=N\) without reading
+\(C\) directly. When \(A<N\), the length formula also gives
+\(H=\max(P+L,N+L)\), as in the ordinary companion.
+
+\paragraph{A characteristic-two control.}
+For \(r=1,N=3\) over \(\mathbb F_2\), compare
+\(\left(\begin{smallmatrix}t&0\\0&0\end{smallmatrix}\right)\) and
+\(\left(\begin{smallmatrix}0&t^2\\t^2&0\end{smallmatrix}\right)\).
+Both give lengths \((1,1)\). At precision two the former still gives
+\((1,1)\), while the latter gives \((2,2)\); their outcomes are an arc
+and last precision four, respectively. Appending a matching zero
+row and column adds length one or two, respectively, so a single
+larger symmetric probe also distinguishes this pair.
+
+\paragraph{Checked scope.}
+Lean uses the actual universal cokernels and Mathlib's first
+left-derived extension of scalars at both precisions.
+The universal kernel exactness and the two transported free-segment
+Smith frames remain explicit inputs. The geometric lifting
+comparison under ordinary Smith data and the characteristic-two
+regression are checked in Lean. The separate raw calculation checks
+the example under all invertible binary congruences and enumerates
+the possible corrections through precision five.
+
+% Source: paper/pfaffian-lifting.tex
+\section{Alternating matrices: Pfaffian lifting}\label{sec:alternating-matrices}
+Let \(k\) be any field, \(B=k[t]/(t^N)\), \(N\ge1\), and
+\(B_e=B/(t^e)\) with \(B_0=0\). Alternating matrices have zero
+diagonal, also in characteristic two. Let \(R\) be the coordinate
+ring of the universal alternating \(n\times n\) matrix \(X\) with its
+size-\((2r+2)\) Pfaffians zero, where \(1\le r<m=\lfloor n/2\rfloor\).
+For a jet of this scheme, the probe is
+\(\Tor_1^R(\coker X,B)\). Write \(a_1\le\cdots\le a_m\) for the
+capped alternating block orders: the congruence normal form has
+blocks \(t^{a_i}\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\),
+and one zero coordinate in odd size.
+
+\begin{theorem}[Exact lifting profile]
+Set \(C=\min(N,\sum_{i\le r}a_i)\) and
+\[
+ \ell_i=a_i+\min\left(N,\sum_{\text{\rm first }r\text{ orders excluding }i}a_j\right)-N .
+\]
+The cyclic lengths of the probe are two copies of each ordered
+\(\ell_i\), and one more length \(C\) at the end if \(n\) is odd.
+Pad zero lengths to recover all \(n\) positions.
+Let \(L=\ell_{r+1}\) and \(P=\sum_{i\le r}\ell_i\), counting each
+block only once. An arc exists iff \(L=C\); on rejection the
+last attainable precision is \(\max(P+L,N+L)\).
+\end{theorem}
+
+\begin{theorem}[Two successive Tor modules suffice]
+For \(N\ge2\) compute \(L'\) by applying the same readout to the jet
+at precision \(N-1\). An arc exists iff
+\[
+ L=N\quad\text{or}\quad (P<N\ \text{and}\ L'\le L).
+\]
+No Pfaffian-content label or comparison map is needed.
+At \(N=1\) a constant lift suffices.
+\end{theorem}
+
+\paragraph{Free segment and lengths.}
+For a set of \(2r+1\) indices, the vector of signed Pfaffians
+obtained by deleting one index at a time lies in the kernel of \(X\),
+by Pfaffian expansion. For generation, add a row \(w\) and its
+opposite column. Under the generic symplectic factorization the
+original matrix is \(YJY^{\mathsf T}\), with \(Y\) of full generic
+column rank \(2r\) and \(J\) invertible. A kernel vector \(f\) gives
+\(JY^{\mathsf T}f=0\) by cancellation of \(Y\) over the fraction
+field. Hence the new row times \(f\) vanishes under the enlarged
+factorization. Hashimoto's generic embedding
+\cite[Theorem 17]{Hashimoto} puts this polynomial in the enlarged
+Pfaffian ideal. Taking degree one in \(w\), the old Pfaffians
+contribute zero in \(R\), and the others expand into exactly the
+signed vectors. No division by two is used.
+
+The signed-vector map is contraction of the Pfaffian \(2r\)-form
+against \((2r+1)\)-fold exterior products, so congruence transports
+its image. In a block coordinate, cycles are \(t^{N-a_i}B\).
+The boundary products use \(r\) entire blocks other than \(i\),
+giving the lengths above. The unpaired coordinate has all cycles
+and boundary ideal \(t^C B\).
+
+
+\paragraph{Congruence, cutoff, and truncation.}
+An off-diagonal entry of least order, after factoring that power
+of \(t\), gives an invertible alternating \(2\times2\) block. The
+alternating Schur complement splits it off, working over the
+quotient where the factor has been removed. Induction yields
+the block normal form; the congruence lifts invertibly to \(k[[t]]\).
+If \(a_{r+1}=N\), keep the first \(r\) blocks and set the others
+to zero. Otherwise the Pfaffian of the first \(r+1\) blocks in
+every lift has order exactly \(H=\sum_{i\le r+1}a_i\): in its
+expansion the term using all original pairs has order \(H\);
+an alternative matching replaces both edges incident to at least
+one whole pair by entries of order \(\ge N>a_i\), hence has
+strictly larger order. The block representatives attain precision
+\(H\) for every Pfaffian simultaneously.
+The first \(r+1\) lengths are \(\min(a_i,H-N)\); checking whether
+\(H-N\le a_{r+1}\) gives \(H=\max(P+L,N+L)\) on rejection.
+
+Truncation caps each order at \(N-1\). If \(A=a_{r+1}\),
+then \(L=A+C-N\) and
+\(L'=\min(A,N-1)+\min(C,N-1)-(N-1)\).
+Thus \(L'>L\) exactly when both \(A\) and \(C\) are below \(N\).
+If \(C=N\), then \(P\ge N\), since \(H-N\ge A\) and the first
+\(r\) lengths are unclipped. If \(C<N\), then \(P\le C<N\).
+Together with \(L=N\) iff \(A=C=N\), this proves the two-level
+criterion. \(L'\) is obtained by recomputing Tor at the smaller
+jet, not by tensoring the original Tor module.
+
+\paragraph{Exactly what one even-size module can forget.}
+The ambiguous block-length lists have \(r-1\) initial zeros
+followed by the constant length \(s\), with \(0\le s\le N-2\).
+Indeed, an arc list has its first \(r\) lengths equal to its
+first \(r\) orders and its tail equal to \(C\).
+To match a failing jet requires \(s=L<C\le N\), so the initial
+lengths sum to \(s\). If \(s>0\) and two initial lengths are
+positive, they are all below \(s\) and hence unclipped, forcing
+\(C=s\), a contradiction. Otherwise all but the last initial
+length vanish. For \(s>0\) this forces the first \(r-1\) failing
+orders to vanish and \(s<a_r\le a_{r+1}<N\).
+For \(s=0\), ambiguity is impossible at \(N=1\).
+Conversely the block orders
+\((0^{r-1},s,N,\ldots,N)\) and
+\((0^{r-1},s+1,N-1,\ldots,N-1)\)
+realize the same lengths, with an arc versus last precision \(N+s\).
+Appending one matching zero row and column in even size adds
+the missing length \(C\) in the new odd-size probe.
+
+For rank bound two and size four, the profiles \((0,2)\) and
+\((1,1)\) give the smallest collision, at \(N=2\).
+At \(N=3\), the centered profiles \((1,3)\) and \((2,2)\)
+both give \(B_1^4\) but have an arc versus last precision four.
+Centered jets with \(r\ge2\) cannot have the ambiguous pattern
+when \(L>0\); their single-level test is \(0<L=\min(N,P)\).
+
+\paragraph{Scope.}
+The Lean comparison uses the universal Pfaffian cokernel and
+Mathlib's first left-derived extension of scalars. It takes universal
+syzygy exactness and the transported congruence frame as explicit
+inputs, proved here on paper. Independent raw finite-field checks
+include characteristic two and wrong-sign controls in characteristic five.
+\clearpage
+\part{Complexes and quiver relations}
+
+% Source: paper/complex-lifting.tex
+\section{Two-step and bounded free complexes}\label{sec:bounded-complexes}
+Let \(k\) be a field, \(D=k[[t]]\), \(R=D/(t^N)\), and \(N\ge1\).
+Let \(C=(R^\ell\xrightarrow{b}R^n\xrightarrow{a}R^m)\) be a complex
+of finite free modules. A lift to precision \(M\ge N\) means lifting
+both matrices to \(D/(t^M)\) with zero product. An arc lifts them to
+\(D\); the middle module is shared throughout.
+
+\begin{theorem}[The obstruction gives the exact cutoff]
+Choose representatives \(A,B\) over \(D\). The class
+\[
+ \theta_C=[AB/t^N\bmod t^N]\quad\text{in}\quad
+ \mathcal O_C=\operatorname{Mat}_{m,\ell}(R)/\{aU+Vb\}
+\]
+is independent of the representatives. A lift to precision \(N+d\)
+exists if and only if \(\theta_C\in t^{\min(d,N)}\mathcal O_C\).
+An arc exists if and only if \(\theta_C=0\).
+If \(\theta_C\ne0\), the last precision is \(N\) plus its greatest
+divisibility depth in \(\mathcal O_C\).
+Passing precision \(2N-1\) suffices for an exact arc, and for
+\(N\ge2\) this uniform threshold is sharp.
+\end{theorem}
+
+\paragraph{The linear range.}
+The hypothesis \(ab=0\) gives \(AB=t^N E\). Changing the
+representatives by \(t^N V,t^N U\) changes \(E\bmod t^N\)
+by \(aU+Vb\). For \(0\le d\le N\), the quadratic tail
+\(t^{2N}VU\) does not affect precision \(N+d\).
+Thus the equation is solvable just when the class of \(E\) lies
+in \(t^d\mathcal O_C\).
+
+\paragraph{Why precision \(2N-1\) is enough.}
+Assume the input lifts that far. Make a Smith change on \(a\) at
+precision \(N\), applying the matching intermediate change to \(b\).
+Lift the invertible basis changes to \(D\). Each visible row of a
+lifted \(A\) then has the form \(t^{a_i}\lambda_i\) with
+\(a_i<N\) and \(\lambda_i=e_i^{\mathsf T}+t^{N-a_i}v_i\).
+The product equation at precision \(2N-1\) forces
+\(\lambda_i b=0\) over \(R\), since \(2N-1-a_i\ge N\).
+Extend the \(\lambda_i\) by standard rows to an invertible middle
+change \(W\equiv I\pmod t\). Lift \(Wb\) with these visible rows
+identically zero, and undo \(W\). With \(A'=\operatorname{diag}(t^{a_i})W\),
+using zero rows for the invisible pivots, the resulting product is
+exactly zero. More generally the same argument uses just
+precision \(N+\max_i a_i\) if there is a visible pivot of \(a\).
+When \(a=0\), set its lift to zero. At \(N=1\) the constant pair
+suffices. For \(N\ge2\), the scalar pair \(t^{N-1},t^{N-1}\)
+has last precision \(2N-2\), proving sharpness.
+
+
+\subsection*{What the obstruction sees}
+
+\paragraph{A relative-position calculation.}
+Write separate Smith forms on series representatives,
+\[
+ A=L_0 \operatorname{diag}(t^{\alpha_i})P_0,\qquad
+ B=Q_0 \operatorname{diag}(t^{\beta_j})R_0.
+\]
+Retain the relative intermediate change \(S=P_0Q_0\).
+In the outer frames, the boundary ideal in position \(i,j\)
+is \(t^{\min(\alpha_i,\beta_j)}R\). The corresponding obstruction
+entry is the class of \(t^{\alpha_i+\beta_j}S_{ij}/t^N\).
+A zero pivot contributes no obstruction.
+Thus a finite pair contributes only if
+\[
+ \alpha_i+\beta_j+\operatorname{ord}(S_{ij})-N
+       <\min(N,\alpha_i,\beta_j).
+\]
+The least contributing depth gives the last precision.
+Separate Smith data without \(S\) cannot give this readout.
+
+For example, at \(N=4\) take
+\(A=\operatorname{diag}(t^2,0)\) and
+\(B_e=\left(\begin{smallmatrix}t^{2+e}&0\\t^2&0\end{smallmatrix}\right)\)
+for \(e=0,1,2\). All three pairs have the same separate Smith data;
+their outcomes are last precisions four, five, and an arc,
+respectively. The first visible row tests the entry \(t^e\) of the
+obstruction modulo \(t^2\).
+
+\paragraph{Both matrices can need to move.}
+At \(N=4\) take
+\[
+ A=(t^3,t^3,t^2),\qquad
+ B=\begin{pmatrix}t&0\\ t^2&t^3\\-t^2&0\end{pmatrix}.
+\]
+The product is \((t^5,t^6)\).
+Fixing this representative of \(A\) prevents precision six,
+since all changes to \(AB\) then have order at least six.
+Fixing this representative of \(B\) prevents precision seven,
+since the second column cannot change below order seven.
+But replacing \(A_{11}\) by \(t^3-t^4\) and \(B_{32}\) by \(-t^4\)
+makes the product exactly zero.
+
+\paragraph{Homological meaning and checked scope.}
+In degrees \(-2,-1,0\), the degree-two cohomology of the
+endomorphism complex is exactly \(\mathcal O_C\) in coordinates.
+For a chain map \((F,G,H):C\to C'\), lift its components and
+divide the discrepancies \(FA-A'G\), \(GB-B'H\) by \(t^N\).
+The identity
+\[
+ FAB-A'B'H=(FA-A'G)B+A'(GB-B'H)
+\]
+makes the difference of transported obstructions a mixed boundary.
+This yields naturality in the mixed Hom quotient and invariance
+of the lifting profile under homotopy equivalence.
+Lean checks the obstruction, exact thresholds, naturality and
+descent along homotopy retracts. Its pivot induction does not require
+supplied Smith data. Identification with bundled derived-category
+Hom is not part of the formal comparison.
+Independent enumeration compares all 2,464 length-two
+\(2\times2\) complexes over \(\mathbb F_2\) with the criterion.
+
+
+\subsection*{Assembling longer complexes}
+Let \(a_i\) denote the arrows of a bounded complex of finite free
+\(R\)-modules, indexed so that \(a_i a_{i+1}=0\).
+The following criterion is about existence of a lift of the original
+jet, not preservation of a particular collection of higher tails.
+
+\begin{theorem}[Pairwise lifts suffice]
+For \(M\ge N\), a simultaneous lift through \(M\) exists exactly
+when every consecutive pair of arrows has a lift through \(M\).
+The same holds for arcs. The least finite cutoff among the pairs
+is the cutoff for the whole complex. In particular \(2N-1\) is
+again a sufficient and uniformly sharp precision for an arc.
+\end{theorem}
+
+\paragraph{Splicing the shared arrow.}
+If \(X,Y\) over \(D\) agree modulo \(t^N\), there are matrices
+\(P,Q\) such that \(Z=XQ=PY\) also agrees with both.
+Make left and right Smith changes on \(X\) and apply the same
+changes to \(Y\). In these frames keep just the rows of \(Y\) at
+visible pivots of \(X\), deleting all other rows. Every kept row
+is divisible by its pivot. The result has both factorizations;
+undo the changes to recover the assertion. Lean verifies this
+lemma by pivot induction without supplying Smith data.
+Given pairwise lifts \(L_i,R_i\) of \(a_i,a_{i+1}\), splice each
+shared arrow as \(D_i=R_{i-1}Q_{i-1}=P_i L_i\),
+keeping the initial and terminal arrows when unshared.
+Then \(D_iD_{i+1}=P_i(L_iR_i)Q_i\), so all products vanish at
+the desired precision. This proves the theorem.
+
+\paragraph{The curvature class.}
+The tuple \(E_i=A_i A_{i+1}/t^N\) of divided products of series lifts
+defines a class \(\theta\) in \(H^2(\operatorname{End} C)\).
+Associativity proves the cocycle relation; changing the lifts
+adds the boundary \(a_iU_{i+1}+U_i a_{i+1}\).
+The criterion through \(N+d\) is equivalent to divisibility of
+\(\theta\) by \(t^d\) in that cohomology, or in the larger quotient
+of all degree-two cochains by boundaries. Indeed, for a higher
+lift \(D_i\), the tuple \(D_iD_{i+1}/t^{N+d}\) is itself a
+cocycle after reduction, again by associativity. It witnesses
+divisibility \emph{inside} cohomology. Conversely, use the boundary
+correction as in the two-step case and the proven arc horizon.
+This is not a saturation assertion for arbitrary classes: over
+\(k[t]/(t^2)\) with successive scalar maps \(t,0,0\), the cocycle
+\((0,t)\) is divisible by \(t\) in the larger quotient but not in
+cohomology. Its second component is unchanged by boundaries,
+and the second component of a cocycle must be killed by \(t\).
+
+\paragraph{A four-term control.}
+At \(N=4\) take successive matrices
+\[
+ A=(t,-t^2),\qquad B=\begin{pmatrix}t^3&0\\t^2&t^3\end{pmatrix},
+ \qquad C=(t^2,-t)^{\mathsf T}.
+\]
+The common correction \(J=B+t^4E_{12}\) makes \(AJ=JC=0\).
+The isolated correction \(J+t^5E_{11}+t^4E_{21}\) kills the first
+product but not the second; \(J+t^4E_{21}+t^5E_{22}\) does the reverse.
+The checked result is joint existence, not agreement of these two
+particular corrections. Lean verifies the splice, cutoff,
+coordinate curvature and mixed naturality. Independent enumeration
+at ranks \(1,2,2,1\) found no pairwise versus joint mismatch among
+all 2,464 length-two complexes over \(\mathbb F_2\).
+
+% Source: paper/rank-complexes.tex
+\section{Rank bounds and exact ranks on complexes}\label{sec:rank-complexes}
+\noindent\emph{Jets of finite complexes with minor equations can be tested for lifting by separating the composition equations from the minor equations. We give the exact cutoff, a sharp uniform arc horizon, and a criterion for prescribed generic ranks, over every field.}
+Put \(D=k[[t]]\). Fix \(N\ge1\), dimensions \(v_i\), and nonnegative bounds \(r_i\). Let \(A_i:D^{v_{i+1}}\to D^{v_i}\) represent a jet modulo \(t^N\). A length-\(M\) lift fixes that jet and satisfies \(A_iA_{i+1}=0\) and vanishing of all size-\((r_i+1)\) minors modulo \(t^M\). An arc satisfies the equations over \(D\). Use zero-dimensional padding at the ends.
+
+\begin{theorem}
+At any length \(M\ge N\), and for arcs, a joint lift exists if and only if each consecutive pair lifts without rank bounds and each differential independently lifts with its rank bound.
+\end{theorem}
+\begin{proof}
+Necessity is immediate. Assemble the unrestricted pair lifts using the common-representative lemma from the companion note on bounded complexes: if \(X,Y\) agree modulo \(t^N\), there is a common representative \(XQ=PY\) with that same reduction. At each shared arrow retain the expression as a right multiple of the representative for the pair on its left and a left multiple of the one for the pair on its right. This preserves both pair equations and yields a joint unrestricted lift \(D_i\).
+
+Independently choose \(G_i\) satisfying the minors. Splice \(G_i,D_i\) to get \(E_i=L_iG_i=D_iS_i\), then splice \(E_i,D_i\) to get \(C_i=P_iD_i=E_iQ_i\). Every step fixes the original jet. The identities \(C_i=P_iD_i=D_iS_iQ_i\) preserve composition, while \(C_i=L_iG_iQ_i\) preserves minor vanishing by Cauchy--Binet. This does not require invertible multipliers.
+\end{proof}
+
+\begin{theorem}
+Let \(L_{\rm prod}\) be the unrestricted cutoff, with infinity for an arc. For each nonvacuous bound \(r_i<\min(v_i,v_{i+1})\), let \(\alpha_{ij}\) be the sorted Smith orders of the jet, capped at \(N\) and indexed from zero. The cutoff for the rank-bounded problem is
+\[
+ \min\left(L_{\rm prod},\
+ \min_{\{i:\ r_i<\min(v_i,v_{i+1}),\,\alpha_{i,r_i}<N\}}
+ \sum_{j=0}^{r_i}\alpha_{ij}\right),
+\]
+with empty minimum infinity. Call an arrow enabled when \(v_i,v_{i+1},r_i>0\). Let \(h\) be the maximum of \(1\), the values \(r_i+1\) for nonvacuous bounds, and \(2\) if there is an enabled consecutive pair. The least uniform deciding precision for arcs is \(1+h(N-1)\).
+\end{theorem}
+\begin{proof}
+The unrestricted cutoff is the minimum of the pair cutoffs. If a differential has at most \(r_i\) visible pivots, dropping invisible pivots gives a rank-bounded arc. Otherwise the first \(r_i+1\) pivots give a minor of order \(s=\sum_{j=0}^{r_i}\alpha_{ij}\), and every minor vanishes mod \(t^s\). In the lifted Smith frame, replacing \(\ell>0\) columns of the leading pivot minor by error columns gains at least \(\ell(N-\alpha_{i,r_i})>0\) in the determinant. Thus this minor has exact order \(s\) in every lift. Apply the independent tests.
+
+The unrestricted horizon is \(2N-1\). Disabled arrows can be zero, and when no enabled pair exists there is no composition obstruction after making that choice. Every finite minor cutoff is at most \((r_i+1)(N-1)\). Lean gives the uniform minor bound by least-order pivot induction and the Schur determinant identity, without supplied Smith frames. Sharp examples put a \(t^{N-1}I_{r_i+1}\) corner in one arrow, or place consecutive single entries \(t^{N-1}\) with nonzero product in an enabled pair. Their leading minor or product survives every lift. For \(N=1\) or \(h=1\) the horizon is already \(N\).
+\end{proof}
+
+
+\begin{theorem}
+An arc with generic ranks exactly \(e_i\) exists if and only if an arc with ranks at most \(e_i\) exists and \(e_0\le v_0\), \(e_i+e_{i+1}\le v_{i+1}\) for all \(i\), including the zero-padded last index.
+\end{theorem}
+\begin{proof}
+Necessity follows over the fraction field. Suppose \(B\) has current rank \(b<e_i\) and a nonzero \(b\)-minor on rows \(I\) and columns \(J\). For neighbors \(L,R\) with \(LB=BR=0\), the capacities give nonzero \(x\in\ker L\) vanishing on \(I\) and \(y\in\ker R^{\mathsf T}\) vanishing on \(J\). Indeed each restricted kernel has dimension at least its ambient dimension minus \(b\) minus the corresponding neighboring rank. Clear denominators, or use the signed cofactor construction checked in Lean. The change \(B\mapsto B+t^Nxy^{\mathsf T}\) fixes the jet and products. It raises rank by exactly one: the rank increases by at most one, and the pivot minor bordered by nonzero coordinates \(x_p,y_q\) gains the nonzero term \(t^Nx_p y_q\) times the old pivot determinant, up to sign. Increase the arrows to their targets in order.
+\end{proof}
+\paragraph{Control.} At \(N=4\) set \(A=t^3[I_3\mid e_1]\), \(B=(-t,0,0,t+t^2)^{\mathsf T}\), with bounds \((2,1)\). The product \(t^5e_1\) is corrected by changing \(A_{11}\) to \(t^3+t^4\); a third minor retains order nine under every lift. The corrected first three columns have determinant \((t^3+t^4)t^6\), and any other third minor is divisible by \(t^9\). The original jet fixes the leading coefficient of the first minor, so no length-ten lift exists. Thus the exact last length is nine.
+
+\paragraph{Lean.} See \texttt{RSGlue}, \texttt{RSFormula}, \texttt{RSPair}, and \texttt{RSExact} in \texttt{lean/rank-complexes}. The numeric cutoff takes individual Smith frames as inputs; the uniform theorem does not. This note concerns rank and composition equations, not a new identification of derived Tor.
+
+% Source: paper/quiver-lifting.tex
+\section{Quivers with all length-two products zero}\label{sec:quiver-lifting}
+\noindent\emph{For a finite quiver with rank caps on its arrows, a jet lifts if and only if every stacked vertex pair lifts and every arrow meets its determinantal lifting condition. Checking paths individually does not suffice. We give exact cutoffs and a sharp uniform arc horizon, including for loops.}
+Let \(D=k[[t]]\) for a field \(k\), and fix matrices \(A_e: D^{n_{s(e)}}\to D^{n_{t(e)}}\) modulo \(t^N\), \(N\ge1\). Impose \(A_eA_f=0\) for every composable pair and the vanishing of all size-\((r_e+1)\) minors on each arrow. A length-\(M\) lift fixes the original jet and solves these equations modulo \(t^M\); an arc solves them over \(D\). At a vertex \(v\) let \(L_v\) stack the outgoing arrows and \(R_v\) concatenate the incoming arrows.
+\begin{theorem}\label{thm:quiver-local}
+At any length \(M\ge N\), and for arcs, the joint lifting condition is equivalent to independent lifting of the equations \(L_vR_v=0\) at every vertex and independent determinantal lifting at every arrow.
+\end{theorem}
+\begin{proof}
+Choose local representatives for each stacked vertex pair, allowing the two occurrences of a loop to differ. For any arrow \(e\), let \(B_e\) be its outgoing representative and \(C_e\) its incoming representative. They have the same reduction. The common-representative lemma gives \(D_e=P_eB_e=C_eQ_e\) with that reduction. Thus \(D_eD_f=P_e(B_eC_f)Q_f=0\) at the required precision, including when \(e=f\). Given separate rank-bounded lifts \(G_e\), two further splices produce \(D'_e=P'_eD_e=D_eQ'_e=U_eG_eV_e\). The first two expressions preserve each product and the third preserves every minor condition by Cauchy--Binet.
+\end{proof}
+
+\paragraph{Exact cutoff.} Write \(\theta_v=[L_vR_v/t^N]\) modulo \(t^N\) in the quotient of the space of matrices by \(L_vU+VR_v\). The two-step criterion gives a vertex cutoff \(N+\max\{j\ge0:\theta_v\in t^j\mathrm{Ob}_v\}\) for \(\theta_v\ne0\), and infinity for zero. The arrow cutoff is the sum of the first \(r_e+1\) capped Smith orders if those pivots are all visible, and infinity otherwise. Ignore vacuous bounds. The joint cutoff is the minimum of these contributions, with infinity meaning an arc. Lean checks this reading with supplied individual Smith presentations.
+
+\begin{theorem}
+Call an arrow enabled if both endpoint dimensions and its cap are positive. Put \(h=\max(\{1\}\cup S\cup P)\), where \(P=\{2\}\) if a composable pair of enabled arrows exists (possibly the same loop), and \(P=\varnothing\) otherwise. The set \(S\) consists of \(r_e+1\) for nonvacuous bounds, omitting positive loop caps with \(2(r_e+1)>n_{s(e)}\). Then the sharp uniform deciding precision is \(1+h(N-1)\).
+\end{theorem}
+\begin{proof}
+The two-step and minor tests give the upper bound using horizons \(2N-1\) and \(1+(r_e+1)(N-1)\), respectively. An omitted positive loop cap is automatic on arcs, since an endomorphism of square zero has rank at most half the dimension. If there is no enabled path, setting disabled arrows to zero leaves no product condition. For sharpness an enabled path admits a jet with single-entry \(t^{N-1}\) maps whose product has order \(2N-2\), also for a repeated loop. For an effective minor cap use a rank-\((r_e+1)\) corner times \(t^{N-1}\) in one arrow, with all others zero. For a loop place the corner in disjoint source and target coordinates so it squares to zero. The leading product or minor cannot be altered by changing any tail. The cases \(h=1\) and \(N=1\) are immediate from \(M\ge N\).
+\end{proof}
+
+\paragraph{Why paths alone do not suffice.}
+For \(N\ge3\) take the incoming column \(B=(0,t^{N-1})^{\mathsf T}\) and outgoing rows \(A_1=(t^{N-2},0)\) and \(A_2=(t^{N-2},-t^{N-1})\). Each path admits an arc independently; on the second path change \(B_1\) to \(t^N\). With a common column the product difference has fixed leading term \(-t^{2N-2}\). The original representatives attain length \(2N-2\), and no lift attains the next length.
+
+\paragraph{A capacity warning for exact ranks.} At \(N=2\), take two incoming columns that form \(tI_2\) and an outgoing zero row. The incoming aggregate has generic rank two in every lift, so the outgoing arrow must stay zero. Prescribing rank one on each arrow is impossible even though the two maxima of individual prescribed ranks add to two.
+
+\paragraph{Lean.}
+The replay in \texttt{lean/quiver-lifting} checks gluing, the cutoff with supplied data, the sharp uniform horizon, and signed examples. This is a local two-step obstruction calculation, not a comparison with a global quiver cohomology group or derived Tor.
+
+\subsection*{Prescribing exact generic ranks}
+For a jet matrix \(A\), let \(s(A)\) be the number of its Smith orders strictly below \(N\). This is the least possible generic rank among its lifts: discard the invisible pivots for the upper bound, and use a leading visible minor in Smith coordinates for the lower bound. Put \(K=k((t))\). For given nonnegative ranks \(e_i\), use the budgets
+\[
+ p_v=\max\bigl(s(R_v),\max_{t(i)=v} e_i\bigr),\qquad
+ c_v=\max\bigl(s(L_v),\max_{s(i)=v} e_i\bigr)
+\]
+with empty maxima zero.
+\begin{theorem}
+There is an arc with all generic ranks exactly \(e_i\) if and only if each vertex product admits a lift through length \(2N-1\), \(s(A_i)\le e_i\) for each arrow, and \(p_v+c_v\le n_v\) for each vertex. In the first test the two occurrences of a loop may vary independently.
+\end{theorem}
+\begin{proof}
+Necessity follows because the combined incoming image lies in the common outgoing kernel over \(K\): their rank budgets add to at most \(n_v\). Each arc also supplies the finite vertex lift.
+
+For sufficiency the two-step horizon gives independent exact vertex lifts. Trim each of the two aggregate matrices against a least-rank lift of its jet. Specifically, the double splice with a congruent least-rank lift \(G\) turns any \(D\) into a congruent \(D'=PD=DQ=UGV\). The two aggregate trims preserve the local product. Their ranks are now \(s(R_v)\) and \(s(L_v)\), respectively. Choose a subspace \(W_v\) of dimension \(p_v\) between the trimmed incoming image and the trimmed outgoing kernel over \(K\).
+
+For each arrow, splice the two endpoint representatives as in Theorem~\ref{thm:quiver-local}. The common representative lands in \(W_{t(i)}\) and kills \(W_{s(i)}\). Trim it against a least-rank individual lift by a double splice; the left- and right-factor representations keep both conditions. It now has rank at most \(e_i\). The induced map \(K^{n_{s(i)}}/W_{s(i)}\to W_{t(i)}\) has domain and codomain of dimensions at least \(e_i\). In adapted bases, add missing diagonal entries multiplied by \(t^N\) and a nonzero common denominator clearing their matrix entries in the original bases. The rank becomes \(e_i\); a map already of rank \(e_i\) stays unchanged. Products remain zero because all arrows land in and kill the fixed spaces at their respective endpoints. This works for loops and for distinct parallel arrows.
+\end{proof}
+\paragraph{Formalization boundary.}
+The Lean proof uses nonzero minors and rank-one corrections directly over \(D\); it need not choose fraction-field complements. See \texttt{QuiverJet.solve}, \texttt{solve\_smith}, \texttt{solve\_curvature} and \texttt{relative}. The numerical version takes supplied Smith presentations; the intrinsic version uses least achievable upper ranks. The relative theorem freezes already exact arrows in a supplied common framed representative, not arbitrary higher coefficients of initial local lifts. Exact rank here means rank over \(K\), not rank on the finite nonreduced quotient.
+
+% Source: paper/quiver-selected-relations.tex
+\section{Selected products and the missing corner}\label{sec:selected-relations}
+\noindent\emph{A complete-bipartite condition on the graph of selected relations reduces lifting to the square-zero case. For loopless quivers the condition is also necessary for the uniform \(2N-1\) horizon without rank caps. The three-edge missing corner has sharp horizon \(3N-2\), even though both of its maximal stars can lift independently.}
+Let \(D=k[[t]]\) over a field of any characteristic. Fix a finite quiver and require \(A_iA_j=0\) for selected composable pairs \(iRj\). The matrices of a jet are specified modulo \(t^N\), \(N\ge1\). At a vertex form a bipartite graph of outgoing and incoming arrow occurrences, with edge \(iRj\); the two occurrences of a loop are distinct. Say the pattern is rectangular if every nonisolated component is complete bipartite.
+\begin{theorem}
+For a rectangular pattern, split each vertex into the components of its role graph. The exact lifting test is the square-zero test on this split quiver: stack the outgoing and incoming arrows separately at each component, and independently test each arrow's minors if rank caps are imposed. The least uniform deciding precision is \(1+h(N-1)\), with \(h\) the maximum of \(1\), \(2\) if an enabled selected path exists, and the effective minor sizes \(r_i+1\). An arrow is enabled if its cap and both endpoint dimensions are positive. A bound is effective if it is nonvacuous, except that a positive cap on a loop is omitted when its square is selected and \(2(r_i+1)>n_{s(i)}\).
+\end{theorem}
+\begin{proof}
+Give each role component, including isolated occurrences, its own copy of the original vertex space. Keep each arrow once, with endpoints given by its two roles. Rectangularity makes the pairs composable in this new quiver exactly the selected pairs. Thus the sharp horizon, exact cutoff as a minimum of stacked vertex and minor cutoffs, and the exact generic-rank criterion all follow from the square-zero results. In particular the aggregate rank budgets are per component, not per original vertex. A loop becomes a loop after the split exactly when its self-product was selected.
+\end{proof}
+For arbitrary patterns, splitting by components no longer preserves the equations. One can still use separate role representatives \(O_i,I_i\), each shared across all relations in its role: the common-representative lemma gives \(D_i=P_iO_i=I_iQ_i\), so \(D_iD_j=P_i(O_iI_j)Q_j\). A second splice adds independent minor constraints. The difficulty is satisfying overlapping requirements on a \emph{single} role representative.
+
+\begin{theorem}[The missing corner]
+For conformable matrices with equations \(FU=GU=FV=0\), the sharp dimension-independent deciding precision is \(3N-2\). Both maximal stars can lift to arcs even when the whole jet does not.
+\end{theorem}
+\begin{proof}
+Use asymmetric pivot repair with a fixed kernel: if \(AB\) vanishes modulo \(t^{p+q-1}\) and \(AZ=0\) exactly, one can repair \(A,B\) modulo \(t^p,t^q\), respectively, to make their product zero while still killing \(Z\). In the row-pivot induction, a selected pivot of order \(d<p\) divides its row, and the normalized row still kills \(Z\) by cancellation. Row eliminations preserve that equation; the pivot costs \(d\) digits of precision in the corresponding correction to \(B\). This is the anchored version of two-step repair checked in Lean.
+
+Apply it first to \([F;G],U\), with \(p=2N-1,\ q=N\) and zero anchor. The corrected \(f,g,u\) satisfy \(fu=gu=0\) and \(fV\equiv0\bmod t^{2N-1}\). Apply the repair to \(f,V\) with \(p=q=N\), anchoring the exact kernel vector or matrix \(u\).
+
+For sharpness, take two rows and two columns through \(D^2\). For \(a,b,c<N\) with \(a+c,b+c\ge N\), use
+\[
+ F=(t^a,0),\quad G=(1,-t^c),\quad U=(0,t^b)^{\mathsf T},\quad V=(0,1)^{\mathsf T}.
+\]
+The \(F\)-star is already exact. The \(U\)-star lifts by changing \(F\) to \((t^a,-t^{a+c})\) and \(U\) to \((t^{b+c},t^b)^{\mathsf T}\). Changing only \(U\) gives a common lift to length \(a+b+c\). For any representatives of these four arrows,
+\[
+ f_0u_1(gv)=f_0v_1(gu)+g_0u_1(fv)-g_0v_1(fu).
+\]
+The left side has exact order \(a+b+c\), fixed by the jet, so no higher length is possible. Set \(a=b=c=N-1\) for \(N\ge2\); for \(N=1\) the upper bound already equals \(N\).
+\end{proof}
+
+\paragraph{Loopless dichotomy.}
+Every nonrectangular role component contains an induced missing corner: take two rows with a shared neighbor and an unequal neighbor set. In a loopless quiver the two outgoing and two incoming labels at that vertex are four distinct arrows. Put the example into these arrows, padding with zeros at dimension-two endpoints, and put all other arrows zero. Any extra relations among the four arrows at other vertices compose in reverse order there. The example can be arranged with each outgoing image in the first coordinate and each incoming column factoring through the second coordinate of its source, so reverse products vanish in the exhibited lift. For any lifted matrices, the \((1,2)\) entries of the three selected products are precisely the scalar products of those first rows with those second columns. The same identity therefore excludes every higher lift even if the unused rows and columns are changed. The formal embedding is \texttt{Selected.dichotomy}. Thus the \(2N-1\) horizon is uniform over dimensions for loopless, uncapped patterns exactly when the role graph is rectangular (for \(N\ge2\)). Necessity with arbitrary loops is not asserted.
+
+\paragraph{Lean.}
+The local tests and the horizon are checked in \texttt{Selected.roles} and \texttt{Selected.horizon}. See also \texttt{Selected.ranks}, \texttt{Selected.corner\_limit}, and \texttt{Selected.dichotomy}. The numerical cutoff uses supplied Smith data; the sharp horizon does not. The replay includes signed controls and independent finite-field enumeration.
+\begin{thebibliography}{99}
+\bibitem{rond} G. Rond, \href{https://arxiv.org/abs/1301.2418}{\emph{Bornes effectives des fonctions
+d'approximation des solutions formelles d'\'{e}quations binomiales}}.
+\bibitem{mourtada} H. Mourtada, \href{https://arxiv.org/abs/1104.4297}{\emph{Jet schemes of toric surfaces}}.
+\bibitem{dfw} T. de Fernex and S.-H. Wang, \href{https://arxiv.org/abs/2508.12423}{\emph{Arcs on rational
+double points in arbitrary characteristic}}.
+\bibitem{dfd} T. de Fernex and R. Docampo, \href{https://arxiv.org/abs/1703.07505}{\emph{Differentials on
+the arc space}}.
+\bibitem{docampo} R. Docampo, \href{https://arxiv.org/abs/1011.1930}{\emph{Arcs on determinantal varieties}}.
+\bibitem{dmow} R. Docampo, L. E. Miller and C. E. Overton-Walker,
+\href{https://arxiv.org/abs/2604.08429}{\emph{Derived jet and arc spaces}}.
+\bibitem{st} A. Sharland and M. Tosun, \href{https://arxiv.org/abs/2609.28824}{\emph{Matrix factorization of
+quotient singularities of type A and D}}.
+
+\bibitem{BV} W.~Bruns and U.~Vetter,
+\emph{Determinantal Rings}, Lecture Notes in Mathematics 1327,
+Springer, 1988. \href{https://www.home.uni-osnabrueck.de/wbruns/brunsw/detrings.pdf#page=82}{Authors' copy, Theorem 7.2}.
+
+\bibitem{Conca} A.~Conca, \emph{Symmetric ladders},
+Nagoya Math.\ J.\ 136 (1994), 35--56.
+\href{https://doi.org/10.1017/S0027763000024958}{DOI:10.1017/S0027763000024958}.
+
+\bibitem{Hashimoto} M.~Hashimoto, \emph{Another proof of theorems of De Concini and Procesi},
+\href{https://arxiv.org/abs/math/0408429}{arXiv:math/0408429}.
+\end{thebibliography}
+\end{document}

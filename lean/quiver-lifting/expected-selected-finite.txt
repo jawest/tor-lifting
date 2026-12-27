@@ -1,0 +1,9 @@
+F2 N=2 M=2 joint=4288 both-stars=4288
+F2 N=2 M=3 joint=3244 both-stars=3244
+F2 N=2 M=4 joint=3220 both-stars=3244
+Pass both stars, fail joint at M=4: 24
+Survive M=3 and fail M=4: 24
+F3 N=4 a=b=3 c=1: FU=T^7, GV=-T^1, wrong GU=2T^4
+F3 N=4 a=b=3 c=2: FU=T^8, GV=-T^2, wrong GU=2T^5
+F3 N=4 a=b=3 c=3: FU=T^9, GV=-T^3, wrong GU=2T^6
+All checks passed.

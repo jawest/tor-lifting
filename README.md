@@ -2,7 +2,11 @@
 
 A few results and examples on detecting arc liftability via Tor. Given a jet over $k[t]/(t^N)$, can it be lifted to an arc over $k[[t]]$? If not, what is the largest $M$ for which it lifts modulo $t^M$? The results below answer both questions on the indicated families.
 
+**Start here:** [Consolidated paper](paper/arc-lifting.pdf) ([LaTeX](paper/arc-lifting.tex)) · [Research roadmap](ROADMAP.md).
+
 ## Key results
+
+The individual notes below are retained as source and replay records; the consolidated paper puts the results and proofs in one place.
 
 | Family | What detects a lift, and how far it goes | Proof and checks |
 | --- | --- | --- |
@@ -16,6 +20,7 @@ A few results and examples on detecting arc liftability via Tor. Given a jet ove
 | **Bounded free complexes** | An endomorphism-cohomology class determines the exact cutoff. Lifting every consecutive pair is sufficient for a simultaneous lift, even when separately chosen corrections disagree. The uniform arc horizon is $2N-1$. | [Paper](paper/complex-lifting.pdf) · [Lean replay](lean/two-step/replay.sh) |
 | **Rank-bounded complexes** | Test adjacent products and individual minors independently. The smaller cutoff controls joint lifting, and the dimension inequalities determine which exact generic ranks can be prescribed. | [Paper](paper/rank-complexes.pdf) · [Lean replay](lean/rank-complexes/replay.sh) |
 | **Square-zero quiver jets**, including loops | Stack all paths through each vertex before testing; separate paths can give false positives. The vertex obstructions and arrow minors give the sharp cutoff; aggregate rank budgets also decide which exact generic ranks an arc can realize. | [Paper](paper/quiver-lifting.pdf) · [Lean replay](lean/quiver-lifting/replay.sh) |
+| **Selected quiver relations** | Complete-bipartite components reduce to the square-zero test. A missing corner raises the sharp worst-case horizon from $2N-1$ to $3N-2$ for the three-relation problem. | [Paper](paper/quiver-selected-relations.pdf) · [Lean replay](lean/quiver-lifting/replay.sh) |
 
 ## Why the maps matter
 
