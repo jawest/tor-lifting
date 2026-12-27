@@ -33,4 +33,24 @@ For \(N\ge3\) take the incoming column \(B=(0,t^{N-1})^{\mathsf T}\) and outgoin
 
 \paragraph{Lean.}
 The replay in \texttt{lean/quiver-lifting} checks gluing, the cutoff with supplied data, the sharp uniform horizon, and signed examples. This is a local two-step obstruction calculation, not a comparison with a global quiver cohomology group or derived Tor.
+\clearpage
+\section*{Prescribing exact generic ranks}
+For a jet matrix \(A\), let \(s(A)\) be the number of its Smith orders strictly below \(N\). This is the least possible generic rank among its lifts: discard the invisible pivots for the upper bound, and use a leading visible minor in Smith coordinates for the lower bound. Put \(K=k((t))\). For given nonnegative ranks \(e_i\), use the budgets
+\[
+ p_v=\max\bigl(s(R_v),\max_{t(i)=v} e_i\bigr),\qquad
+ c_v=\max\bigl(s(L_v),\max_{s(i)=v} e_i\bigr)
+\]
+with empty maxima zero.
+\begin{theorem}
+There is an arc with all generic ranks exactly \(e_i\) if and only if each vertex product admits a lift through length \(2N-1\), \(s(A_i)\le e_i\) for each arrow, and \(p_v+c_v\le n_v\) for each vertex. In the first test the two occurrences of a loop may vary independently.
+\end{theorem}
+\begin{proof}
+Necessity follows because the combined incoming image lies in the common outgoing kernel over \(K\): their rank budgets add to at most \(n_v\). Each arc also supplies the finite vertex lift.
+
+For sufficiency the two-step horizon gives independent exact vertex lifts. Trim each of the two aggregate matrices against a least-rank lift of its jet. Specifically, the double splice with a congruent least-rank lift \(G\) turns any \(D\) into a congruent \(D'=PD=DQ=UGV\). The two aggregate trims preserve the local product. Their ranks are now \(s(R_v)\) and \(s(L_v)\), respectively. Choose a subspace \(W_v\) of dimension \(p_v\) between the trimmed incoming image and the trimmed outgoing kernel over \(K\).
+
+For each arrow, splice the two endpoint representatives as in Theorem 1. The common representative lands in \(W_{t(i)}\) and kills \(W_{s(i)}\). Trim it against a least-rank individual lift by a double splice; the left- and right-factor representations keep both conditions. It now has rank at most \(e_i\). The induced map \(K^{n_{s(i)}}/W_{s(i)}\to W_{t(i)}\) has domain and codomain of dimensions at least \(e_i\). In adapted bases, add missing diagonal entries multiplied by \(t^N\) and a nonzero common denominator clearing their matrix entries in the original bases. The rank becomes \(e_i\); a map already of rank \(e_i\) stays unchanged. Products remain zero because all arrows land in and kill the fixed spaces at their respective endpoints. This works for loops and for distinct parallel arrows.
+\end{proof}
+\paragraph{Formalization boundary.}
+The Lean proof uses nonzero minors and rank-one corrections directly over \(D\); it need not choose fraction-field complements. See \texttt{QuiverJet.solve}, \texttt{solve\_smith}, \texttt{solve\_curvature} and \texttt{relative}. The numerical version takes supplied Smith presentations; the intrinsic version uses least achievable upper ranks. The relative theorem freezes already exact arrows in a supplied common framed representative, not arbitrary higher coefficients of initial local lifts. Exact rank here means rank over \(K\), not rank on the finite nonreduced quotient.
 \end{document}

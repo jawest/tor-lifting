@@ -63,3 +63,12 @@ done
 diff -u "$here/expected-axioms.txt" QJAudit.log
 python3 -B "$repo/checks/quiver-lifting.py" >finite.log
 diff -u "$here/expected-finite.txt" finite.log
+
+# Independently check the exact-rank extension against its pinned audit.
+for m in QRSpan QRFrame QRCount QRLocal QRArrow QRGlobal QRSolve QRRelative QRLoops QRAudit; do
+  cp "$here/$m.lean" "$scratch/"
+  "$lean" -j1 -DElab.async=false -DwarningAsError=true -o "$m.olean" "$m.lean" >"$m.log"
+done
+diff -u "$here/expected-exact-rank-axioms.txt" QRAudit.log
+python3 -B "$repo/checks/quiver-exact-ranks.py" >exact-rank-finite.log
+diff -u "$here/expected-exact-rank-finite.txt" exact-rank-finite.log
