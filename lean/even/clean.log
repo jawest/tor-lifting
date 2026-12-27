@@ -1,0 +1,427 @@
+AToricHomologyTest419.lean: OK
+AToricJetSpecialize419.lean: OK
+AToricPeriodicBundle419.lean: OK
+AToricPeriodicExact419.lean: OK
+AToricPlateauRing419.lean: OK
+AToricPlateauVal419.lean: OK
+AToricScalar419.lean: OK
+AToricTransport419.lean: OK
+EvenAction419.lean: OK
+EvenAllCases419.lean: OK
+EvenAudit419.lean: OK
+EvenBase419.lean: OK
+EvenCapped419.lean: OK
+EvenCompare419.lean: OK
+EvenComplete419.lean: OK
+EvenCut419.lean: OK
+EvenCycles419.lean: OK
+EvenInner419.lean: OK
+EvenJet419.lean: OK
+EvenMatrix419.lean: OK
+EvenMiddle419.lean: OK
+EvenNative419.lean: OK
+EvenOrder419.lean: OK
+EvenPrecision419.lean: OK
+EvenPresentation419.lean: OK
+EvenPublic419.lean: OK
+EvenRead419.lean: OK
+EvenSample419.lean: OK
+EvenSide419.lean: OK
+EvenStress419.lean: OK
+EvenTor419.lean: OK
+EvenVisible419.lean: OK
+EvenWire419.lean: OK
+OddCentral419.lean: OK
+OddDiagram419.lean: OK
+OddEndpoint419.lean: OK
+OddJetOrders419.lean: OK
+OddLengthSeven419.lean: OK
+OddThreshold419.lean: OK
+PresentationAudit419.lean: OK
+cache-order.txt: OK
+increment.txt: OK
+module-order.txt: OK
+replay.sh: OK
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Using pinned cache Mathlib/Algebra/Group/Pointwise/Finset/Scalar
+Using pinned cache Mathlib/Order/Fin/Tuple
+Using pinned cache Mathlib/Data/Fin/Tuple/NatAntidiagonal
+Using pinned cache Mathlib/Data/Sym/Sym2/Init
+Using pinned cache Mathlib/Data/Sym/Sym2
+Using pinned cache Mathlib/Data/List/Sym
+Using pinned cache Mathlib/Data/Multiset/Sym
+Using pinned cache Mathlib/Data/Finset/Sym
+Using pinned cache Mathlib/Algebra/Order/Antidiag/Pi
+Using pinned cache Mathlib/Algebra/Order/Antidiag/Finsupp
+Using pinned cache Mathlib/Data/Finsupp/Weight
+Using pinned cache Mathlib/RingTheory/MvPowerSeries/Basic
+Using pinned cache Mathlib/Tactic/MoveAdd
+Using pinned cache Mathlib/RingTheory/PowerSeries/Basic
+Using pinned cache Mathlib/RingTheory/PowerSeries/Trunc
+Using pinned cache Mathlib/RingTheory/Ideal/Quotient/PowTransition
+Using pinned cache Mathlib/RingTheory/AdicCompletion/Basic
+Using pinned cache Mathlib/RingTheory/Valuation/Basic
+Using pinned cache Mathlib/RingTheory/Valuation/PrimeMultiplicity
+Using pinned cache Mathlib/RingTheory/Bezout
+Using pinned cache Mathlib/RingTheory/Valuation/Integers
+Using pinned cache Mathlib/RingTheory/Valuation/ValuationRing
+Using pinned cache Mathlib/RingTheory/DiscreteValuationRing/Basic
+Using pinned cache Mathlib/Order/GameAdd
+Using pinned cache Mathlib/Data/DFinsupp/WellFounded
+Using pinned cache Mathlib/Data/Finsupp/WellFounded
+Using pinned cache Mathlib/RingTheory/MvPowerSeries/LexOrder
+Using pinned cache Mathlib/RingTheory/MvPowerSeries/NoZeroDivisors
+Using pinned cache Mathlib/RingTheory/MvPowerSeries/Inverse
+Using pinned cache Mathlib/RingTheory/PowerSeries/Order
+Using pinned cache Mathlib/RingTheory/PowerSeries/NoZeroDivisors
+Using pinned cache Mathlib/RingTheory/PowerSeries/Inverse
+Using pinned cache Mathlib/Algebra/Field/ZMod
+Using pinned cache Mathlib/CategoryTheory/Preadditive/Projective/Resolution
+Using pinned cache Mathlib/LinearAlgebra/TensorProduct/Prod
+Using pinned cache Mathlib/CategoryTheory/Abelian/Projective/Resolution
+Using pinned cache Mathlib/CategoryTheory/Abelian/LeftDerived
+Using pinned cache Mathlib/CategoryTheory/Monoidal/Tor
+Checking AToricPeriodicExact419
+'AToricPeriodicExact419.lower_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicExact419.upper_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicExact419.aug_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicExact419.aug_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicExact419.cone_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicExact419.cone_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AToricJetSpecialize419
+'AToricJetSpecialize419.t_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricJetSpecialize419.coeff_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricJetSpecialize419.coeff_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricJetSpecialize419.coeff_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricJetSpecialize419.coneEval_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricJetSpecialize419.signedJet_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricJetSpecialize419.actual_nonboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricJetSpecialize419.actual_zero_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricJetSpecialize419.actual_unit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AToricPlateauRing419
+'AToricPlateauRing419.ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPlateauRing419.dvd_pow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPlateauRing419.source_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPlateauRing419.source_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPlateauRing419.target_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AToricPlateauVal419
+'AToricPlateauVal419.jetUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPlateauVal419.power_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddCentral419
+'OddCentral419.above_d1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCentral419.above_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCentral419.below_d1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCentral419.below_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCentral419.inclusion_d1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCentral419.above_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCentral419.below_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddThreshold419
+'OddThreshold419.compare_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddThreshold419.compare_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddThreshold419.four_conditions' depends on axioms: [propext, Quot.sound]
+'OddThreshold419.factors' depends on axioms: [propext, Quot.sound]
+'OddThreshold419.two_complexes_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddThreshold419.arrow_good' depends on axioms: [propext, Quot.sound]
+'OddThreshold419.arrow_bad' depends on axioms: [propext, Quot.sound]
+'OddThreshold419.good_not_one' depends on axioms: [propext, Quot.sound]
+'OddThreshold419.bad_not_two' depends on axioms: [propext, Quot.sound]
+Checking OddLengthSeven419
+'OddLengthSeven419.t_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthSeven419.t_nonzero6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthSeven419.ann_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthSeven419.same_individual_periodic_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthSeven419.diagonal_arrow_distinguishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddLengthSeven419.evaluated_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddJetOrders419
+'OddJetOrders419.late_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddDiagram419
+'OddDiagram419.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddDiagram419.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddDiagram419.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddDiagram419.unequal_jets_identical_periodic_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddEndpoint419
+'OddEndpoint419.diagonal_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddEndpoint419.determinant_order_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenMiddle419
+'EvenMiddle419.rotate_to_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenMiddle419.middle_even_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenMiddle419.middle_residual_x' depends on axioms: [propext, Quot.sound]
+'EvenMiddle419.rotate_to_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenMiddle419.middle_even_diagonal_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenMiddle419.middle_residual_y' depends on axioms: [propext, Quot.sound]
+Checking EvenCut419
+'EvenCut419.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCut419.cut_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenCycles419
+'EvenCycles419.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCycles419.diag_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenOrder419
+'EvenOrder419.residual_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenOrder419.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenPrecision419
+'EvenPrecision419.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPrecision419.profile_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPrecision419.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenSide419
+'EvenSide419.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenVisible419
+'EvenVisible419.Visible.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenVisible419.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenVisible419.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenRead419
+'EvenRead419.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.data_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenPublic419
+'EvenPublic419.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPublic419.descend_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenSample419
+'EvenSample419.both_and_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenCompare419
+'EvenCompare419.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCompare419.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AToricScalar419
+'AToricScalar419.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricScalar419.coordinates_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricScalar419.ciso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricScalar419.extend_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricScalar419.extend_signedOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricScalar419.extend_signedEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricScalar419.extend_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AToricPeriodicBundle419
+'AToricPeriodicBundle419.coneResolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicBundle419.aug_quasi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicBundle419.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicBundle419.each_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicBundle419.aug_is_cokernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicBundle419.diff_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicBundle419.complex_positive_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicBundle419.aug_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicBundle419.aug_short_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricPeriodicBundle419.augmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AToricTransport419
+'AToricTransport419.transported_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricTransport419.complexComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricTransport419.derivedComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AToricHomologyTest419
+'AToricHomologyTest419.kills_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricHomologyTest419.kills_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricHomologyTest419.cl_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricHomologyTest419.cl_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AToricHomologyTest419.annihilates_image_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenBase419
+'EvenBase419.baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.tensor_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenAction419
+'EvenBase419.action_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenMatrix419
+'EvenMatrix419.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenWire419
+'EvenWire419.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenJet419
+'EvenTor419.coeffX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.Vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenNative419
+'EvenTor419.ideal_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.native_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.reading_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenTor419
+'EvenTor419.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.char_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.char_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenPresentation419
+'EvenPresentation419.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPresentation419.need_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPresentation419.invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenInner419
+'EvenInner419.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenInner419.strictRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenAllCases419
+'EvenAllCases419.all_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAllCases419.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAllCases419.cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenCapped419
+'EvenCapped419.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCapped419.inner_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenComplete419
+'EvenComplete419.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.zero_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenStress419
+'EvenStress419.signed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.hidden_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.outer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCut419.jet_poly_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCut419.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCut419.cut_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCut419.cut_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCut419.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCut419.cut_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCycles419.Kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCycles419.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCycles419.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCycles419.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCycles419.unit_dvd' does not depend on any axioms
+'EvenCycles419.diag_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenOrder419.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenOrder419.residual_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenOrder419.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPrecision419.Lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPrecision419.Formal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPrecision419.Profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPrecision419.profile_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPrecision419.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPrecision419.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPrecision419.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSide419.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenVisible419.Visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenVisible419.Visible.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenVisible419.Visible.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenVisible419.visible_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenVisible419.Visible.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenVisible419.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenVisible419.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenVisible419.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.Content' does not depend on any axioms
+'EvenRead419.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.content_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.content_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.read_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.data_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenRead419.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPublic419.pairMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPublic419.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPublic419.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPublic419.descend_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.unitSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.Bgood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.Bbad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.Control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenSample419.both_and_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCompare419.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCompare419.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.res' depends on axioms: [propext, Quot.sound]
+'EvenBase419.extS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.coeffObj' depends on axioms: [propext, Quot.sound]
+'EvenBase419.tensorS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.toShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.baseShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.tensorShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.endpointIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.tensorIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.shortIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.multiply' depends on axioms: [propext, Quot.sound]
+'EvenBase419.scalarNat' depends on axioms: [propext, Quot.sound]
+'EvenBase419.coeffMap' depends on axioms: [propext, Quot.sound]
+'EvenBase419.tensorNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.torAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.tensor_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.chainAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.on_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.on_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenBase419.action_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenMatrix419.entry' depends on axioms: [propext, Quot.sound]
+'EvenMatrix419.vec' depends on axioms: [propext, Quot.sound]
+'EvenMatrix419.vec_inj' depends on axioms: [propext, Quot.sound]
+'EvenMatrix419.vec_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenMatrix419.vec_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenMatrix419.vec_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenMatrix419.vec_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenMatrix419.cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenMatrix419.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenWire419.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenWire419.outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenWire419.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenWire419.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.jetMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.coeffX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.coeffY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.coeffZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.midIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.Vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.ideal_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.native_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.Reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.reading_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.reading_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.Check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.char_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTor419.char_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPresentation419.det2' depends on axioms: [propext]
+'EvenPresentation419.adj2' depends on axioms: [propext, Quot.sound]
+'EvenPresentation419.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPresentation419.content_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPresentation419.content_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPresentation419.Retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPresentation419.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPresentation419.invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPresentation419.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPresentation419.need_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenInner419.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenInner419.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenInner419.strictRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAllCases419.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAllCases419.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAllCases419.zero_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAllCases419.Cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAllCases419.all_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAllCases419.cap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenAllCases419.cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCapped419.ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCapped419.ord_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCapped419.ord_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCapped419.ord_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCapped419.ord_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCapped419.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCapped419.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCapped419.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenCapped419.inner_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.Measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.zero_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenComplete419.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.InnerTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.inner_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.hidden_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.outer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStress419.signed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+replay.log 143 reports, dependencies ['Classical.choice', 'Quot.sound', 'propext']
+new.log 161 reports, dependencies ['Classical.choice', 'Quot.sound', 'propext']

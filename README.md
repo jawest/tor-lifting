@@ -6,6 +6,8 @@ For a prescribed inclusion of rank-one ideals, the source of the induced $\opera
 
 For odd $m$, the individual periodic complexes of all the standard ideals can agree for two jets while the central inclusion-induced Tor map distinguishes their lifting outcomes. The [odd Type-A theorem](lean/odd/SeriesActual419.lean) computes the actual Mathlib Tor exponents. The all-ideal comparison and precise lifting cutoff are in [SeriesAll419](lean/odd/SeriesAll419.lean) and [SeriesLift419](lean/odd/SeriesLift419.lean).
 
+For even $m=2i$, a single middle ideal detects every jet, without a balance or visibility hypothesis. The capped entry order and the Tor annihilator exponent give the precise finite cutoff. See [the detector](lean/even/EvenComplete419.lean) and [the finite-jet comparison](lean/even/EvenJetLift419.lean).
+
 - Companion proof draft: [PDF](paper/tor-lifting.pdf) · [LaTeX source](paper/tor-lifting.tex)
 - [Reviewed prior-art comparison](paper/literature-review.md)
 - [Formal arc criterion](lean/AToricPlateauFormal419.lean)
@@ -19,6 +21,7 @@ Use Lean **4.19.0** and a populated Lake checkout with Mathlib at **c44e0c8ee63c
 ```sh
 bash lean/replay.sh /path/to/pinned-lake-checkout
 bash lean/odd/replay.sh /path/to/pinned-lake-checkout
+bash lean/even/replay-all.sh /path/to/pinned-lake-checkout
 python3 checks/wide-raw.py
 ```
 

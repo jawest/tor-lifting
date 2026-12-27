@@ -45,8 +45,9 @@ supply different information. We compute the precise finite lifting
 cutoff from the same data and exhibit two length-six jets showing the
 distinct roles of the two tests. For odd exponents we also construct jets with
 isomorphic individual periodic complexes but different inclusion-induced
-Tor maps and lifting outcomes. These are pointwise calculations, not
-a claim about all Type-$A$ jets or a priority claim.
+Tor maps and lifting outcomes. For even exponents, a single middle ideal
+detects the full lifting profile of every jet. These are pointwise calculations, not
+a claim about arbitrary odd Type-$A$ jets or a priority claim.
 \end{abstract}
 \maketitle
 
@@ -241,7 +242,6 @@ has already reached its full exponent while the larger target pivot
 still registers the defect.
 \end{example}
 
-\clearpage
 \section{Why the arrows matter in odd Type A}
 For every odd \(m\ge3\) and every field, the individual periodic
 complexes can agree for every standard ideal even though the
@@ -308,21 +308,69 @@ For instance, take \(c=3\), \(u=s+1\), \(b=s+2\), \(d=s+3\) and
 \(3\) at length \(7\), with the perturbed jet lifting to precision \(10\).
 The theorem does not assert that length \(7\) is minimal.
 
+\section{One middle ideal detects every jet for even exponents}
+
+\begin{theorem}\label{thm:even-all}
+Let \(k\) be any field, \(i,N\ge1\), and let \((x,y,z)\) be an
+\(N\)-jet on \(R=k[x,y,z]/(xy-z^{2i})\).
+In \(B=k[t]/(t^N)\), put
+\[
+ p=\min\{N,\operatorname{ord}_t x,\operatorname{ord}_t y,
+                    i\operatorname{ord}_t z\},
+ \qquad e=\exp_t\Tor_1^R(B,(x,z^i)).
+\]
+The order of a zero coordinate is interpreted as infinity.
+The jet lifts to a formal arc if and only if \(e=p\).
+Otherwise its last finite lifting precision is \(N+e\).
+No visibility or balance assumption is needed.
+\end{theorem}
+
+\begin{proof}
+Take lifts to \(k[[t]]\), and write \(h=\operatorname{ord}_t(xy-z^{2i})\).
+First suppose \(p<N\). The first Smith exponent of the middle
+relation matrix \(A_i\) over \(k[[t]]\) is \(p\), the minimum of
+its four entry orders. Its second Smith exponent is \(h-p\),
+with a zero entry if the determinant vanishes. The adjugate
+changes by the inverse basis changes in the other parity, up
+to a unit. Reducing this pair modulo \(t^N\), the first homology
+is the sum of two cyclic modules with exponent
+\[
+ e=p+\min(N,h-p)-N=\min(p,h-N).
+\]
+Indeed, for \(q=\min(N,h-p)\) the two quotients are
+\((t^{N-p})/(t^q)\) and \((t^{N-q})/(t^p)\) in \(B\).
+The free resolution in Section~3 identifies this homology with
+the indicated Tor group.
+
+All entries \(x,y,z^i\) have order at least \(p\).
+Changing any coordinate by a multiple of \(t^N\) changes the
+residual \(xy-(z^i)^2\) by a multiple of \(t^{N+p}\).
+If \(h<N+p\), the chosen representatives attain precision \(h\)
+and no correction reaches \(h+1\). Otherwise at least one of
+\(x,y\) must have order \(p\): if \(z^i\) alone attains it then
+\(h=2p<N+p\). Holding an outer coordinate of order \(p\) and \(z\)
+fixed, divide \(z^{2i}\) by that coordinate to solve for the
+other. Its change has order at least \(N\), giving an arc.
+
+If \(p=N\), both evaluated differentials vanish and \(e=N\).
+Keep a lift of \(z\), and set \(x=t^N\) and \(y=z^{2i}/t^N\),
+which both vanish modulo \(t^N\). This gives the required arc.
+\end{proof}
+
+The content \(p\) is needed as well as the exponent \(e\).
+For \(i=2,\ N=7\), the jets \((t^3,t^5+t^6,t^2)\) and
+\((t^2,t^6,t^2)\) both have \(e=2\), but their contents are
+\(3\) and \(2\), respectively. The first stops at precision \(9\);
+the second lifts to an arc.
+
 \section{Scope and related work}
-The coordinate test uses ordinary $t$-adic algebra. The periodic
-resolution is the standard hypersurface matrix-factorization device.
-The feature of this calculation is the use of the source and the image
-of a natural map between derived fibers to detect the lifting
-obstruction. This is not the derived jet functor itself.
-Compare Rond's binomial approximation bounds~\cite{rond},
-Mourtada's toric jet-component computations~\cite{mourtada},
-de Fernex and Wang's results on rational double points~\cite{dfw},
-and the invariant-factor analysis for differential modules by
-de Fernex and Docampo~\cite{dfd}. Closely related matrix and derived
-jet contexts are Docampo~\cite{docampo}, Docampo, Miller and
-Overton-Walker~\cite{dmow}, and Sharland and Tosun~\cite{st}.
-The repository's separate literature report states exactly what was
-inspected. It does not establish priority.
+These calculations use ordinary \(t\)-adic algebra and standard hypersurface
+matrix factorizations, not the derived jet functor. Related work includes
+binomial approximation~\cite{rond}, jet components of toric surfaces and
+rational double points~\cite{mourtada,dfw}, and differential invariant
+factors~\cite{dfd}. For related matrix and derived-jet settings see
+\cite{docampo,dmow,st}. The separate literature report records the scope
+of the comparison; we do not claim priority.
 
 \begin{thebibliography}{9}
 \bibitem{rond} G. Rond, \href{https://arxiv.org/abs/1301.2418}{\emph{Bornes effectives des fonctions

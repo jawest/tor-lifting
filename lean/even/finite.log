@@ -1,0 +1,7 @@
+'EvenJetLift419.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenJetLift419.reduce_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenJetLift419.JetLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenJetLift419.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenJetLift419.exact_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenJetLift419.arc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+6 finite jet reports. Dependencies ['Classical.choice', 'Quot.sound', 'propext']
