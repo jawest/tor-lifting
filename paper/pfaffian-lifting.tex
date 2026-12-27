@@ -1,0 +1,137 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\Large\bf Detecting lifts of alternating matrix jets by Tor}\par
+\smallskip Companion to \emph{Detecting Arc Liftability by Tor}
+\end{center}
+
+Let \(k\) be any field, \(B=k[t]/(t^N)\), \(N\ge1\), and
+\(B_e=B/(t^e)\) with \(B_0=0\). Alternating matrices have zero
+diagonal, also in characteristic two. Let \(R\) be the coordinate
+ring of the universal alternating \(n\times n\) matrix \(X\) with its
+size-\((2r+2)\) Pfaffians zero, where \(1\le r<m=\lfloor n/2\rfloor\).
+For a jet of this scheme, the probe is
+\(\Tor_1^R(\coker X,B)\). Write \(a_1\le\cdots\le a_m\) for the
+capped alternating block orders: the congruence normal form has
+blocks \(t^{a_i}\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\),
+and one zero coordinate in odd size.
+
+\begin{theorem}[Exact lifting profile]
+Set \(C=\min(N,\sum_{i\le r}a_i)\) and
+\[
+ \ell_i=a_i+\min\left(N,\sum_{\text{\rm first }r\text{ orders excluding }i}a_j\right)-N .
+\]
+The cyclic lengths of the probe are two copies of each ordered
+\(\ell_i\), and one more length \(C\) at the end if \(n\) is odd.
+Pad zero lengths to recover all \(n\) positions.
+Let \(L=\ell_{r+1}\) and \(P=\sum_{i\le r}\ell_i\), counting each
+block only once. An arc exists iff \(L=C\); on rejection the
+last attainable precision is \(\max(P+L,N+L)\).
+\end{theorem}
+
+\begin{theorem}[Two successive Tor modules suffice]
+For \(N\ge2\) compute \(L'\) by applying the same readout to the jet
+at precision \(N-1\). An arc exists iff
+\[
+ L=N\quad\text{or}\quad (P<N\ \text{and}\ L'\le L).
+\]
+No Pfaffian-content label or comparison map is needed.
+At \(N=1\) a constant lift suffices.
+\end{theorem}
+
+\paragraph{Free segment and lengths.}
+For a set of \(2r+1\) indices, the vector of signed Pfaffians
+obtained by deleting one index at a time lies in the kernel of \(X\),
+by Pfaffian expansion. For generation, add a row \(w\) and its
+opposite column. Under the generic symplectic factorization the
+original matrix is \(YJY^{\mathsf T}\), with \(Y\) of full generic
+column rank \(2r\) and \(J\) invertible. A kernel vector \(f\) gives
+\(JY^{\mathsf T}f=0\) by cancellation of \(Y\) over the fraction
+field. Hence the new row times \(f\) vanishes under the enlarged
+factorization. Hashimoto's generic embedding
+\cite[Theorem 17]{Hashimoto} puts this polynomial in the enlarged
+Pfaffian ideal. Taking degree one in \(w\), the old Pfaffians
+contribute zero in \(R\), and the others expand into exactly the
+signed vectors. No division by two is used.
+
+The signed-vector map is contraction of the Pfaffian \(2r\)-form
+against \((2r+1)\)-fold exterior products, so congruence transports
+its image. In a block coordinate, cycles are \(t^{N-a_i}B\).
+The boundary products use \(r\) entire blocks other than \(i\),
+giving the lengths above. The unpaired coordinate has all cycles
+and boundary ideal \(t^C B\).
+
+\newpage
+\paragraph{Congruence, cutoff, and truncation.}
+An off-diagonal entry of least order, after factoring that power
+of \(t\), gives an invertible alternating \(2\times2\) block. The
+alternating Schur complement splits it off, working over the
+quotient where the factor has been removed. Induction yields
+the block normal form; the congruence lifts invertibly to \(k[[t]]\).
+If \(a_{r+1}=N\), keep the first \(r\) blocks and set the others
+to zero. Otherwise the Pfaffian of the first \(r+1\) blocks in
+every lift has order exactly \(H=\sum_{i\le r+1}a_i\): in its
+expansion the term using all original pairs has order \(H\);
+an alternative matching replaces both edges incident to at least
+one whole pair by entries of order \(\ge N>a_i\), hence has
+strictly larger order. The block representatives attain precision
+\(H\) for every Pfaffian simultaneously.
+The first \(r+1\) lengths are \(\min(a_i,H-N)\); checking whether
+\(H-N\le a_{r+1}\) gives \(H=\max(P+L,N+L)\) on rejection.
+
+Truncation caps each order at \(N-1\). If \(A=a_{r+1}\),
+then \(L=A+C-N\) and
+\(L'=\min(A,N-1)+\min(C,N-1)-(N-1)\).
+Thus \(L'>L\) exactly when both \(A\) and \(C\) are below \(N\).
+If \(C=N\), then \(P\ge N\), since \(H-N\ge A\) and the first
+\(r\) lengths are unclipped. If \(C<N\), then \(P\le C<N\).
+Together with \(L=N\) iff \(A=C=N\), this proves the two-level
+criterion. \(L'\) is obtained by recomputing Tor at the smaller
+jet, not by tensoring the original Tor module.
+
+\paragraph{Exactly what one even-size module can forget.}
+The ambiguous block-length lists have \(r-1\) initial zeros
+followed by the constant length \(s\), with \(0\le s\le N-2\).
+Indeed, an arc list has its first \(r\) lengths equal to its
+first \(r\) orders and its tail equal to \(C\).
+To match a failing jet requires \(s=L<C\le N\), so the initial
+lengths sum to \(s\). If \(s>0\) and two initial lengths are
+positive, they are all below \(s\) and hence unclipped, forcing
+\(C=s\), a contradiction. Otherwise all but the last initial
+length vanish. For \(s>0\) this forces the first \(r-1\) failing
+orders to vanish and \(s<a_r\le a_{r+1}<N\).
+For \(s=0\), ambiguity is impossible at \(N=1\).
+Conversely the block orders
+\((0^{r-1},s,N,\ldots,N)\) and
+\((0^{r-1},s+1,N-1,\ldots,N-1)\)
+realize the same lengths, with an arc versus last precision \(N+s\).
+Appending one matching zero row and column in even size adds
+the missing length \(C\) in the new odd-size probe.
+
+For rank bound two and size four, the profiles \((0,2)\) and
+\((1,1)\) give the smallest collision, at \(N=2\).
+At \(N=3\), the centered profiles \((1,3)\) and \((2,2)\)
+both give \(B_1^4\) but have an arc versus last precision four.
+Centered jets with \(r\ge2\) cannot have the ambiguous pattern
+when \(L>0\); their single-level test is \(0<L=\min(N,P)\).
+
+\paragraph{Scope.}
+The Lean comparison uses the universal Pfaffian cokernel and
+Mathlib's first left-derived extension of scalars. It takes universal
+syzygy exactness and the transported congruence frame as explicit
+inputs, proved here on paper. Independent raw finite-field checks
+include characteristic two and wrong-sign controls in characteristic five.
+
+\begin{thebibliography}{9}
+\bibitem{Hashimoto} M.~Hashimoto, \emph{Another proof of theorems of De Concini and Procesi},
+\href{https://arxiv.org/abs/math/0408429}{arXiv:math/0408429}.
+\end{thebibliography}
+\end{document}
