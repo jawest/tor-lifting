@@ -1,31 +1,28 @@
 # tor-lifting
 
-**When does a jet on $xy=z^m$ lift to a formal arc, and what can Tor see?** This project gives criteria, exact lifting cutoffs, and counterexamples on Type-A, Type-D, and determinantal varieties. Lean checks the calculations and the stated lifting results.
+A few results and examples on detecting arc liftability via Tor. Given a jet over $k[t]/(t^N)$, can it be lifted to an arc over $k[[t]]$? If not, what is the largest $M$ for which it lifts modulo $t^M$? The results below answer both questions on the indicated families.
 
-For a prescribed inclusion of rank-one ideals, the source of the induced $\operatorname{Tor}_1$ map and the image of that map each have a least annihilating power of $t$. On the stated balanced, normalized family, their two exponents detect a formal arc and give the exact maximum finite lifting precision when no arc exists. The result holds over any field. The note explains the calculation and gives examples in which either test on its own fails.
+## Key results
 
-For odd $m$, the individual periodic complexes of all the standard ideals can agree for two jets while the central inclusion-induced Tor map distinguishes their lifting outcomes. The [odd Type-A theorem](lean/odd/SeriesActual419.lean) computes the actual Mathlib Tor exponents. The all-ideal comparison and precise lifting cutoff are in [SeriesAll419](lean/odd/SeriesAll419.lean) and [SeriesLift419](lean/odd/SeriesLift419.lean).
+| Family | What detects a lift, and how far it goes | Proof and checks |
+| --- | --- | --- |
+| **Type A, even exponent** $xy=z^{2i}$ | For every jet over any field, the middle ideal’s $\operatorname{Tor}_1$ and the capped order of its entries decide arc liftability and give the exact finite cutoff. | [Paper](paper/tor-lifting.pdf) · [Lean](lean/even/EvenComplete419.lean) |
+| **Type A, odd exponent** $xy=z^{2i+1}$ | For every jet over any field, the central inclusion-induced $\operatorname{Tor}_1$ arrow and the smaller order of $x,y$ give the exact lifting profile. No separate order of $z$ is needed. On the balanced, normalized family, just the annihilator exponents of the source and image suffice. | [Paper](paper/tor-lifting.pdf) · [All-jet Lean theorem](lean/odd-all/UnivAll419.lean) · [Mathlib Tor comparison](lean/odd/SeriesActual419.lean) |
+| **Split $D_4$ and split even $D_{2m}$**, $\operatorname{char}k\ne2$ | The labelled periodic homology diagram and one bit recording whether the jet is centered give the exact lifting profile for every jet. In higher even type, the high-order branch uses divided arrow readings to recover a square class; one need not supply whether $x=0$ in the jet. | [$D_4$ paper](paper/split-d4.pdf) · [$D_4$ Lean](lean/split-d4/D4All.lean) · [Higher even paper](paper/split-even-d.pdf) · [Higher even Lean](lean/split-even-d/EvenComplete.lean) |
+| **Odd $D_{2r+1}$ with $x=0$ in the jet**, $r\ge2$, $\operatorname{char}k\ne2$ | Labelled periodic maps, with the capped orders of $y,z$ supplied, decide arc liftability and the exact cutoff. In one branch the obstruction is a quadratic norm equation, not a square test. | [Paper](paper/odd-d-invisible-x.pdf) · [Lean](lean/odd-d/EdgeAll.lean) |
+| **Determinantal jets** | The universal cokernel’s $\operatorname{Tor}_1$ determines the exact finite cutoff on rejection. On the determinant hypersurface, comparing its annihilator with the submaximal-minor ideal decides liftability. For rectangular rank-at-most-one jets with more columns than rows, Tor alone decides. | [Paper](paper/determinantal-lifting.pdf) · [Lean replay](lean/determinantal/replay.sh) |
 
-For even $m=2i$, the middle ideal’s Tor group and capped entry order give the [exact lifting profile](lean/even/EvenComplete419.lean). For odd $m=2i+1$, the central Tor arrow and smaller outer-coordinate order give an [all-jet criterion](lean/odd-all/UnivAll419.lean) without separately measuring the order of $z$. Both hold over any field, with no balance or visibility assumption.
+## Why the maps matter
 
-The repaired asymmetric criterion tests the endpoint with the larger pivot first. The source-only rule is valid under a strict target bound; at the boundary a smaller counterexample already occurs at length three. See [the formal and finite criteria](lean/asymmetric/AsymFinal419.lean).
+- In odd Type A, two jets can have isomorphic individual periodic complexes for **every** standard rank-one ideal, yet only one lifts to an arc. The central inclusion distinguishes them. See the [all-ideal comparison](lean/odd/SeriesAll419.lean) and [finite cutoff](lean/odd/SeriesLift419.lean).
+- The natural asymmetric test using only the source is valid under a strict target bound but fails at the boundary, already for a length-three jet. The [repaired criterion](lean/asymmetric/AsymFinal419.lean) tests the endpoint with the larger pivot first.
+- On split $D_6$, a directed triangle retains a square class that some two-arrow subdiagrams lose. This comparison is proved in the [main paper](paper/tor-lifting.pdf) and tested by [finite-field controls](checks/d6-patterns.py), rather than covered by the Lean replay.
 
-For split $D_4$, an [all-jet detector](lean/split-d4/D4All.lean) uses the periodic homology diagram and one centering bit to determine arc liftability and the exact finite cutoff. The [companion note](paper/split-d4.pdf) gives the rule and a sharp example showing why the bit is needed. The three endpoints agree with Mathlib’s first left-derived extension of scalars in the [invisible-$x$, short-product sector](lean/split-d4/D4Derived.lean); the full six-arrow comparison is separate.
+## Formalization scope
 
-For every split $D_{2m}$ with $m\ge3$ in characteristic different from two, the [all-jet detector](lean/split-even-d/EvenComplete.lean) gives formal liftability and the exact last finite precision without an $x$-visibility flag. The [companion note](paper/split-even-d.pdf) gives the two-branch rule and a signed $D_8$ example in characteristic three. This is a periodic-homology comparison, not a bundled Mathlib Tor identification.
+The Type-A results compute actual Mathlib $\operatorname{Tor}_1$ invariants. The Type-D detectors use the first homology of explicit periodic complexes. For split $D_4$, the [endpoint comparison](lean/split-d4/D4Derived.lean) identifies the three endpoints with Mathlib’s first left-derived extension of scalars in the invisible-$x$, short-product case; it does not identify the full arrow diagram. The determinantal Lean replay checks the determinant hypersurface and the rank-at-most-one $2\times3$ case given a Smith presentation. The larger rank-one cases are proved in the paper.
 
-For split $D_6$, the original paper shows how a directed triangle retains the square class lost by some two-arrow subdiagrams. This is a paper proof with [finite-field controls](checks/d6-patterns.py), not yet part of the Lean replay.
-
-For odd $D_{2r+1}$, the [invisible-$x$ detector](lean/odd-d/EdgeAll.lean) covers every jet with supplied $y,z$ orders. The [companion note](paper/odd-d-invisible-x.pdf) explains the divided maps, the exact cutoff, and the rational example where the obstruction is a quadratic norm rather than a square. This is checked periodic homology, not a bundled Mathlib Tor identification.
-
-For [determinantal jets](paper/determinantal-lifting.pdf), the first derived scalar extension of the universal cokernel determines the exact finite cutoff on rejection. On the determinant hypersurface, adding the submaximal-minor ideal decides whether there is an arc. The [Lean replay](lean/determinantal/replay.sh) checks the determinant hypersurface and the rank-at-most-one $2\times3$ case, given a Smith presentation. The companion also gives a paper proof for larger rank-one matrices.
-
-- Companion proof draft: [PDF](paper/tor-lifting.pdf) · [LaTeX source](paper/tor-lifting.tex)
-- [Reviewed prior-art comparison](paper/literature-review.md)
-- [Reference sources, reading guide, and local download helper](references/README.md)
-- [Formal arc criterion](lean/AToricPlateauFormal419.lean)
-- [Exact finite-precision profile](lean/AToricWideFinite419.lean), theorem `exact_tor_precision_profile`
-- [Signed numerical controls](checks/wide-raw.py)
+Start with [*Detecting Arc Liftability by Tor*](paper/tor-lifting.pdf) ([LaTeX](paper/tor-lifting.tex)). See also the [prior-art comparison](paper/literature-review.md) and [references and reading guide](references/README.md).
 
 ## Replay
 
