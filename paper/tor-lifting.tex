@@ -1,8 +1,10 @@
 \documentclass[10pt,leqno]{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 % Compact single-column layout; keep the mathematics and labels unchanged.
-\usepackage[a4paper,textwidth=5.875in,top=0.82in,bottom=0.83in,headsep=0.18in]{geometry}
+\usepackage[a4paper,textwidth=6.05in,top=0.66in,bottom=0.67in,headsep=0.18in]{geometry}
 \usepackage{microtype}
+\linespread{0.96}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
 \usepackage{xcolor}
 \usepackage{etoolbox}
 \renewcommand{\rmdefault}{ptm} % Times-style text; retain the AMS math fonts.
@@ -79,6 +81,40 @@ If $L=a$ and $Q>r$, it is $N+2a-Q$. If $L=a$ and $Q\le r$, there is a
 formal arc. In particular, the two exponents recover the whole finite
 lifting profile on this family.
 \end{theorem}
+
+\begin{figure}[!ht]
+\setlength{\abovecaptionskip}{3pt}
+\centering
+\begingroup
+\small\setlength{\unitlength}{1pt}\setlength{\fboxsep}{3pt}
+\newcommand{\testnode}[2]{\colorbox{ResearchLink!10}{\makebox[#1][c]{\strut #2}}}
+\newcommand{\resultnode}[3]{\fcolorbox{#1!55}{#1!6}{\makebox[#2][c]{\strut #3}}}
+\begin{picture}(420,66)
+% First branch: test the source. Second branch: test the image only at L=a.
+{\color{ResearchLink!88}
+\put(166,54){\line(0,-1){6}}
+\put(72,48){\line(1,0){205}}
+\put(72,48){\vector(0,-1){33}}
+\put(277,48){\vector(0,-1){6}}
+\put(277,28){\line(0,-1){6}}
+\put(204,22){\line(1,0){145}}
+\put(204,22){\vector(0,-1){7}}
+\put(349,22){\vector(0,-1){7}}
+}
+\put(166,60){\makebox(0,0){\testnode{115pt}{Test source exponent \(L\)}}}
+\put(61,39){\makebox(0,0)[r]{\(L<a\)}}
+\put(289,49){\makebox(0,0)[l]{\(L=a\)}}
+\put(277,35){\makebox(0,0){\testnode{113pt}{Test image exponent \(Q\)}}}
+\put(195,21){\makebox(0,0)[r]{\(Q>r\)}}
+\put(358,21){\makebox(0,0)[l]{\(Q\le r\)}}
+\put(72,7){\makebox(0,0){\resultnode{black}{119pt}{Last precision \(N+L\)}}}
+\put(204,7){\makebox(0,0){\resultnode{black}{119pt}{Last precision \(N+2a-Q\)}}}
+\put(349,7){\makebox(0,0){\resultnode{ResearchLink}{104pt}{Formal arc exists}}}
+\end{picture}
+\endgroup
+\caption{From the two Tor exponents to the lifting profile of a balanced jet.}
+\label{fig:tor-decision}
+\end{figure}
 
 \section{The coordinate calculation}
 Work with representatives of $U,V$ in $k[[t]]$.
