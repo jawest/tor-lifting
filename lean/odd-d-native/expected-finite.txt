@@ -1,0 +1,5 @@
+D5 c= 0 H1=4^2,6^4; pair=[I;0],[I,0] after division. Loop top-right= (1, 0) arc? False
+D5 c= 1 H1=4^2,6^4; pair=[I;0],[I,0] after division. Loop top-right= (4, 0) arc? False
+D5 c= 2 H1=4^2,6^4; pair=[I;0],[I,0] after division. Loop top-right= (2, 0) arc? False
+D5 c= 3 H1=4^2,6^4; pair=[I;0],[I,0] after division. Loop top-right= (0, 0) arc? True
+D5 c= 4 H1=4^2,6^4; pair=[I;0],[I,0] after division. Loop top-right= (3, 0) arc? False

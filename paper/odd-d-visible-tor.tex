@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\Large\bf Odd Type \(D\): visible-\(x\) lifting and the Tor comparison}\par
+\smallskip Companion to \emph{Detecting Arc Liftability by Tor}
+\end{center}
+
+Let \(k\) be a field of characteristic different from two, \(r\ge2\),
+\(F=x^2-zy^2+z^{2r}\), and \(B=k[t]/(t^N)\).
+An arc lifts a given jet to \(k[[t]]\); a last precision \(M\)
+means that a lift exists modulo \(t^M\) but not modulo \(t^{M+1}\).
+Write \(a,b\) for the capped orders of \(z,y\), and suppose
+\(\ell=\ord x<N\). All lifts may change all three coordinates
+by multiples of \(t^N\). Put
+\[
+ L=\min\{\ell,a+b,2b,(2r-1)a\},\qquad c=ra.
+\]
+Use \(H_I,H_M\) for the degree-one evaluated periodic homology
+of \(I_1=(x,z)\) and the rank-two probe \(M_2\), with the labelled
+maps \(f:H_I\to H_M\), \(g:H_M\to H_I\), \(\tau:H_M\to H_M\).
+
+\begin{theorem}[Visible-\(x\) test]
+For \(0\le j\le L\), apply the following tests.
+\begin{enumerate}
+\item If \(j\le c\), let \(v=\min(j,\max(a,b))\). For \(v>0\),
+multiplication by \(t^{v-1}\) must be nonzero on \(H_I\) if \(v\le a\),
+and on \(H_M\) otherwise. If \(j>\max(a,b)\), also require that
+\(t^{a+b-j}\) kills \(\operatorname{im}f\).
+\item If \(j>c\), require \(2b=(2r-1)a\) and the preceding test at
+\(c\). Set \(q=a/2\), \(i=j-c\). For every \(v\in H_I\) require
+\(p,w\in H_M\), \(u\in H_I\) satisfying
+\[
+ f(v)=t^{(r-1)a}p,\qquad \tau(p)=t^qw,\qquad g(w)=t^{q+i}u.
+\]
+These are equations on homology classes, not cancellation in \(B\).
+\end{enumerate}
+An arc exists exactly when the test at \(L\) passes.
+For \(k_0\ge0\), a lift to precision \(N+k_0\) exists exactly when
+the test at \(\min(k_0,L)\) passes.
+\end{theorem}
+
+\paragraph{Why there are two tests.}
+The measured margin is the smaller of the Jacobian depth and
+\(\ord F-N\), evaluated on representatives in \(k[[t]]\).
+For a valid jet it also equals \(\min(L,\ord F-N)\).
+The endpoint tests read the clipped lengths; once the visible
+orders cap these lengths, the forward image reads the extra depth
+up to \(c\). Beyond \(c\), the residual can have that much cancellation
+only when \(2b=(2r-1)a\). In that case write \(P=t^{(r-1)a}\),
+\(S=t^q\), \(h=t^{N-c}\), \(x=PS^2W\), \(y=PSU\), \(z=S^2A\), and
+\(\alpha=A^{r-1}\) in the pivot frames. The successively divided
+loop has entries
+\[
+ \begin{pmatrix} W&-KU\\-hA&-W\end{pmatrix},
+ \qquad AKU=\bigl(A(U^2-A\alpha^2)-W^2\bigr)/h .
+\]
+Here \(A,U\) are units. In the requested window of length \(i\),
+\(W,h\) vanish; the upper-right entry tests the missing residual digits.
+The Lean proofs check the quotient equations and their invariance
+under simultaneous diagram isomorphisms. They use square-root
+corrections and do not invert \(r\) or \(2r-1\).
+
+\paragraph{A signed example.}
+On \(D_5/\mathbb F_5\), with \(N=10,z=t^4,x=t^9\) and
+\(y=t^6(1+v t^2)\), the jet \(v=3\) lifts to an arc
+and \(v=1\) stops at precision \(18\). The endpoint-and-forward tests
+agree through depth \(8\); the divided loop distinguishes the next digit.
+A separate finite linear algebra check gives an isomorphism of the two
+opposite arrows together with scalar \(z\) in these examples.
+
+\newpage
+\section*{Comparison with the first derived extension of scalars}
+For \(S=k[x,y,z]\) and \(R=S/(F)\), set \(u=z^{r-1}\) and \(d=y^2-zu^2\).
+The \(I_1\) periodic factors are
+\[
+ A_I=\begin{pmatrix}x&-d\\-z&x\end{pmatrix},
+ \qquad B_I=\begin{pmatrix}x&d\\z&x\end{pmatrix}.
+\]
+The degree-zero augmentation is \((z,x)\). On \(R^4\), let
+\[
+ D_M(a_1,a_2,a_3,a_4)=(-zu a_2+zy a_3,\,zu a_1+zy a_4,\,
+ y a_1+zu a_4,\,y a_2-zu a_3).
+\]
+Take \(M_2=\operatorname{coker}(xI-D_M)\), with alternating maps
+\(xI-D_M\), \(xI+D_M\).
+In these frames the common degreewise arrow formulas are
+\[
+\begin{aligned}
+ f(s,t_0)&=(-yt_0,0,-s,ut_0),\\
+ g(a_1,a_2,a_3,a_4)&=(ua_2-ya_3,-a_1),\\
+ \tau(a_1,a_2,a_3,a_4)&=(-za_3,za_4,-a_1,a_2).
+\end{aligned}
+\]
+
+\begin{theorem}[Natural comparison]
+For every evaluation \(R\to B\), the two evaluated periodic first
+homologies identify with \(\Tor_1^R(I_1,B)\) and \(\Tor_1^R(M_2,B)\)
+as \(B\)-modules. The same two identifications intertwine all three maps.
+In particular \(gf=y\), \(\tau^2=z\), and \(g\tau f=-x\) hold as
+ordinary composites. The latter is not the divided loop.
+\end{theorem}
+
+\begin{proof}
+Direct multiplication over \(S\) gives \(AB=BA=FI\) for each pair.
+If \(\bar A\bar v=0\) over \(R\), lift to \(Av=Fw\) over \(S\).
+Then \(Fv=FBw\), so \(v=Bw\) since \(S\) is a domain and \(F\ne0\).
+Interchanging the factors proves exactness at all positive degrees.
+For \(I_1\), a syzygy of \((z,x)\) lifts to \(zs+xt=wF\); subtract
+\(w\) times the second column of \(A_I\) and use that the ordinary
+syzygies of \(z,x\) over \(S\) are generated by \((x,-z)\).
+This proves exactness at degree zero. For \(M_2\), degree-zero
+exactness is its cokernel definition.
+Multiplication checks the displayed arrow formulas commute with
+the two differentials. They descend at degree zero and lift the
+corresponding module maps. Tensor the free resolutions with \(B\)
+and use functorial homology; the three identities follow by composing
+the indicated matrices.
+\end{proof}
+
+\paragraph{Scope of the checked comparison.}
+Lean constructs the two Mathlib projective resolutions and checks
+the simultaneous comparison with the \(B\)-module-valued first left
+derived functor of extension of scalars. The visible-\(x\) tests above
+are transported to that actual diagram, including the divided equations.
+The comparison itself has no visibility assumption; with the separate
+invisible-\(x\) detector this gives a rule for every odd Type-\(D\) jet
+with the indicated order and visibility data supplied.
+No identification with Mathlib's separate source-valued monoidal
+Tor bifunctor, or recovery of the supplied labels, is claimed.
+
+\end{document}

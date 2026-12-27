@@ -9,7 +9,7 @@ A few results and examples on detecting arc liftability via Tor. Given a jet ove
 | **Type A, even exponent** $xy=z^{2i}$ | For every jet over any field, the middle ideal’s $\mathrm{Tor}_1$ and the capped order of its entries decide arc liftability and give the exact finite cutoff. | [Paper](paper/tor-lifting.pdf) · [Lean](lean/even/EvenComplete419.lean) |
 | **Type A, odd exponent** $xy=z^{2i+1}$ | For every jet over any field, the central inclusion-induced $\mathrm{Tor}_1$ arrow and the smaller order of $x,y$ give the exact lifting profile. No separate order of $z$ is needed. On the balanced, normalized family, just the annihilator exponents of the source and image suffice. | [Paper](paper/tor-lifting.pdf) · [All-jet Lean theorem](lean/odd-all/UnivAll419.lean) · [Mathlib Tor comparison](lean/odd/SeriesActual419.lean) |
 | **Split $D_4$ and split even $D_{2m}$**, characteristic ≠ 2 | The labelled periodic homology diagram and one bit recording whether the jet is centered give the exact lifting profile for every jet. In higher even type, the high-order branch uses divided arrow readings to recover a square class; one need not supply whether $x=0$ in the jet. | [$D_4$ paper](paper/split-d4.pdf) · [$D_4$ Lean](lean/split-d4/D4All.lean) · [Higher even paper](paper/split-even-d.pdf) · [Higher even Lean](lean/split-even-d/EvenComplete.lean) |
-| **Odd $D_{2r+1}$ with $x=0$ in the jet**, $r\ge2$, characteristic ≠ 2 | Labelled periodic maps, with the capped orders of $y,z$ supplied, decide arc liftability and the exact cutoff. In one branch the obstruction is a quadratic norm equation, not a square test. | [Paper](paper/odd-d-invisible-x.pdf) · [Lean](lean/odd-d/EdgeAll.lean) |
+| **Odd $D_{2r+1}$**, characteristic ≠ 2 | With truncated coordinate orders supplied, the labelled diagram gives the exact lifting profile whether or not $x$ vanishes in the jet. A quadratic norm can obstruct invisible-$x$ jets, and a divided loop detects deep cancellation for visible $x$. Lean checks the comparison of all three maps with the first derived extension of scalars. | [Invisible-$x$ paper](paper/odd-d-invisible-x.pdf) · [Visible-$x$ and Tor paper](paper/odd-d-visible-tor.pdf) · [Lean replay](lean/odd-d-native/replay.sh) |
 | **Determinantal jets** | The universal cokernel’s $\mathrm{Tor}_1$ determines the exact finite cutoff on rejection. On the determinant hypersurface, comparing its annihilator with the submaximal-minor ideal decides liftability. For rectangular rank-at-most-one jets with more columns than rows, Tor alone decides. | [Paper](paper/determinantal-lifting.pdf) · [Lean replay](lean/determinantal/replay.sh) |
 
 ## Why the maps matter
@@ -20,7 +20,7 @@ A few results and examples on detecting arc liftability via Tor. Given a jet ove
 
 ## Formalization scope
 
-The Type-A results compute actual Mathlib $\mathrm{Tor}_1$ invariants. The Type-D detectors use the first homology of explicit periodic complexes. For split $D_4$, the [endpoint comparison](lean/split-d4/D4Derived.lean) identifies the three endpoints with Mathlib’s first left-derived extension of scalars in the invisible-$x$, short-product case; it does not identify the full arrow diagram. The determinantal Lean replay checks the determinant hypersurface and the rank-at-most-one $2\times3$ case given a Smith presentation. The larger rank-one cases are proved in the paper.
+The Type-A results compute actual Mathlib $\mathrm{Tor}_1$ invariants. The Type-D detectors are computed using the first homology of explicit periodic complexes. In odd Type D, the [natural comparison](lean/odd-d-native/NDDiagram.lean) identifies both endpoints and all three labelled maps with Mathlib’s first left-derived extension of scalars. For split $D_4$, the [endpoint comparison](lean/split-d4/D4Derived.lean) identifies the three endpoints with Mathlib’s first left-derived extension of scalars in the invisible-$x$, short-product case; it does not identify the full arrow diagram. The determinantal Lean replay checks the determinant hypersurface and the rank-at-most-one $2\times3$ case given a Smith presentation. The larger rank-one cases are proved in the paper.
 
 Start with [*Detecting Arc Liftability by Tor*](paper/tor-lifting.pdf) ([LaTeX](paper/tor-lifting.tex)). See also the [prior-art comparison](paper/literature-review.md) and [references and reading guide](references/README.md).
 
@@ -38,6 +38,7 @@ bash lean/split-d4/replay.sh /path/to/pinned-lake-checkout
 bash lean/split-even-d/replay.sh /path/to/pinned-lake-checkout
 bash lean/odd-d/replay.sh /path/to/pinned-lake-checkout
 python3 checks/odd-d-edge.py
+bash lean/odd-d-native/replay.sh /path/to/pinned-lake-checkout
 bash lean/determinantal/replay.sh /path/to/pinned-lake-checkout
 python3 checks/even-d-square.py
 python3 checks/d4-dispatch.py
@@ -49,3 +50,4 @@ python3 checks/wide-raw.py
 The replay uses a temporary output directory. It preserves the toolchain pin and checks the named axiom reports against the expected results. Numeric controls are independent tests, not substitutes for the formal proof.
 
 This is work in progress. The Type-A results concern pointwise formal and finite liftability; they do not classify components of jet schemes or establish publication priority. The manuscript is a reviewed, condensed revision of a Gemini-assisted draft.
+
