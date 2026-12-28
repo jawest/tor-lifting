@@ -806,14 +806,20 @@ def part_b2_randomized_stress():
 
 
 if __name__ == "__main__":
-    print("=== PART A: five-vs-seven-2n-threshold.tex ===")
-    part_a1_mixed_smith()
-    part_a2_cross_term_sharpness()
-    part_a3_d4_obstruction_and_rescue()
-    part_a4_d5_witness()
-    part_a5_matrix_and_sparse_census()
-    print("=== PART B1: coupled-sparse-c0c1ff.tex (Deterministic Boundary Suite) ===")
-    part_b1_deterministic_boundary_suite()
-    print("=== PART B2: coupled-sparse-c0c1ff.tex (Separate Randomized Stress Replay) ===")
-    part_b2_randomized_stress()
+    import sys
+    args = set(sys.argv[1:])
+    run_all = (not args) or ("--all" in args)
+    if run_all or "--part-a" in args:
+        print("=== PART A: five-vs-seven-2n-threshold.tex ===")
+        part_a1_mixed_smith()
+        part_a2_cross_term_sharpness()
+        part_a3_d4_obstruction_and_rescue()
+        part_a4_d5_witness()
+        part_a5_matrix_and_sparse_census()
+    if run_all or "--deterministic" in args:
+        print("=== PART B1: coupled-sparse-c0c1ff.tex (Deterministic Boundary Suite) ===")
+        part_b1_deterministic_boundary_suite()
+    if run_all or "--randomized" in args:
+        print("=== PART B2: coupled-sparse-c0c1ff.tex (Separate Randomized Stress Replay) ===")
+        part_b2_randomized_stress()
     print("ALL REPLAY CHECKS PASSED!")

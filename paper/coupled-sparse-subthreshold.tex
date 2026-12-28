@@ -1,0 +1,413 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\F}{\mathbb{F}}
+
+\setlength{\parskip}{3pt}
+
+\begin{document}
+\begin{center}
+{\Large\bf Below the \(2N\) Full-Channel Threshold:\\
+Uniform Linear Bounds vs.\ Arbitrarily Delayed Failure\\
+for Patterned \(m\times n\) Matrix-Product Systems}\par
+\smallskip
+Separate sub-threshold exploration accompanying \texttt{coupled-sparse-c0c1ff.tex}
+\end{center}
+
+\noindent
+This note is kept strictly separate from the established \(2N\)-threshold supplement
+\texttt{coupled-sparse-c0c1ff.tex} and from the consolidated manuscript. Let \(k\) be any
+field (including \(\operatorname{char} k=2\)), \(R=k[[t]]\), \(m\ge2\), \(n\ge1\), and
+\(0\le f\le m+n-3\). Consider the patterned \(m\times n\) matrix-product system
+\(UV=F(z)\) with \(n\) column-private channels (\(\mathrm{C}_1,\dots,\mathrm{C}_n\)) and
+\(f\) full channels:
+\begin{equation}\label{eq:sub-sys}
+U=(u_1\mid\dots\mid u_n\mid U_F)\in M_{m\times(n+f)}(R),\qquad
+V=\begin{pmatrix}\diag(v_1,\dots,v_n)\\ V_F\end{pmatrix}\in M_{(n+f)\times n}(R),
+\end{equation}
+where all \(n(n-1)\) off-diagonal entries in the top \(n\times n\) block of \(V\) are
+identically zero. By \texttt{coupled-sparse-c0c1ff.tex}, uniform \(2N\) arc lifting holds
+for \(f\ge m+n-2\) and fails for \(f\le m+n-3\). Here we investigate what happens
+\emph{below} the threshold \(f=m+n-2\), especially in the coupled range
+\(m-1\le f\le m+n-3\): does a larger uniform linear bound (such as \(3N,4N,6N\)) hold, or
+can a fixed length-\(N\) jet fail arbitrarily late?
+
+\paragraph{Summary of proved results.}
+\begin{enumerate}
+\item \textbf{Complete \(m=2\) dichotomy (Theorems~\ref{thm:m2-4N} and~\ref{thm:schur-delay}):}
+for \(m=2\) and every \(n\ge1\) over every field \(k\):
+  \begin{itemize}
+  \item \(\lceil n/2\rceil\le f\le n-1\) (including \(m=2, n=3, f=2\) and \(m=2, n=2, f=1\)):
+  a \textbf{uniform \(4N\) bound} holds across all targets \(F(z)\in M_{2\times n}(k[z])\)
+  (holding \(z\) fixed), while matching clogging gives exact last precision \(3N-1\) even
+  when \(z\) moves (\(N\ge2\)).
+  \item \(0\le f\le\lfloor(n-1)/2\rfloor\) (including \(m=2, n=3, f=1\)):
+  \textbf{no uniform bound exists}---a fixed \(0/1\) length-\(N\) jet on
+  \(UV=z^M E_{2,1}\) (\(z\equiv t\pmod{t^N}, N\ge2\)) has exact last lifting precision
+  \(M\) for every \(M\ge2N\), even when \(z\) moves.
+  \end{itemize}
+\item \textbf{Just below the threshold for arbitrary \(m\ge2, n\ge2\) (Theorem~\ref{thm:just-below}):}
+at \(f=m+n-3\) with \(n\ge2\), no arbitrarily delayed failure exists: uniform \(4N\) holds
+for \(m=2\) and uniform \(6N\) holds for \(m\ge3\) (holding \(z\) fixed), while matching
+clogging gives exact last precision \(3N-1\) (moving \(z\), \(N\ge2\)). By contrast, at
+\(n=1\) (\(f=m-2\)) the control produces arbitrarily delayed failure.
+\item \textbf{Schur-Reduced Column-Intersection Delayed Obstruction (Theorem~\ref{thm:schur-delay}):}
+put \(\delta\coloneqq(m+n-2)-f\ge1\). Whenever either \(f\le m-2\) (the direct upper-minor
+control) or there exists \(a\in\{0,\dots,\min(f,m-2)\}\) such that
+\begin{equation}\label{eq:delay-cond}
+(n-1)(m-a-1)\ge (m-a)(f-a)
+\qquad\Longleftrightarrow\qquad
+\max_{\max(2,\,m-f)\le m'\le m} m'(\delta+1-m')\ge n-1,
+\end{equation}
+a fixed \(0/1\) length-\(N\) jet on \(UV=z^M E_{m,1}\) (\(z\equiv t\pmod{t^N}, N\ge2\))
+has exact last lifting precision \(M\) for every \(M\ge2N\) over every field \(k\), even
+when \(z\) is allowed to move. Smallest examples in \(m-1\le f\le m+n-3\) are
+\((m,n,f)=(2,3,1)\) (\(a=0\)), \((3,3,2)\) (\(a=1\)), \((3,4,2)\) (\(a=0\)), and
+\((3,10,6)\) (where \(a=0\) succeeds while \(a=m-2=1\) fails).
+\end{enumerate}
+
+% ============================================================================
+\section{Universal \((2N+B)\) Lemma and Moving-\(z\) Lower Bound \(3N-1\)}
+\label{sec:universal}
+
+\begin{lemma}[Universal \((2N+B)\) lifting from \(m-1\) bounded full pivots]
+\label{lem:2N-plus-B}
+Let \(k\) be any field, \(m\ge2\), \(n\ge1\), \(f\ge m-1\), \(N\ge1\), and \(B\ge0\).
+Suppose a length-\(N\) jet \((U,V,z)\) on~\eqref{eq:sub-sys} lifts modulo \(t^{2N+B}\)
+(holding \(z\) fixed), and the \((m-1)\)-st Smith invariant factor \(\alpha_{m-1}\) of
+\(U_F\in M_{m\times f}(R)\) satisfies \(\alpha_{m-1}\le B\). Then \((U,V,z)\) lifts to an
+exact arc over \(R\) preserving both the \(n(n-1)\) forbidden zeros of \(V\) and
+\((U,V,z)\bmod t^N\) (holding \(z\) fixed). In particular, if \(U_F\) has at least \(m-1\)
+visible pivots (\(\alpha_{m-1}\le N-1\)), every \((3N-1)\)-witness lifts.
+\end{lemma}
+
+\begin{proof}
+Lift the \((2N+B)\)-witness to \(R\) and freeze \(z\), so \(E\coloneqq F-UV\in t^{2N+B}M_{m\times n}(R)\).
+Put \(U_F\) into Smith normal form via \(P\in\GL_m(R)\) and \(Q\in\GL_f(R)\), preserving
+all forbidden zeros and congruences modulo \(t^N\) and \(t^{2N+B}\); thus
+\((U_F)_{i,i}=t^{\alpha_i}\) for \(1\le i\le m-1\) with \(0\le\alpha_1\le\dots\le\alpha_{m-1}\le B\),
+and \((U_F)_{m,i}=0\) for \(1\le i\le m-1\).
+
+\emph{Step~1 (Repair rows \(1,\dots,m-1\)).}
+Set \(\Delta(V_F)_{i,j}\coloneqq t^{-\alpha_i}E_{i,j}\in t^{2N+B-\alpha_i}R\subseteq t^{2N}R\)
+(\(1\le i\le m-1, 1\le j\le n\)). This makes rows \(1,\dots,m-1\) identically exact and
+leaves Row~\(m\) untouched with residual \(e_j\in t^{2N+B}R\) (\(1\le j\le n\)).
+
+\emph{Step~2 (Independent column-by-column repair of Row~\(m\)).}
+Fix \(j\in\{1,\dots,n\}\) and put \(\mu_j\coloneqq\max_{1\le i\le m-1}(\alpha_i-\ord u_{i,j})\le B\).
+We leave \(U_F\) and all columns \(j'\ne j\) completely untouched:
+\begin{itemize}
+\item \emph{Case \(\ord(u_{m,j})<N\):} set \(\Delta v_j\coloneqq e_j/u_{m,j}\in t^{N+B+1}R\)
+and \(\Delta(V_F)_{i,j}\coloneqq -u_{i,j}\Delta v_j/t^{\alpha_i}\) (\(1\le i\le m-1\)).
+Each \(\Delta(V_F)_{i,j}\) has valuation
+\(\ge(2N+B)-\ord(u_{m,j})-\mu_j\ge(2N+B)-(N-1)-B=N+1>N\), keeps rows \(1,\dots,m-1\)
+identically exact, and cancels \(e_j\) in Row~\(m\).
+\item \emph{Case \(\ord(u_{m,j})\ge N\) and \(\ord(v_j)<N+B\):} set
+\(\Delta u_{m,j}\coloneqq e_j/v_j\in t^{(2N+B)-(N+B-1)}R=t^{N+1}R\).
+\item \emph{Case \(\ord(u_{m,j})\ge N\), \(\ord(v_j)\ge N+B\), and \(\mu_j\le0\):} replace
+\(u_{m,j}\) by \(u_{m,j}'\coloneqq t^N\) (changing \(u_{m,j}\) by \(t^N-u_{m,j}\in t^N R\)
+and Row~\(m\) by \((t^N-u_{m,j})v_j\in t^{2N+B}R\), so \(e_j'\in t^{2N+B}R\)), then set
+\(\Delta v_j\coloneqq e_j'/t^N\in t^{N+B}R\) and
+\(\Delta(V_F)_{i,j}\coloneqq -u_{i,j}\Delta v_j/t^{\alpha_i}\in t^{N+B}R\)
+(\(1\le i\le m-1\)).
+\item \emph{Case \(\ord(u_{m,j})\ge N\), \(\ord(v_j)\ge N+B\), and \(\mu_j\ge1\):} if
+\(\ord(v_j)=N+\mu_j\) (which forces \(\mu_j=B\) and \(\ord v_j=N+B\)), set
+\(\Delta u_{m,j}\coloneqq e_j/v_j\in t^{(2N+B)-(N+B)}R=t^N R\). Otherwise
+\(\ord(v_j)>N+\mu_j\); set \(\Delta v_j\coloneqq t^{N+\mu_j}\in t^{N+1}R\) and
+\(\Delta(V_F)_{i,j}\coloneqq -t^{N+\mu_j-\alpha_i}u_{i,j}\in t^N R\) (\(1\le i\le m-1\)),
+preserving rows \(1,\dots,m-1\) identically and yielding \(\ord(v_j')=N+\mu_j\). The
+updated Row~\(m\) residual \(e_j'=e_j-u_{m,j}\Delta v_j\) has valuation
+\(\ge\min(2N+B,\,N+N+\mu_j)=2N+\mu_j\) (as \(\mu_j\le B\)), so
+\(\Delta u_{m,j}\coloneqq e_j'/v_j'\) has valuation \(\ge(2N+\mu_j)-(N+\mu_j)=N\).
+\end{itemize}
+Undoing \(P\) and \(Q\) yields an exact arc over \(R\) preserving both conditions.
+\end{proof}
+
+\begin{proposition}[Moving-\(z\) lower bound \(3N-1\) below the threshold]
+\label{prop:3N-minus-1}
+Let \(k\) be any field, \(m\ge2\), \(n\ge1\), \(0\le f\le m+n-3\), and \(N\ge2\). The
+matching-clogging jet \((U_0,V_0,z_0=t)\) of Proposition~3 of
+\texttt{coupled-sparse-c0c1ff.tex} on \(UV=z^{3N-1}E_{m,1}\) lifts modulo \(t^{3N-1}\)
+and has \textbf{no lift modulo \(t^{3N}\)}, even when \(z\) is allowed to move modulo
+\(t^N\). When \(f\ge m-1\) (so \(f_C\ge1\)), the same jet lifts to an exact arc on
+\(UV=z^{3N}E_{m,1}\).
+\end{proposition}
+
+\begin{proof}
+Since \(U_0 V_0=0\), \((U_0,V_0,t)\) is a witness modulo \(t^{3N-1}\). For any lift
+\(U=U_0+t^N\tilde U\), \(V=V_0+t^N\tilde V\), \(z=t+t^N h\) modulo \(t^{3N}\) preserving
+the forbidden zeros of \(V\), \(N\ge2\) gives
+\(z^{3N-1}=(t+t^N h)^{3N-1}=t^{3N-1}+O(t^{4N-2})\equiv t^{3N-1}\pmod{t^{3N}}\). The
+equations \((UV)_{1,1}\equiv0\), \((UV)_{1+r,1}\equiv0\) (\(1\le r\le f_R\)), and
+\((UV)_{m,1+s}\equiv0\) (\(1\le s\le f_C\)) modulo \(t^{2N}\) force
+\(\tilde v_1,\tilde v_{n+r,1},\tilde u_{m,n+f_R+s}\in t^N R\), whence
+\((UV)_{m,1}\in t^{3N}R\), contradicting \(z^{3N-1}\equiv t^{3N-1}\pmod{t^{3N}}\). When
+\(f\ge m-1\), \(f_C\ge1\) so channel \(c=n+f_R+1\) has \((V_0)_{c,2}=1\); setting
+\(u_{m,2}=-t^N\), \(v_2=t^N\), \(u_{m,c}=t^{2N}\), \(v_{c,1}=t^N\) (and all other
+perturbations zero) gives \(UV=t^{3N}E_{m,1}\) identically over \(R\).
+\end{proof}
+
+% ============================================================================
+\section{Uniform Linear Bounds for \(m=2\) (\(n\le2f\)) and for \(f=m+n-3\)}
+\label{sec:upper}
+
+\begin{theorem}[Uniform \(4N\) bound for \(m=2\) and \(\lceil n/2\rceil\le f\le n-1\)]
+\label{thm:m2-4N}
+Let \(k\) be any field, \(m=2\), \(n\ge2\), \(f\ge\lceil n/2\rceil\) (equivalently
+\(n\le2f\)), \(N\ge1\), and \(F(z)\in M_{2\times n}(k[z])\) arbitrary. Every length-\(N\)
+jet \((U,V,z)\) on~\eqref{eq:sub-sys} that lifts modulo \(t^{4N}\) lifts to an exact arc
+over \(R\) preserving the forbidden zeros of \(V\) and \((U,V,z)\bmod t^N\) (holding \(z\)
+fixed).
+\end{theorem}
+
+\begin{proof}
+Lift the \(4N\)-witness to \(R\) and freeze \(z\), so \(E\coloneqq F-UV\in t^{4N}M_{2\times n}(R)\).
+If \(\ord(U_F)\le2N\), then \(\alpha_1(U_F)\le2N\), so Lemma~\ref{lem:2N-plus-B} with
+\(B=2N\) lifts the jet directly.
+
+Assume now that \(\ord(U_F)>2N\). For each \(j\in\{1,\dots,n\}\), put
+\(\gamma_j\coloneqq\ord(u_j)\). If \(\gamma_j<\infty\), write \(u_j=t^{\gamma_j}\hat u_j\)
+with \(\hat u_j\in R^2\) primitive and choose a primitive annihilator
+\(\ell_j\in R^{1\times2}\) with \(\ell_j\hat u_j=0\); if \(u_j=0\), set \(\ell_j=(1,0)\).
+First observe a \emph{private-channel cancellation identity}: for any column \(j\) and any
+target vector \(w_j\in t^{2N}R^2\) satisfying \(\ell_j w_j=0\) whenever \(\gamma_j<N\),
+there exist \(u_j'\equiv u_j\pmod{t^N}\) and \(v_j'\equiv v_j\pmod{t^N}\) with
+\(u_j' v_j'=u_j v_j+w_j\):
+\begin{itemize}
+\item if \(\gamma_j<N\), then \(w_j=c_j\hat u_j\) with \(c_j\in t^{2N}R\); set
+\(u_j'=u_j\) and \(\Delta v_j=t^{-\gamma_j}c_j\in t^{2N-(N-1)}R=t^{N+1}R\);
+\item if \(\gamma_j\ge N\) and \(\ord(v_j)<N\), set \(v_j'=v_j\) and
+\(\Delta u_j=w_j/v_j\in t^{N+1}R^2\);
+\item if \(\gamma_j\ge N\) and \(\ord(v_j)\ge N\), set \(v_j'=t^N\) and
+\(u_j'=(u_j v_j+w_j)/t^N\), so \(u_j'-u_j=u_j(v_j/t^N-1)+w_j/t^N\in t^N R^2\).
+\end{itemize}
+
+Consider the \(R\)-linear map \(\mathcal L\colon M_{2\times f}(R)\to R^n\) given by
+\(\mathcal L(X)=(\ell_1 X V_{F,1},\dots,\ell_n X V_{F,n})^T\). Representing \(\mathcal L\)
+as an \(n\times 2f\) matrix (with \(n\le 2f\)), compute its Smith normal form
+\(P_{\mathcal L}\mathcal L Q_{\mathcal L}=(\diag(t^{\lambda_1},\dots,t^{\lambda_n})\mid 0_{n\times(2f-n)})\),
+with \(0\le\lambda_1\le\dots\le\lambda_n\le\infty\).
+\begin{itemize}
+\item \emph{Case \(n<2f\), or \(n=2f\) and \(\lambda_n\ge2N\):}
+let \(X\in M_{2\times f}(R)\) correspond to the last column of \(Q_{\mathcal L}\in\GL_{2f}(R)\).
+Then \(X\) is primitive (\(\ord(X)=0\)) and \(\mathcal L(X)\in t^{2N}R^n\). Set
+\(\Delta U_F\coloneqq t^{2N}X\), so \(U_F'\coloneqq U_F+\Delta U_F\) has
+\(\ord(U_F')=2N\). For each \(j\), \(\ell_j(\Delta U_F V_{F,j})\in t^{4N}R\); hence
+\(-\Delta U_F V_{F,j}=w_j+O(t^{4N})\) for a vector \(w_j\in t^{2N}R^2\) with \(\ell_j w_j=0\)
+whenever \(\gamma_j<N\). Applying the private-channel cancellation identity on every
+column \(j\) keeps \(U'V'\equiv F\pmod{t^{4N}}\) while achieving \(\alpha_1(U_F')=2N\),
+after which Lemma~\ref{lem:2N-plus-B} (\(B=2N\)) completes the exact lift.
+\item \emph{Case \(n=2f\) and \(\lambda_n<2N\):}
+then \(\mathcal L^{-1}\in t^{-(2N-1)}M_{2f\times n}(R)\). Setting
+\(\Delta U_F\coloneqq\mathcal L^{-1}(\ell_1 E_{:,1},\dots,\ell_n E_{:,n})\in t^{4N-(2N-1)}M_{2\times f}(R)=t^{2N+1}M_{2\times f}(R)\)
+leaves updated residuals \(E_{:,j}'\coloneqq E_{:,j}-\Delta U_F V_{F,j}\in t^{2N+1}R^2\)
+satisfying \(\ell_j E_{:,j}'=0\) for all \(j\). Applying the private-channel cancellation
+identity on each column \(j\) cancels \(E_{:,j}'\) identically over \(R\). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Uniform linear bound just below the threshold: \(f=m+n-3\), \(n\ge2\)]
+\label{thm:just-below}
+Let \(k\) be any field, \(m\ge2\), \(n\ge2\), \(f=m+n-3\), \(N\ge1\), and
+\(F(z)\in M_{m\times n}(k[z])\) arbitrary. Put \(K\coloneqq 4N\) if \(m=2\) and
+\(K\coloneqq 6N\) if \(m\ge3\). Every length-\(N\) jet \((U,V,z)\) on~\eqref{eq:sub-sys}
+that lifts modulo \(t^K\) lifts to an exact arc over \(R\) preserving the forbidden zeros
+of \(V\) and \((U,V,z)\bmod t^N\) (holding \(z\) fixed).
+\end{theorem}
+
+\begin{proof}
+The case \(m=2\) is Theorem~\ref{thm:m2-4N} (since \(n\ge2\implies f=n-1\ge\lceil n/2\rceil\)).
+Assume \(m\ge3\), \(K=6N\), \(B\coloneqq 3N\). Lift the \(6N\)-witness to \(R\), freeze
+\(z\), and put \(U_F\in M_{m\times(m+n-3)}(R)\) into Smith normal form with diagonal
+orders \(\alpha_1\le\dots\le\alpha_{\min(m,f)}\) and \(a\coloneqq|\{i\le m:\alpha_i<N\}|\).
+\begin{itemize}
+\item \emph{\(a=m\):} left division on rows \(1,\dots,m\) of \(V_F\) closes immediately.
+\item \emph{\(a=m-1\):} Lemma~\ref{lem:2N-plus-B} with \(B=N-1\) closes from \(3N-1\le 6N\).
+\item \emph{\(a\le m-3\):} repair rows \(1,\dots,a\) by left division; the bottom block
+\(V_{\mathrm{bot}}\) has \(f-a=m+n-3-a\ge n\) rows and \(U_{\mathrm{bot}}\in t^N\), so
+the Smith-cap on \(V_{\mathrm{bot}}\) (as in Theorem~2 of \texttt{coupled-sparse-c0c1ff.tex})
+closes from \(2N\le 6N\).
+\item \emph{\(a=m-2\) (\(\alpha_1\le\dots\le\alpha_{m-2}<N\le\alpha_{m-1}\)):}
+first repair rows \(1,\dots,m-2\) via rows \(1,\dots,m-2\) of \(V_F\). If
+\(\alpha_{m-1}\le B=3N\), Lemma~\ref{lem:2N-plus-B} with \(B=3N\) closes from
+\(2N+3N=5N\le 6N\). Otherwise the bottom \(2\times(n-1)\) block \(U_{\mathrm{bot}}\) of
+\(U_F\) satisfies \(\ord(U_{\mathrm{bot}})>3N\). For each column \(j\), write
+\(\tilde u_j\coloneqq(u_{m-1,j},u_{m,j})^T\in R^2\) and choose a primitive annihilator
+\(\ell_j\in R^{1\times2}\) of \(\tilde u_j\) (or \((1,0)\) if \(\tilde u_j=0\)). Note
+that any private-scalar shift \(\Delta v_j\in t^{2N}R\) is compensated in all top
+\(m-2\) rows by \(\Delta(V_F)_{i,j}=-u_{i,j}\Delta v_j/t^{\alpha_i}\in t^{N+1}R\)
+(\(1\le i\le m-2\)). Thus the bottom \(2\times1\) private-channel cancellation identity
+holds for every \(w_j\in t^{3N}R^2\) (with \(\ell_j w_j=0\) when \(\gamma_j=\ord(\tilde u_j)<N\)):
+if \(\gamma_j<N\), \(\Delta v_j=t^{-\gamma_j}c_j\in t^{2N+1}R\); if \(\gamma_j\ge N\) and
+\(\ord(v_j)<2N\), \(\Delta v_j=0\) and \(\Delta\tilde u_j=w_j/v_j\in t^{N+1}R^2\); if
+\(\gamma_j\ge N\) and \(\ord(v_j)\ge2N\), \(v_j'=t^{2N}\) (\(\Delta v_j\in t^{2N}R\)) and
+\(\tilde u_j'=(\tilde u_j v_j+w_j)/t^{2N}\equiv\tilde u_j\pmod{t^N}\).
+
+Now apply the exact \(m'=2\) linear-system argument of Theorem~\ref{thm:m2-4N} to
+\(\mathcal L\colon M_{2\times(n-1)}(R)\to R^n\),
+\(\mathcal L(X)=(\ell_j X V_{\mathrm{bot},j})_{j=1}^n\) (note \(n\le 2(n-1)\) for all
+\(n\ge2\)), with bump threshold \(B=3N\) and precision \(2B=6N\): if \(n\ge3\) or
+\(\lambda_n(\mathcal L)\ge3N\), bump \(U_{\mathrm{bot}}\) by \(t^{3N}X\) (primitive
+\(X\) with \(\mathcal L(X)\in t^{3N}R^n\)), cancel the bottom \(t^{3N}\) spill on all
+\(m\) rows, and finish by Lemma~\ref{lem:2N-plus-B} (\(B=3N\), since \(\alpha_{m-1}(U_F')=3N\));
+if \(n=2\) and \(\lambda_2(\mathcal L)<3N\), invert \(\mathcal L\) directly
+(\(\Delta U_{\mathrm{bot}}\in t^{6N-(3N-1)}R^2=t^{3N+1}R^2\)) and cancel the remaining
+\(t^{3N+1}\) residuals identically on all \(m\) rows. \qedhere
+\end{itemize}
+\end{proof}
+
+% ============================================================================
+\section{Arbitrarily Delayed Failure: Control and Schur-Reduced Obstruction}
+\label{sec:delayed}
+
+\begin{theorem}[Arbitrarily delayed failure in the control and column-intersection regimes]
+\label{thm:schur-delay}
+Let \(k\) be any field, \(m\ge2\), \(n\ge1\), \(0\le f\le m+n-3\), and \(N\ge2\). Suppose
+either:
+\begin{enumerate}
+\item[(a)] \emph{Control (\(f\le m-2\));} or
+\item[(b)] \emph{Schur-reduced column intersection (\(m-1\le f\le m+n-3\)):} there exists
+\(a\in\{0,\dots,\min(f,m-2)\}\) such that \((n-1)(m-a-1)\ge(m-a)(f-a)\)
+(equivalently~\eqref{eq:delay-cond}).
+\end{enumerate}
+Then there exists a fixed \(0/1\) length-\(N\) jet \((U_0,V_0,z_0=t)\) (independent of
+\(M\)) such that for \textbf{every integer \(M\ge2N\)}, the system \(UV=z^M E_{m,1}\)
+lifts modulo \(t^M\) and has \textbf{no lift modulo \(t^{M+1}\)}, even when \(z\) is
+allowed to move modulo \(t^N\).
+\end{theorem}
+
+\begin{proof}
+In both cases \(U_0 V_0=0\), so \((U_0,V_0,t)\) lifts modulo \(t^M\) for every \(M\ge2N\).
+For any lift \((U,V,z)\) modulo \(t^{M+1}\) with \(z=t+t^N h\), \(N\ge2\) gives
+\(z^M=(t+t^N h)^M=t^M+O(t^{M+N-1})\equiv t^M\pmod{t^{M+1}}\).
+
+\emph{Case (a) (\(f\le m-2\)).}
+Set \(u_1^{(0)}=e_1\), \(U_{F,r}^{(0)}=e_{1+r}\) (\(1\le r\le f\); note \(f+1\le m-1\)),
+all other columns of \(U_0\) zero, and \(V_0=0\). In any lift modulo \(t^{M+1}\), rows
+\(1,\dots,f+1\) of Column~\(1\) read
+\((I_{f+1}+O(t^N))(v_1,v_{n+1,1},\dots,v_{n+f,1})^T\equiv0\pmod{t^{M+1}}\). Because the
+upper \((f+1)\times(f+1)\) minor lies in \(\GL_{f+1}(R)\), all \(f+1\) scalars vanish
+modulo \(t^{M+1}\), forcing \((UV)_{m,1}\equiv0\pmod{t^{M+1}}\), contradicting
+\(z^M\equiv t^M\pmod{t^{M+1}}\).
+
+\emph{Case (b) (\((n-1)(m-a-1)\ge(m-a)(f-a)\)).}
+Put \(m'\coloneqq m-a\ge2\) and \(f'\coloneqq f-a\ge1\) (if \(f'=0\), then \(f=a\le m-2\),
+handled by Case~(a)). The hypothesis reads
+\(n-1\ge\lceil m' f'/(m'-1)\rceil=f'+\lceil f'/(m'-1)\rceil\). Place the first \(a\) full
+channels on the top coordinate lines \(e_1,\dots,e_a\) (with zero entries in \(V_0\)).
+For the remaining \(m'\) rows (indexed \(a+1,\dots,m\), with basis \(e_1',\dots,e_{m'}'\))
+and \(f'\) full channels (indexed \(1,\dots,f'\), with basis \(\varepsilon_1,\dots,\varepsilon_{f'}\)):
+\begin{itemize}
+\item Set \(u_1^{(0)}=e_1'\) and \(v_1^{(0)}=0\), \(V_{F,1}^{(0)}=0\).
+\item Partition \(\{1,\dots,f'\}\) into \(q=\lfloor f'/(m'-1)\rfloor\) blocks of size
+\(m'-1\) and (if \(s=f'-q(m'-1)>0\)) one remainder block of size \(s\le m'-2\). On each
+block \(\{c_1,\dots,c_b\}\) of size \(b\le m'-1\), assign \(b+1\) distinct columns from
+\(\{2,\dots,n\}\) as follows: \(b\) columns with \(u_j^{(0)}=e_i'\),
+\(V_{F',j}^{(0)}=\varepsilon_{c_i}\) (\(1\le i\le b\)), and one closing column with
+\(u_j^{(0)}=e_{m'}'\), \(V_{F',j}^{(0)}=\varepsilon_{c_1}+\dots+\varepsilon_{c_b}\).
+Set \(u_j^{(0)}=0, V_{F',j}^{(0)}=0\) on any unused columns, and \(v_j^{(0)}=0\) for all \(j\).
+\end{itemize}
+Now let \((U,V,z)\) be any lift modulo \(t^{M+1}\) respecting the forbidden zeros of \(V\).
+Write \(U_F=\begin{psmallmatrix}A_1 & A_2\\ A_3 & A_4\end{psmallmatrix}\) where
+\(A_1=I_a+O(t^N)\in\GL_a(R)\), \(A_2,A_3,A_4=O(t^N)\), and partition
+\(V_F=\begin{psmallmatrix}V_1\\ V_2\end{psmallmatrix}\) with \(V_1\in M_{a\times n}(R)\)
+and \(V_2\in M_{f'\times n}(R)\). From the top \(a\) zero rows of \(UV\equiv z^M E_{m,1}\pmod{t^{M+1}}\),
+\(V_1\equiv -A_1^{-1}(U_{\mathrm{top}}\diag(v_1,\dots,v_n)+A_2 V_2)\pmod{t^{M+1}}\).
+Substituting into the bottom \(m'\) rows yields the Schur-reduced system
+\begin{equation}\label{eq:schur-red}
+\tilde u_j v_j + \tilde U_{F'} V_{2,j}\equiv
+\begin{cases}z^M e_{m'}' & (j=1),\\ 0 & (2\le j\le n),\end{cases}\pmod{t^{M+1}},
+\end{equation}
+where \(\tilde u_j\equiv u_j^{(0)}\pmod{t^N}\) and
+\(\tilde U_{F'}\coloneqq A_4-A_3 A_1^{-1}A_2\in t^N M_{m'\times f'}(R)\) is independent of
+\(j\). For each assigned column \(j\ge2\), let \(P_j\in M_{(m'-1)\times m'}(R)\) be a
+primitive left annihilator of \(\tilde u_j\); then \(P_j \tilde U_{F'} V_{2,j}\equiv0\pmod{t^{M+1}}\).
+Modulo \(t\), on every block \(\{c_1,\dots,c_b\}\), the first \(b\) equations restrict
+column \(c_i\) of \(X\in M_{m'\times f'}(k)\) to \(\Span_k(e_i')\) (\(1\le i\le b\)),
+and the closing equation restricts \(\sum_{i=1}^b \lambda_i e_i'\) to \(\Span_k(e_{m'}')\),
+forcing \(\lambda_1=\dots=\lambda_b=0\) over every field \(k\). Thus the homogeneous linear
+system \(\{P_j\tilde U_{F'}V_{2,j}\equiv0\}_{j\ge2}\) on \(\operatorname{vec}(\tilde U_{F'})\in R^{m'f'}\)
+has a full-rank \(m'f'\times m'f'\) unit minor in \(\GL_{m'f'}(R)\), forcing
+\(\tilde U_{F'}\equiv0\pmod{t^{M+1}}\). Substituting into~\eqref{eq:schur-red} at \(j=1\)
+gives \(\tilde u_1 v_1\equiv z^M e_{m'}'\pmod{t^{M+1}}\); since
+\(\tilde u_1=e_1'+O(t^N)\), row~\(1\) forces \(v_1\equiv0\pmod{t^{M+1}}\), whence row~\(m'\)
+gives \(0\equiv z^M\equiv t^M\pmod{t^{M+1}}\), a contradiction.
+\end{proof}
+
+\begin{remark}[Fixed targets, varying targets, and moving \(z\)]
+\label{rem:targets}
+Three regimes must be kept distinct:
+\begin{enumerate}
+\item \emph{Single fixed polynomial target \(F(z)\in M_{m\times n}(k[z])\), \(z\) free to move:}
+Greenberg's theorem applied to the single affine scheme \(UV-F(z)=0\) gives a finite
+individual lifting bound \(\beta_F(N)\) depending on \(F\) and \(N\).
+\item \emph{Single fixed polynomial target \(F(z)=z E_{m,1}\), \(z\) held fixed at \(z(t)=t^M\):}
+in Theorem~\ref{thm:schur-delay}, the fixed jet \((U_0,V_0)\) fails at exact last
+precision \(M\) for every \(M\ge2N\) (if \(z\) were free to move when \(z_0\equiv0\pmod{t^N}\),
+\(z=0\) would lift trivially).
+\item \emph{Varying polynomial target \(F_M(z)=z^M E_{m,1}\) (moving tail), \(z\equiv t\pmod{t^N}\)
+(\(N\ge2\)) free to move:} in Theorem~\ref{thm:schur-delay}, a single fixed \(0/1\) jet
+\((U_0,V_0)\) fails at exact last precision \(M\) for every \(M\ge2N\) even when \(z\)
+moves. By contrast, Theorems~\ref{thm:m2-4N} and~\ref{thm:just-below} give uniform linear
+bounds across \emph{all} polynomial targets \(F(z)\) simultaneously, even holding \(z\)
+fixed.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Open questions]
+\label{rem:open}
+Two sharp questions remain open in this sub-threshold exploration:
+\begin{enumerate}
+\item \emph{Exact uniform constant:} in Theorem~\ref{thm:m2-4N} (\(m=2, \lceil n/2\rceil\le f\le n-1\))
+the sharp uniform horizon lies in \([3N,4N]\); in Theorem~\ref{thm:just-below}
+(\(m\ge3, n\ge2, f=m+n-3\)) it lies in \([3N,6N]\). Does \(3N\) already suffice, or does a
+coupled nonunit jet fail at \(3N\) or higher?
+\item \emph{Intermediate deficit for \(m\ge3\):} for \(m\ge3\), \(m-1\le f\le m+n-4\)
+outside~\eqref{eq:delay-cond}, the smallest unresolved triple is
+\((m,n,f)=(3,4,3)\) (deficit \(\delta=2\): \(a=0\) gives \((n-1)(m-1)=6<9=mf\), and
+\(a=1\) gives \((n-1)(m'-1)=3<4=m'f'\)).
+\end{enumerate}
+\end{remark}
+
+% ============================================================================
+\section{Separate Computational Verification}
+\label{sec:sub-checks}
+
+All computational checks live in \texttt{checks/coupled-sparse-subthreshold.py}:
+\begin{enumerate}
+\item \emph{Deterministic suite (\texttt{--deterministic}):}
+  \begin{itemize}
+  \item Verifies over \(\F_2\) and \(\F_5\) that the Schur-reduced linear system of
+  Theorem~\ref{thm:schur-delay} has exact full rank \(m'f'\) (unit minor) on
+  \((2,3,1)\) (\(a=0\)), \((3,3,2)\) (\(a=1\)), \((3,4,2)\) (\(a=0\)), \((3,10,6)\)
+  (\(a=0\), whereas \(a=1\) fails~\eqref{eq:delay-cond}), and the control \((3,2,1)\)
+  (\(f\le m-2\)); also checks \(z^M\equiv t^M\pmod{t^{M+1}}\) under moving \(z=t+t^N h\)
+  for \(N=2,3\) and \(M=2N, 5N, 20N\).
+  \item Verifies Proposition~\ref{prop:3N-minus-1} explicitly on \((2,3,2)\) and \((3,2,2)\):
+  moving-\(z\) obstruction at \(3N-1\) and exact arc lift at \(3N\).
+  \item Deterministic boundary checks for Theorems~\ref{thm:m2-4N} and~\ref{thm:just-below}
+  over \(\F_2\) and \(\F_5\) hitting every branch (direct \(2N+B\), kernel bump,
+  \(\mathcal L\)-inversion, \(a\le m-3\) Smith-cap, and \(a=m-1\) universal lemma).
+  \end{itemize}
+\item \emph{Separate randomized stress replay (\texttt{--randomized}):}
+  \(2{,}240\) nonunit-pivot instances across
+  \((2,2,1), (2,3,2), (2,4,2), (3,2,2), (3,3,3), (4,2,3), (4,3,4)\) (\(320\) per shape)
+  over \(\F_2\) and \(\F_5\) at \(N\in\{2,3\}\), verifying exact lifting and both
+  preservation conditions on every instance.
+\end{enumerate}
+
+\end{document}
