@@ -1,0 +1,175 @@
+The invisible-left (3,4,3) horizon over every field
+
+Let R=k[[t]] for any field k. Fix N>=1 and G in Mat_(3,4)(R). We seek columns
+    G_i = u_i v_i + X B_i,   i=0,1,2,3
+with private output columns u_i, private scalars v_i, common 3 by 3 matrix X and input columns B_i, all prescribed modulo t^N. Assume X=0 mod t^N. There is no other restriction on the prescribed jets.
+
+THEOREM. A solution modulo t^(3N) implies an exact solution over R preserving all prescribed jets. For a target F(z), take G=F(z) along the entire chosen extension of the witness parameter, so z never moves. The bound is sharp uniformly in G. There is no scalar extension in the proof.
+
+A positive minimum pairwise wedge order for primitive inverse rows means precisely that their nonzero residue rows span a single line. The minimum is zero if and only if two are independent. The choice of a common normalizing vector in the positive case needs just one residue functional. The rank-zero through rank-three boundaries require no additional free pivots. In particular, with at most one visible Smith order, t^N S^(-1) has rank at least two in residue, so two primitive rows are independent. At ranks two and three we use the actual rows.
+
+1. Kernel criterion and coordinates
+
+Choose arbitrary R representatives of a witness and a primitive exact right kernel vector c of B, possible by clearing denominators of a nonzero fraction-field vector and removing common content. Exchange slots so c_0=1 after scaling. Replace every Smith exponent of B_* (the three positive columns) by its minimum with N, including the infinite ones, in the same Smith bases. Call the result S, so S=B_* mod t^N and t^N S^(-1) is integral. The three positive columns generate the image of B since Bc=0. Consequently the count of exponents <N is the visible Smith rank of B, with no restriction on that count.
+
+Write M=G-u diag(v), H=t^(-N)M_* S^(-1), r=t^(-2N) Mc. Then H is integral because M_*-XS is in t^(2N), and r is in t^N. Write each inverse row as
+    row_i(S^(-1))=t^(-gamma_i) a_i Z_i,
+where Z_i is primitive, a_i a unit, and 0<=gamma_i<=N (multiply the row by S). Put
+    A_i=t^(gamma_i-N)c_i/a_i,     d_i=t^(-N-gamma_i) a_i v_i .
+
+Move the kernel by c'_*=c_*+t^N S^(-1)xi with xi integral and c'_0=1. Put F_i=A_i+Z_i xi. Change v_i by t^(N+gamma_i) theta_i/a_i for i>0 and v_0 by t^(2N)D_0. Then c'_i=t^(N-gamma_i) a_i F_i and c'_i v'_i=t^(2N)(d_i+theta_i)F_i. Put D_i=theta_i F_i. We require
+   ord theta_i >= -gamma_i,   D_0 integral,   sum u_i theta_i Z_i integral.  (1)
+The sum in (1) and the last sum in (2) use positive indices. The residual (G-u diag(v'))c' divided by t^(2N) is
+   r + H xi - u_0 D_0 - sum u_i D_i.                                      (2)
+It is enough to kill (2) exactly, or put it in t^N R^3 in the ORIGINAL physical coordinates with some positive slot satisfying
+   ord F_i<=gamma_i,  ord((d_i+theta_i) F_i)<=0.                              (3)
+Indeed the remaining unnormalized residual M'c' is in t^(3N) and c'_i v'_i has order <=2N. Add M'c'/(c'_i v'_i) to u_i, a change in t^N affecting its column by t^(2N) or higher since ord c'_i<=N. Slot zero works likewise if ord(v'_0)<=2N. For the resulting M'' take B'_* = S, B'_0=-S c'_*, X'=M''_* S^(-1). These preserve all jets by (1) and the bound on the private-vector change. All equations hold by M''c'=0.
+
+2. Two independent residue tests
+
+Write Phi(xi,D)=H xi - sum u_i D_i, using slot 0 and any specified subset of the positive slots. Let s be the number of its Smith exponents below N. The space of residues of solutions of Phi=0 mod t^N has dimension (number of inputs)-s. If s=3, every such residue is realized by a solution of Phi=-r exactly since r belongs to t^N and correction of the pivot coordinates has positive order. Otherwise a nonzero variation of the D residues with the active leading F digits fixed gives a signal: if d_i F_i is a pole it survives, and if integral its residue is fixed when F_i is a unit or has fixed negative leading term. Vary a nonzero D coordinate to avoid the single forbidden residue. Slot zero uses t^(-2N)v_0+D_0.
+
+If two rows are independent in residue take the corresponding two functionals Z_i xi and their positive slots. If some A_i has negative order, one can instead take that slot and any other, using a dummy functional independent of the second for the negative slot. Project the approximate-kernel residues to the two functionals and three D coordinates. This projection loses at most one dimension. Whenever a pure functional axis is missing from the image, drop its functional and corresponding positive slot, requiring that D exactly zero, and recompute. The projection loss stays at most one: kernel vectors of the reduced projection reinsert with dropped D zero and the only possible projected entry is the dropped functional, which must vanish by the missing-axis condition. When all remaining axes are present, prescribe their values so every active F_i has order <=0. Use theta_i=D_i/F_i there. If s=3 solve exactly. If s<=2 and the number of remaining positive slots is a (possibly zero), the projected dimension is >=3+a-s>a, giving the stated D variation. This proves the independent and negative-offset cases over every field.
+
+3. Coincident rows and the offset boundary
+
+All A_i are now integral. The Z_i are proportional modulo t. Choose b with all Z_i b units and normalize Z_i b=1, updating the units a_i and the scaled data. Put V=ker Z_1 and h=H b. The linear part on V of F_i-F_j has order
+    g_ij=nu(Z_i-Z_j)=nu(Z_i wedge Z_j)>=1.
+Here nu is t-order (infinity at zero), minimized over entries or affine coefficients. The equality follows by contraction with b. Multiplying the row difference by S shows g_ij<=min(gamma_i,gamma_j).
+
+If ord v_0<=2N, the original residual r in t^N can already be removed in slot zero. Otherwise we may assume u_0 primitive in the calculation. Indeed for u_0 of content b0'<N use its primitive part and divide the proposed CHANGE in v_0 by t^b0'. If u_0 vanishes mod t^N first replace it by t^N times any primitive vector, which keeps r in t^N since ord v_0>2N, then use b0'=N. This costs no positive-slot budget. A unit D_0 still gives a slot-zero signal as the new scalar has order 2N-b0'.
+
+Suppose first there is at least one unit A_i. Use only those slots with unit offset and impose Z_1 xi=0 in residue. The active F's are units. If s=3 solve with zero residues. For s<=2 the extra condition on xi costs at most one dimension, and pure xi residues satisfying it have dimension at most two. Thus with two or more active slots, or s<=1, there is a D variation giving a signal. In the only remaining case one slot i is active, s=2, and there is no such D variation. The constrained kernel residues must then be exactly all xi in V modulo t with D=0, by dimension. In particular the u_0,u_i directions are independent modulo the maximal ideal in
+    Lambda_i=R u_0+R u_i+H R^3+t^N R^3.
+Indeed a dependence there produces a D variation since t Lambda_i uses coefficients in t up to slack t^N. As s=2 one can complete these two to a basis with a slack column t^N g. Thus u_0,u_i and slack span Lambda_i.
+
+Try adding each remaining column u_l individually to Lambda_i. If one raises s to 3, u_0,u_i,u_l generate that single enlarged lattice since slack now lies in its maximal-ideal multiple. Use xi=t b. Then F_i is a unit and F_l has order one if A_l vanishes to order at least two. More generally choose xi=t c b with residue of c avoiding -A_l/t modulo t. The right side r+H xi belongs to t times the enlarged lattice and hence can be represented with all D in t. Both active theta are integral. If neither raises s, either u_i belongs to R u_0+R u_l+slack for some l, or both u_l belong to Lambda_i with coefficient on u_i in t. This is the vector-space alternative on generators modulo t of each enlarged lattice after quotienting by slack: u_0 survives by primitivity and the dimension is two. Generation lifts by Nakayama.
+
+In the former case h is in the span of u_0, both zero-offset columns and slack. Use only those two positive slots. There is a kernel residue with Z_1 xi=1, so both active F are units. Solve exactly when s=3, or vary D fixing this residue of Z_1 xi when s<=2 (six inputs and only two remaining free xi dimensions after that condition).
+
+In the latter case write u_l=C_l u_0+L_l u_i mod slack, L_l in t. Choose a nonzero residue pair alpha with sum C_l alpha_l=0 in residue. For the two zero-offset labels use theta_l=c' alpha_l/t with lifted coefficients and xi=t c b. Choose c so one label with alpha_l nonzero has nu F_l=1, then c' (possibly zero) to avoid cancellation at pole one against d_l. These theta satisfy (1) since the Z_l agree in residue, gamma_l>=1, and sum alpha_l u_l is in t. Both D_l are integral. Represent r+H xi-sum u_l D_l modulo slack by u_0,u_i, using theta_i=D_i/F_i. The selected label has (3). This finishes all unit-offset cases.
+
+4. Essential h and the three frames
+
+All A_i are now in t. Use
+    Lambda=R u_0+H V+R h+sum R u_i+t^N R^3.
+If h belongs to the span of the other listed generators, take a kernel residue with Z_1 xi=1, making all three F units. Solve or vary D as above.
+
+Consequently h is essential mod t Lambda, and u_0 is nonzero mod t Lambda by primitivity. They are independent since h is essential. Complete them to a basis [u_0,e,h] of Lambda from the displayed generators, preferring a generator of H V, then a generator of t^N R^3, then a positive u_s. If e is from H V, take xi=p+y b with p in V and choose p to kill coordinate two of r+Hp. This is possible by the unit coefficient. Then y and D_0 kill coordinates three and one. 
+Use coordinates in the chosen basis [u_0,e,h] of Lambda. Write u_i=(C_i,B_i,L_i), using B_i as a scalar in the rest of the proof. All L_i are in t because h is essential and the other two basis vectors come from the other generators. All slack vectors t^N R^3 likewise have third coordinate in t. Write
+   xi=p+(w-E_3)b,    p in V,    E=r+Hp,    h_i=A_i+Z_i p-E_3,    F_i=h_i+w .
+The residual (2) has coordinates
+   E_1-D_0-sum C_i D_i,    R=E_2-sum B_i D_i,    w-sum L_i D_i.       (4)
+We always set D_0 by the first coordinate, with further integral adjustments for physical projection if needed. Orders of affine functions are minima of orders of all coefficients, attained at suitable p. The linear part of h_i-h_j has order g_ij because Z_i-Z_j kills b. If E_2 has a zero take this p, w=theta=0 and finish. Otherwise it has fixed order K and its linear coefficients have order >K.
+
+Suppose e=u_s for a positive slot s, so (C_s,B_s,L_s)=(0,1,0). In the physical plane modulo u_0 choose a basis f,g with h=t^a f and e=c f+t^b0 g, where b0 denotes an exponent. Because a slack vector could not complete the frame, its coordinate two is in t. In particular t^N g has coordinate two t^(N-b0), so K>=N-b0>=1.
+
+If nu h_s<=K use p attaining this order and take w=0 and theta_s=E_2/h_s. This solves exactly. For l distinct from s put
+    f_l=h_l-h_s,    m_l=nu f_l<=g_ls<=min(gamma_l,gamma_s).
+If nu B_l+m_l<=K, then h_l has order m_l since h_s has higher order. At a minimizing p take D_l=E_2/B_l, w=L_l D_l, theta_l=D_l/(h_l+w). These solve exactly since nu w>m_l. Thus assume
+    nu h_s>K,     nu B_l+m_l>K.                                          (5)
+
+Write q=c/t^a and e=e0 u_0+q h+t^b0 g in actual physical coordinates, using an integral lift of g. All f_l have positive order. Set f_s=0. The image of t^N g in the quotient by u_0 has second coordinate t^(N-b0) and third coordinate -q t^(N-b0), so q times a weak residual of order >=K is integral.
+
+If nu q>0 reweight the pivot by t^(-l0), with
+    l0=min(nu q,nu e0,b0,gamma_s).
+If nu q<=0 set l0=0. In the new frame e is replaced by t^(-l0)e, still an integral vector. Use that vector also as the effective positive slot s and multiply its scalar change by t^(-l0) on reconstruction. Thus theta_s now has pole budget gamma_s-l0 and the effective d_s is the old d_s times t^l0. Other C,L and h_i stay unchanged, B_l for l!=s gains l0 orders, E_2 and K gain l0 orders, b0 decreases by l0 and both q and e0 are divided by t^l0. Slot s still has coordinates (0,1,0). Retest (5) with updated notation, since integral effective slot corrections are allowed. Always K>l0 and b0+K>=N. If b0=0, by choosing the lift of g one can set e0=1. If e0 is a unit, absorb it into the first basis vector (and rescale D_0 by a unit). There are now three frames.
+
+I. The pivot with nu q<=0, or with l0=gamma_s and nu q>0. Keep (4) and set x_l=f_l, so F_l=x_l+Y with Y=F_s. The weak residual R must lie in t^K, and the h-coordinate error must equal -qR. This leaves only t^b0 g R and a multiple of u_0, which is removed by D_0. When q is fractional the cancellation is understood in the fraction field with both coordinate errors integral.
+
+II. Otherwise q belongs to t and e0=1. Use the physical frame [u_0,t^b0 g,h]. Set
+    C_l <- C_l+B_l,    L_l <- L_l+q B_l,    x_l=h_l-q E_2,   w'=w+q E_2.
+Then B_s=C_s=1, L_s=q, all L_l in t, all x_l in t and nu(B_l x_l)>K by (5). The last two requirements are
+    w'=sum L_l theta_l (x_l+w'),    R=E_2-sum B_l theta_l (x_l+w') in t^K.   (6)
+The identity F_l=x_l+w' holds. Again b0+K>=N.
+
+III. If e was slack, use the original frame with e=t^N g, b0=N, l0=0, K=0 as a required precision only, x_l=h_l, w'=w. Equations (6) apply with arbitrary C,B, all L and x in t. In every frame nu(B_l x_l)>K, x_i-x_j has linear part (Z_i-Z_j)|V and R=0 suffices without any signal. The B_l in these scalar rows are unrelated to input columns.
+
+5. The maximal simultaneous direction
+
+Take any nonzero fraction-field vector P on the three positive slots killed by C and B. Scale to the largest pole allowed by all of
+   nu P_l>=-gamma_l,   nu A>=0,   nu J>=1,   nu Z>=K,   nu T>=0,               (7)
+where
+   A=sum L_l P_l,   J=sum L_l P_l x_l,   Z=sum B_l P_l x_l,   T=sum C_l P_l x_l.
+The orders of affine expressions include their constant terms. This scaling exists and meets equality somewhere since P is nonzero. Write x_l=Z_l p+A_l+chi(p) with the same integral affine chi for all three labels. The linear parts of T and Z are the restrictions of sum C_l P_l Z_l and sum B_l P_l Z_l. The linear part of J is the restriction of sum L_l P_l Z_l plus A times the linear part of chi, an integral correction. The first two rows kill b. The third total row sum L_l P_l Z_l takes value A on b and is integral on V. Hence theta=r0 P satisfies (1) for any integral multiplier r0, and sum C_l theta_l F_l=r0 T is integral. Crucially, multiplying the B row by S gives
+   nu(B_l P_l)+gamma_l >= nu Z.                                          (8)
+In pivot frames this pays for reweighting and more: nu P_s+gamma_s>=K>l0. Extra integral changes eta in slot s are allowed.
+
+In frame I the equations after theta=r0 P+eta e_s are
+   R=E_2-r0 Z-eta Y,    (1-r0 A)Y-h_s-r0 J=-qR.                          (9)
+In frames II,III, for theta=r0 P alone,
+   R=E_2-r0 Z,          (1-r0 A)w'=r0 J.                                  (10)
+Here and below a slot vector e_s is distinct from a physical basis vector.
+
+If A is a unit, solve I exactly with Y=1, r0=(1-h_s)/(A+J), eta=E_2-r0 Z. In II prescribe w'=1, solve
+   r0(J+A)+eta L_s F_s=1,    r0 Z+eta F_s=E_2.
+Both F_s and J+A-L_s Z are units. In III take w'=1, r0=1/(J+A), and add an integral vector in the kernel of (L_l F_l)_l to theta to obtain a signal. Indeed this kernel contains a primitive vector, all F_l are units and only one residue must be avoided. Integral additions leave R integral. If A is in t and nu Z=K, take a minimizing p and r0=E_2/Z, eta=0. The unit denominator then solves the remaining equation exactly in all frames.
+
+Assume henceforth A in t and nu Z>K. In I if nu J<K choose a minimizing p, r0=1, Y=(h_s+J)/(1-A), eta=(E_2-Z)/Y for an exact solution. In II if nu J<=K use p attaining that order and r0=1. Write w_0=J/(1-A). Take w'=w_0+L_s(E_2-Z)/(1-A) and eta=(E_2-Z)/(x_s+w'). This is integral since nu x_s>K and L_s lies in t. It gives exact equality. Thus nu J>=K in I and nu J>K in II,III.
+
+In I with nu q<=0 we can now prescribe ANY Y of order K for any r0 and p. Equation (9) determines
+    eta=((1-r0 A)Y-h_s-r0 J+q(E_2-r0 Z))/(qY)
+integrally, and R has order >=K. In I with nu q>0 and l0=gamma_s prescribe eta=0, solving for Y of order >=K. In II,III take (10) with w' of order >K. These choices suffice for the remaining argument.
+
+If T has order zero, take p attaining it and compare r0=0,1. The required D_0 changes by a unit modulo t. In I this uses C_s=0 and the weak correction e0 R in t, while II,III use (6) directly. In all frames w changes by an element of t. Thus one choice yields a slot-zero signal. Hence nu T>=1.
+
+6. The next scale and the binary exception
+
+Suppose first no pole cap is attained. Maximality in (7) forces nu J=1. Frame II has already exited. Frame I has K=1, l0=0 and nu q<=0. In III K=0. Write P'=P/t with corresponding A',J',Z',T'. These still have integral A',T', integral J' of order zero, and nu Z'>=K. Pole costs and common rows are admissible by exactly (8) and the linear-parts argument. Choose p attaining nu J'. If there is a unit u with J'+u A' a unit, prescribe Y=u in I, or w'=u in III, using r0=(u-h_s)/(J'+u A') in I and r0=u/(J'+u A') in III, now multiplying P'. Finish by the unit-Y exact or unit-w' signal argument in section 5. This fails only over F2 with A',J' both units.
+
+In that binary case, keep the original P and this p. If any P_l has pole >=2, exit as follows.
+* In I, Y can be prescribed with order one. Choose its coefficient at order two so nu F_l<=2, then r0=0 or 1 to keep a pole of order >=2 in d_l+theta_l, since eta is integral.
+* In III, if x_l(p) has order one use r0=0 or t. Both give nu w'>=2 and one gives a pole of order >=1. Otherwise take r0=1 or 1+t. Both give nu w'=1 and one keeps a pole of order >=1.
+Each gives (3).
+
+Consequently P has at most simple poles. On those slots partition by the digit X_l=(x_l(p)/t) mod t, either zero or one. Write ell_l=(L_l/t) mod t. Since A and T lie in t, nu Z>K and both CP,BP vanish, the sums of C_l, of B_l and of ell_l on the pole set are all zero in residue, while their sums over X_l=1 are respectively zero, zero and one. This uses nu J=1 at p. The same three sums on X_l=0 are zero, zero and one. There are only three slots, so some group consists of a single index j, where C_j,B_j are in t and nu L_j=1. In I j cannot be s. Take Y=1 in I or w'=1 in III, and theta_j=1/(L_j F_j) in III, theta_j=(1-h_s)/(L_j F_j) in I. These simple poles are allowed since gamma_j>=1 and all physical entries of u_j are in t. In I set eta=(E_2-B_j theta_j F_j)/F_s integrally to solve exactly. In III use the same integral kernel addition as before. This removes the final simultaneous-unit choice without extending the field.
+
+7. A capped pole
+
+It remains to handle a j with nu P_j=-gamma_j=-G. Here G denotes a positive integer locally, not the target. In pivot frames j is not s by (8). Take r0=0 or 1 so d_j+r0 P_j has a pole of order at least G.
+
+In I with nu q<=0 we can make nu F_j<=G: if m_j<K take p attaining m_j. If m_j>=K and G>K, prescribe Y of order K choosing its next digit if necessary. If m_j>=K and G=K, the linear part of f_j has order exactly K by m_j<=g_js<=G, so choose p making that digit zero and prescribe Y=t^K. In I with nu q>0, m_j<=gamma_s=l0<K and again the signal follows. This settles I.
+
+In II,III retain the chosen multiplier, and set
+   w0=r0 J/(1-r0 A),    x'_l=x_l+w0.
+Unless the signal already works, nu x'_j>G as an affine order. Recenter at this actual correction by writing w'=w0+w_new and theta=r0 P+theta_new. Replace
+   x_l by x'_l,    L_l by L_l/(1-r0 A),    E_2 by E_2-r0 Z,
+   d_l by d_l+r0 P_l in effective units.
+Then (6) holds exactly in the new variables because BP=0. CP=0 also leaves only the already integral first-row term r0 T. All differences of x's are unchanged, nu(B_l x_l)>K still holds and d_j now has the required pole. In II nu x_s>K. In III choose s from the other two labels minimizing nu C_s and let i be the remaining label. Use c=C_i/C_s, or zero if both vanish. In II use the original s with c=C_i since C_s=1. Thus c is integral and the new direction e_i-c e_s kills row C, without any artificial normalization of that row.
+
+8. Completing the hidden digit
+
+Drop primes on the recentered variables. For both remaining labels l, nu x_l=nu(x_l-x_j)<=g_lj<=G. Put
+    x=x_i, y=x_s, X=nu x, Y=nu y,
+    D=L_i-c L_s, W=L_i x-c L_s y,
+    B*=B_i-c B_s, V*=B_i x-c B_s y,
+    k0=min(X,Y+nu c),    j0=G-K+nu B*.
+Here X,Y<=G, Y>K and k0,j0>=1. Use theta_new=alpha(e_i-c e_s), writing w for w_new. The equations are
+    (1-alpha D)w=alpha W,    R=E_2-alpha V*-alpha B* w.                     (11)
+At step l, from zero through min(k0,j0), the entering conditions are
+    nu D>=l,    nu V*>=K+l,    nu W>=G+l.
+At l=0 if nu W<G, take p attaining it and alpha=t^(G-nu W), giving nu w=G and a signal in j with R in t^K. Otherwise the entering conditions hold.
+
+For nu alpha>=-l, the i pole fits since l<=X<=gamma_i. In III l-nu c<=Y<=gamma_s. In II the row
+    B_i Z_i - c B_s Z_s - B* Z_j
+kills b. On V it is the linear part of V*-B* x_j, hence has order >=K+l since l<=j0 and nu x_j>G. Multiply by S as in (8): nu c+gamma_s>=K+l since B_s=1. This covers the reweighted pole cost. The extra physical vector has first component zero, h coefficient integral because alpha D is integral up to the recentering unit, and g coefficient t^b0 alpha B* integral since b0>=N-K>=G-K. After subtracting Z_i the remaining common-row term has factor c alpha(Z_i-Z_s), integral since nu c+min(X,Y)>=k0. The extra first-row term C_i alpha(x-y) is integral by the same estimate.
+
+Now test the following exits.
+* If nu D=l, one can choose p so nu W(p)>G+l. Indeed if nu W=G+l then
+    L_i Z_i - c L_s Z_s - D Z_j
+kills b and on V is the linear part of W-D x_j. Its j-coordinate after multiplication by S has order exactly G+l. Thus the linear part of W must have order exactly G+l, and its nonzero residue functional can kill the digit. Prescribe w=t^G and take alpha=w/(W+D w), of order -l. This is the binary repair of the resonant denominator.
+* If nu D>l and nu W=G+l, take p attaining that order and alpha=t^(-l). The unit denominator gives nu w=G. In both exits R belongs to t^K since l<=j0. Slot j keeps its pole and now has nu F_j=G.
+* If nu D>l and nu W>G+l and nu V*=K+l, take p attaining the last equality. Write alpha=t^(-l)u, so nu w>G for integral u. Clear the unit denominator in R/t^K. This polynomial reduces to
+     E_2/t^K - u V*/t^(K+l) mod t
+with nonzero slope, because the remaining term involving B* w vanishes after normalization. Hensel gives an exact zero R=0 in any characteristic.
+* Otherwise the entering conditions hold strictly. If l=k0, choose alpha=t^(-k0)u with u either zero or one. In case k0=X take p attaining X, and choose u keeping a pole >=X in d_i+alpha. If k0=Y+nu c use s instead, with d_s-c alpha of pole >=Y. In both cases w has order >G and R lies in t^K. An effective pole Y in s gives a physical pole Y+l0. If l<k0 advance one step.
+
+The process cannot advance past j0 when j0<k0. If nu V*>K+j0=G+nu B*, the same B row above has order strictly greater than K+j0 because its affine source V*-B* x_j does. But multiplication by S gives j-coordinate of order exactly K+j0. This contradiction terminates the proof. No field descent or preservation of invertibility by specialization is assumed.
+
+9. Sharpness and verification boundary
+
+Fix three beta_i<N, take B=[0|diag(t^beta_i)], X and all v_i zero, all u_i equal to the first standard vector e1. Take G_0=t^(3N-1)e2, other columns zero. The original factors work modulo t^(3N-1). Any possible lift to 3N has B'_i=t^beta_i p_i for i>0 with the p_i a basis. Row one forces v'_i divisible by t^(N+beta_i). Thus row two forces row two of X' to lie in t^(2N), by division on the three basis vectors. Since B'_0 belongs to t^N, row one forces v'_0 in t^(2N). Row two on column zero is now zero modulo t^(3N), impossible. For N>=2 the target can be z^(3N-1)e2 in slot zero with z=t modulo t^N, allowing all higher z coefficients. For N=1 this lower witness uses the fixed series target.
+
+This is a mathematical proof. The companion script checks the separate finite calculations and original products indicated in its output. It is not a proof-assistant verification of the theorem.
+
+Replay. Run python3 -B checks/SparseAllFields.py from the repository root, with no external packages. It checks all 48 eligible binary cancellation triples, and all nonzero pairs of residue rows over the fields of 2, 3 and 4 elements. Its three exact Laurent-polynomial families use 3<=N<=7, 2<=m<=N, all nonzero leading error coefficients, S=[e,g,e+g+t^m h], and the actual F4 field with omega^2+omega+1=0. In the binary singleton family the next scaled values of A and J are both units at p=0, so the unit choice fails, but the single-label lift works. The offset family uses an order-one movement with one offset initially a unit. The resonance family reaches D=t, W=t^(m+1)(1-p1+p2), G=m, l=1. The choice p=0, alpha=1/t fails, while p1=1,p2=0 works. All original output columns are verified as polynomial identities before truncation, all jets are compared, and omitting the private correction fails. Reversing its sign is also rejected over F3.

@@ -25,15 +25,18 @@
 \maketitle
 \begin{abstract}
 Given a jet over \(k[t]/(t^N)\), when can it lift to an arc, and if not, how many more coefficients can be lifted? We give criteria and counterexamples for surface singularities of types \(A\) and \(D\), ordinary, symmetric and alternating rank loci, and complexes and quivers. Three kinds of information enter: genuine derived functors where these have been identified, labelled homology of explicit periodic resolutions, and direct obstruction quotients. The distinctions matter: an unlabelled module can fail to distinguish a lift from a nonlift, and separate local lifts may fail to assemble.
+A final section records a fixed-target sparse-factorization theorem and separates its sharp invisible-block cutoff from the unresolved global one.
 \end{abstract}
 \small
 \setcounter{tocdepth}{1}
 \tableofcontents
 \normalsize
 \section*{How to read this paper}
-The cutoff is the largest attainable modulus exponent, with infinity for an arc when the criterion identifies the two. An order is capped at the jet length except when a series order is explicitly used. A local coordinate theorem is not a statement about the derived jet functor. We identify the periodic-to-derived comparison where available; in particular the odd-\(D\) comparison is with the first left-derived extension of scalars. The direct quiver obstruction quotient is not being identified with a derived functor.
+We distinguish a jet's \emph{last attainable precision} from a \emph{deciding precision}, which guarantees an arc whenever a lift to that precision exists. In Parts I--III, a finite cutoff for an individual jet means its last attainable modulus exponent, and infinity denotes an arc when the criterion identifies the two. An order is capped at the jet length except when a series order is explicitly used. A local coordinate theorem is not a statement about the derived jet functor. We identify the periodic-to-derived comparison where available; in particular the odd-\(D\) comparison is with the first left-derived extension of scalars. The direct quiver obstruction quotient is not being identified with a derived functor.
 
 Part I shows when a labelled map or a divided square-class reading carries information lost from individual modules. Part II uses Smith data to distinguish actual Tor detection from square collisions and explains when consecutive precisions suffice. Part III moves from single matrices to simultaneous products: curvature gives the unrestricted complex obstruction, certain arrow ranks can be trimmed without disturbing neighboring products, and a missing relation in a quiver can increase the uniform horizon.
+
+Part IV gives a fixed-target sparse-factorization theorem: it proves a sharp cutoff on the invisible-left stratum and states what remains open with one visible left pivot. Its moving-kernel proof is mathematical, not Lean-checked.
 
 The repository retains the original notes and Lean replay entry points so that each argument can be traced to its checked packet. The original notes are archival sources, not further papers to read in order.
 \clearpage
@@ -1945,6 +1948,150 @@ Put \(n=N-1\). Each edge weighs at most \(2n\), and every visible disagreement i
 For a nonrectangular pattern, use an induced path \(g-u-f-v\) with \(g,v\) not adjacent. Put order zero at \(g,v\), order \(n\) elsewhere, and slope \(t^n\) at \(g\) and zero elsewhere. All arrows are visible. Every path from \(g\) to \(v\) must contain an edge joining two order-\(n\) vertices because the graph is bipartite and lacks \(gv\). Thus the conflict at \(g,v\) has \(\delta=n\) and \(\lambda=2n\). To attain length \(3n\), change all incoming slopes other than the slope at \(v\) to \(t^n\). Products involving \(g\) or \(v\) vanish; the others have order at least \(3n\). Finally \(N=1\) needs no additional precision, by the general bound.
 \end{proof}
 The Lean replay checks the finite and arc rules, the absence of a global-chart requirement, and both sharp cases; see \texttt{Slope.matrix\_last} and the \texttt{SLSharp} and \texttt{SLRect} modules. Independent finite checks compare the rule with lifts of all \(65{,}536\) length-two inputs for the three-edge graph over \(\mathbf F_2\), through precisions two, three, and four. The scope here is independent rows and columns at a two-dimensional center, not a bound for arbitrary higher-dimensional relation patterns.
+
+\clearpage
+\part{Fixed-target sparse factorization}
+\section{Four columns with three shared channels}\label{sec:sparse-343}
+
+Here the target is prescribed as a \emph{series}, not merely as a jet.
+Unlike the preceding examples, the test concerns all allowable corrections
+of a factorization with both shared and private terms. No Tor detector is
+asserted for this problem.
+
+Let \(R=k[[t]]\), with \(k\) any field, and fix \(N\geq 1\).
+For \(i=0,1,2,3\), prescribe the residues modulo \(t^N\) of two columns
+\(u_i,B_i\in R^3\), a scalar \(v_i\in R\), and a common matrix
+\(X\in\operatorname{Mat}_{3\times3}(R)\). For a fixed target
+\(G\in\operatorname{Mat}_{3\times4}(R)\), the lifting equations are
+\[
+ G_i=u_i v_i+XB_i\qquad(0\leq i\leq 3).
+\]
+If \(G=F(z)\), fixing \(G\) by substitution along the chosen entire
+series \(z\) preserves that series, not just its \(N\)-jet.
+A \emph{deciding precision} is a modulus exponent at which existence
+of a solution with the given residues guarantees an exact solution.
+
+\begin{theorem}[Uniform bounds for the fixed target]\label{thm:sparse-343}
+Let \(H_k(N)\) denote the least deciding precision uniform in the
+prescribed factor jets and in \(G\). Then
+\[
+ 3N\leq H_k(N)\leq 5N-1.
+\]
+When \(X=0\bmod t^N\), the uniform deciding precision is exactly \(3N\).
+More precisely, let \(r\) be the number of Smith exponents of \(X\)
+strictly below \(N\), and write those exponents as
+\(\alpha_1\leq\cdots\leq\alpha_r\). The sufficient precisions are
+\[
+\begin{array}{c|cccc}
+ r&0&1&2&3\\ \hline
+ \text{precision}&3N&4N+\alpha_1&2N+\alpha_2&N+\alpha_3.
+\end{array}
+\]
+Every correction preserves the specified factor jets.
+\end{theorem}
+
+\paragraph{Proof dependencies and status.}
+The zero-visible-rank upper bound is the moving-kernel theorem in the
+accompanying proof packet \href{https://github.com/jawest/tor-lifting/blob/main/paper/SparseAllFields.txt}{\emph{SparseAllFields}}. It allows arbitrary
+right Smith ranks and does not extend the residue field. It is a
+mathematical proof with an \href{https://github.com/jawest/tor-lifting/blob/main/checks/SparseAllFields.py}{exact finite replay}, not a Lean verification.
+We give the elementary sharpness witness, the positive-rank argument,
+and the remaining scope here.
+
+\paragraph{The sharp lower witness.}
+Set \(B=[0\mid I_3]\), \(X=0\), and \(u_i=e_1,\ v_i=0\) in the
+prescribed jets. Set \(G_0=t^{3N-1}e_2\) and the three other columns
+of \(G\) to zero. The displayed factors solve the equations through
+precision \(3N-1\). In any lift, the three positive-index columns of
+\(B\) remain an invertible block. In their equations, the second
+coordinates of \(u_i v_i\) have order at least \(2N\), so row two of
+\(X\) must lie in \(t^{2N}R^3\) for any lift modulo \(t^{3N}\).
+As \(B_0\in t^NR^3\), the first coordinate of column zero then forces
+\(v_0\in t^{2N}R\): the first coordinate of \(u_0\) is a unit, and row
+one of \(XB_0\) is in \(t^{2N}R\). Thus both terms in the second
+coordinate of column zero vanish modulo \(t^{3N}\), a contradiction.
+
+\paragraph{One elementary repair.}
+Put \(\nu(0)=\infty\), and take the order of a column to be its minimum
+entry order. Suppose Smith coordinates give two diagonal entries
+\(t^a,t^\lambda\) in the full block, with third entry arbitrary.
+If changing \(v_i\) by \(t^{d_i}R\), where \(d_i\geq N\), produces
+errors in the first two rows divisible by \(t^{N+a}\) and
+\(t^{N+\lambda}\), those rows can be restored by changing the
+corresponding entries of \(B_i\) by \(t^NR\).
+If the third-row residual \(E\) of the finite witness lies in
+\(t^{N+d_i}R\), leave the third full term unchanged and solve
+\(u'v'=uv+E\) for the third private coordinate \(u\).
+If \(\nu(v)\leq d_i\), change \(u\) alone by \(E/v\).
+If \(\nu(v)>d_i\) and \(\nu(u)<N\), change \(v\) alone by \(E/u\).
+Otherwise take \(u'=t^N,\ v'=(uv+E)/t^N\).
+These changes preserve \(u\bmod t^N\) and \(v\bmod t^{d_i}\).
+This proves the rank-two bound by taking \(d_i=N+\alpha_2\).
+With three visible pivots, dividing the residual in each row by its
+pivot instead proves the rank-three bound.
+
+\paragraph{The single visible pivot.}
+Use integral Smith changes on the output and shared-channel spaces;
+the former also act on \(G,u_i\), and the latter act inversely on \(B_i\).
+Undo them after lifting. Do not mix the four private labels.
+Write \(X=\operatorname{diag}(t^a,Y)\), with \(a=\alpha_1<N\)
+and \(Y\in t^N\operatorname{Mat}_2(R)\); write \(u_i=(p_i,U_i)\)
+and \(B_i=(b_i,D_i)\). Put
+\[
+ \begin{split}
+ c_i&=\min\{N,\nu(U_i)\},\qquad
+ s_i=\max\{0,a-\nu(p_i)\},\\
+ h&=N+\max_i\max\{0,\min(\nu(v_i),c_i+s_i)-\nu(D_i)\},\\
+ M&=2N+\max_i\max\{s_i,h-c_i\}.
+ \end{split}
+\]
+A zero \(D_i\) contributes zero to the maximum for \(h-N\).
+These quantities are sufficient conditions on a chosen witness, not
+claimed invariants of the prescribed jet. They give \(M\ge h+N\)
+and \(M\leq 4N+a\). A finite witness at \(4N+a\) therefore also
+has residual in \(t^M\).
+
+If \(Y\) has an entry of order at most \(h\), diagonalize it within
+the two lower spaces, with first pivot \(t^\lambda\), \(\lambda\leq h\).
+Its output basis change preserves \(c_i\).
+The elementary repair applies with
+\(d_i=N+\max\{s_i,\lambda-c_i\}\): the scalar errors are divisible
+by \(t^{N+a}\) in the top row and by \(t^{N+\lambda}\) in the
+first lower row. Also \(M\geq N+d_i\).
+
+Suppose instead that \(\nu(Y)>h\). Write \(E_i\) for the lower
+residual and change \(Y\) to \(Y+t^hL\), with \(L\in\operatorname{Mat}_2(R)\)
+to be chosen. By definition of \(h\) the new error
+\(E_i-t^hLD_i\) is divisible by \(t^{N+\min(\nu(v_i),c_i+s_i)}\).
+If \(\nu(v_i)\leq c_i+s_i\), correct it by changing \(U_i\) alone.
+If \(\nu(v_i)>c_i+s_i\) and \(c_i=N\), replace \(v_i\) by
+\(t^{N+s_i}\) and divide the corrected target private term by that
+scalar to obtain \(U_i'\in t^NR^2\).
+In the other slots, \(U_i/t^{c_i}\) is primitive; fix a primitive
+row \(\ell_i\) whose kernel it spans.
+The linear map \(L\mapsto(\ell_i L D_i)_i\) on four variables
+has at most four outputs. If it admits a primitive kernel vector
+modulo \(t^{M-h}\), take that \(L\). The parallel parts of the
+errors are absorbed by changing \(v_i\) in \(t^{N+s_i}R\).
+The complementary parts remain in \(t^M\).
+The top equations are restored by changing \(b_i\) in \(t^NR\).
+The new \(Y\) has an entry of order \(h\), so the previous
+repair applies. Otherwise the linear map is square and all its
+Smith exponents are below \(M-h\). We can then solve the exact
+equations \(\ell_iLD_i=t^{-h}\ell_iE_i\); the right sides are
+divisible by \(t^{M-h}\).
+The parallel and top-row corrections already produce an exact lift.
+This finishes the positive-rank bounds.
+
+\paragraph{What remains.}
+Only visible left rank one can force a deciding precision above \(3N\).
+The question is whether the upper bound can be reduced to \(3N\) in
+that stratum over every field, or whether there is a counterexample
+that survives \emph{all} allowed changes of the full input and output
+blocks. In particular, failure of a repair with a lower input block
+held fixed is not a nonlifting theorem. The companion rank-one
+calculations give additional sufficient conditions, not a
+blanket implication from primitivity of the private columns.
 
 \begin{thebibliography}{99}
 \bibitem{rond} G. Rond, \href{https://arxiv.org/abs/1301.2418}{\emph{Bornes effectives des fonctions
