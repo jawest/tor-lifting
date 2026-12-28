@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[left=17mm,right=17mm,top=17mm,bottom=17mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\linespread{0.965}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+ {-2.1ex \@plus -.5ex \@minus -.15ex}{0.8ex \@plus .15ex}{\normalfont\large\bfseries}}
+\makeatother
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\ZZ}{\mathbb Z}
+\begin{document}
+\begin{center}
+{\LARGE\bf Exponential lifting cutoffs for\\ three-dimensional quiver relations\par}
+\smallskip
+{\small Tor-lifting research note}
+\end{center}
+
+\noindent\textbf{Abstract. }We give an explicit family of selected length-two quiver relations through a three-dimensional vertex. At a unit-frame chart, \(18s+16\) selected zero products give the single equation \(x^{2^s}=0\), up to independent smooth coordinates. The sharp deciding precision for length-\(N\) jets is \(2^s(N-1)+1\), over every field. Already \(52\) relations give a jet that lifts through precision \(4N-4\) and no further. The construction explains why a graph-independent cutoff of the two-dimensional kind cannot persist in dimension three.
+\par\smallskip
+
+\section{Statement}
+Let \(R=k[[t]]\), \(R_M=R/(t^M)\), where \(k\) is any field. A selected-relation graph has one set of column labels \(p\) and one set of row labels \(\ell\). An incoming arrow is a column in \(R_M^3\), an outgoing arrow is a row in \((R_M^3)^*\), and an edge requires \(\ell p=0\). Take a distinct scalar leaf for each label; the associated quiver has no loops. A row or column is \emph{primitive} if at least one coordinate is a unit. A length-\(N\) jet lifts through precision \(M\) if it is the reduction of an \(R_M\)-solution. A deciding precision is a precision at which lifting implies lifting to \(R\).
+
+\begin{theorem}\label{thm:main}
+For each \(s\ge 1\), there is a selected-relation graph \(G_s\) with \(4s+7\) columns, \(5s+5\) rows, and \(18s+16\) edges. Its primitive unit-frame chart has sharp deciding precision
+\[
+\beta_s(N)=2^s(N-1)+1,\qquad N\ge 1.
+\]
+A jet on this chart, with normalized coordinate \(x_N\), lifts to an arc exactly when \(x_N=0\). If \(x_N\ne 0\) and \(\operatorname{ord}_t(x_N)=a<N\), its last attainable precision is \(2^s a\). In particular, for each fixed \(N\ge 2\) no precision depending only on \(N\) decides lifting across all such graphs.
+\end{theorem}
+
+The two-round graph has \(15\) labels of each kind and \(52\) relations. For example, its length-three jet with \(x_3=t^2\) lifts modulo \(t^8\), but has no lift modulo \(t^9\). The theorem gives the exact cutoff on the specified chart, not the global Artin function of \(G_s\). Different labelled arrows may have the same projective reduction.
+
+\section{The incidence circuit}
+Projectivize primitive columns as points and primitive rows as lines. Use frame points
+\[
+ O=(0:0:1),\quad U=(1:0:0),\quad V=(0:1:0),\quad I=(1:1:1).
+\]
+Write \(PQ\) for a new line through two points and \(\ell\cap\ell'\) for a new point on two lines. Each such instruction adds exactly two edges. In affine coordinates the five frame lines are
+\[
+ L_x=OU:\ y=0,\quad L_y=OV:\ x=0,\quad L_\infty=UV:\ z=0,\quad
+ V_1=IV:\ x=1,\quad H_1=IU:\ y=1 .
+\]
+Define \(P=L_x\cap V_1,\ Q=L_y\cap H_1,\ D=PQ\cap L_\infty\); then \(D=(1:-1:0)\). Introduce \(X_0\in L_x\) as a free affine point with coordinate \((x,0)\). The setup uses eight point labels, six line labels, and 19 incidences.
+
+For an input \(X=(a,0)\), use the following instructions in the given order:
+\[
+\begin{array}{@{}ll@{\quad}l@{}}
+\text{instruction}&\text{output}&\text{role}\\ \hline
+XD,\quad XD\cap L_y &Y=(0,a)&\text{transfer the input}\\
+YU,\quad YU\cap V_1 &A=(1,a)&\text{set the slope}\\
+OA,\quad XV,\quad OA\cap XV &B=(a,a^2)&\text{evaluate at }x=a\\
+BU,\quad BU\cap L_y &C=(0,a^2)&\text{feed the next round, if any.}
+\end{array}
+\]
+For the next round swap \(x,y\), \(U,V\), \(L_x,L_y\), and \(V_1,H_1\). The point \(D\) is unchanged projectively. Thus \(C\) is already in the correct input position and no extra transfer is needed. In the final round omit the last row and instead require \(B\) to lie on the input axis of that round.
+
+In the displayed orientation the lines \(XD,YU,OA,XV,BU\) have equations
+\[
+ x+y=az,\quad y=az,\quad y=ax,\quad x=az,\quad y=a^2z ,
+\]
+respectively. All the relevant joins and meets have a unit \(2\times2\) minor: the two defining coordinate equations for each meet solve for the indicated affine variables with determinant \(1\) or \(-1\); each join in the list contains two points with a coordinate minor \(1\) or \(-1\). The same holds for the frame construction and after the swap. In particular nothing requires \(2\) to be invertible. At \(x=0\) several labels coalesce, but the two arguments of each prescribed join or meet remain independent modulo the maximal ideal.
+
+A nonfinal round adds four points and five lines, with 18 incidences. A final round adds three points and four lines, with 15 incidences including the terminal one. This gives the asserted counts.
+
+\section{Chart identification and exact cutoff}
+\begin{lemma}\label{lem:chart}
+On the specified chart over local test rings, the solution functor is naturally isomorphic to the product of the one-variable equation \(x^{2^s}=0\) and the smooth factor
+\[
+\mathrm{GL}_3\times \GG_m^{\,9s+11}.
+\]
+The identification commutes with reduction \(R_M\to R_N\).
+\end{lemma}
+
+\begin{proof}
+If a \(2\times 3\) matrix has a unit \(2\times 2\) minor over a local ring, the two rows determine a rank-one kernel with a primitive generator: pivot in the two unit-minor columns and express their entries in terms of the remaining coordinate. Each primitive solution is a unit times that generator. The transpose gives the analogous statement for a join.
+
+For the frame, let \(F\) have columns the actual \(U,V,O\), and write the actual \(I\) as \(Fw\). Work where \(F\) is invertible and the three coordinates of \(w\) are units. Applying \(F\operatorname{diag}(w)\) to the normalized projective configuration recovers the actual frame, with the required unit rescalings of the first three points. Its action on row representatives is by the inverse. This normalizes the frame over the test ring, not just over its residue field, and commutes with changing precision. Require \(X_0\) to be affine in this frame, so its normalized coordinates are \((x,0)\).
+
+By the unit-minor calculation, the circuit uniquely regenerates each nonframe projective label from \(x\); its representative is then specified by an arbitrary unit. Iterating the table gives \(x^{2^s}\) as the transverse coordinate of the last \(B\). Imposing its final incidence sets that coefficient to zero. Conversely the regenerated representatives satisfy all edges whenever \(x^{2^s}=0\). There are three units in \(w\) and one additional unit for each nonframe point or line, hence \(3+(4s+7-4)+(5s+5)=9s+11\). Together with \(F\in\mathrm{GL}_3\) these are the smooth coordinates. This proof explains why moving frame arrows and changing representatives in a lift do not remove the obstruction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Units and invertible matrices lift through every precision, so Lemma~\ref{lem:chart} reduces the question to \(x\). If \(x_N=0\), choose \(x=0\) and any lifts of the smooth coordinates. If \(x_N\ne0\), every lift of \(x_N\) has the same order \(a<N\), and its \(2^s\)-th power has order \(2^s a\), with a nonzero leading coefficient. This characterizes precisely the allowed higher truncations. For \(N\ge2\), the choice \(x_N=t^{N-1}\) is a valid jet and attains the maximum last precision; for \(N=1\) the residue coordinate is necessarily zero. The argument uses only the uniformizer and also works over any complete discrete valuation ring.
+\end{proof}
+
+\section{Two consequences and scope}
+\textbf{Other exponents.} Replace the input to the diagonal transfer by \((b,0)\) and the input to the vertical line by \((a,0)\). The intersection is now \((a,ab)\). One additional diagonal transfer after the horizontal projection returns the output to the \(x\)-axis. An addition chain of \(\ell\) multiplications for \(x^e\), \(e\ge2\), therefore gives at most \(22\ell+12\) incidences and the cutoff \(e(N-1)+1\) on the analogous chart. This is an upper bound on gadget size, not an optimality claim.
+
+\textbf{A positive comparison.} If the incidences are only those of an ordered sequence of transverse joins and meets, with free parameters lifted in their unit charts and no closing relation, the same elimination lifts a jet directly. The obstruction above comes from the one closing incidence, rather than from a failure to lift an individual join or meet.
+
+\textbf{Prior work.} The projective arithmetic mechanism is classical. Lee and Vakil give a scheme-theoretic universality construction for point--line incidences with stronger distinctness and incidence requirements~\cite{LV}. This note does not claim that mechanism, or the qualitative existence of complicated incidence singularities, as new. Its quantitative contribution is a specified small quiver, a uniform linear relation count in the number of squarings, and an exact lifting cutoff over every field on a displayed chart. Greenberg's theorem gives a graph-dependent linear approximation bound for each fixed system over the DVRs in question~\cite{G}; our result concerns the growth of the slope across graphs. The single-monomial cutoff is also the case of Dinh's Lemma~4.2(ii)~\cite{D}; the point here is to realize that slope with a short system of selected quadratic products. His Theorem~4.4 treats generic determinantal ideals, a different class. The qualitative lack of a graph-independent bound also follows from Lee--Vakil's smooth incidence covers applied to \(x^e=0\): over an algebraically closed field, the jet \(t^{N-1}\) lifts to the smooth cover through precision \(e(N-1)\). Any further lift of its \(N\)-jet stays in the same open incidence chart, so would lift \(t^{N-1}\) in the base. This gives the qualitative conclusion even with distinctness, but not our graph size or our explicit construction over every field.
+
+\paragraph{Verification.} The companion Lean file checks Cramer's identities, the normalized round, and the iterated equation over a commutative ring. The moving-frame and DVR arguments are proved above. A separate replay checks 96 finite-ring instances, including characteristic two and moving frames.
+
+\begin{thebibliography}{9}
+\bibitem{LV} S.\ H.\ Lee and R.\ Vakil, \emph{Mn\"ev--Sturmfels universality for schemes}, \href{https://arxiv.org/abs/1202.3934}{arXiv:1202.3934}, especially \S\S2--3.
+\bibitem{G} M.\ J.\ Greenberg, \emph{Rational points in henselian discrete valuation rings}, Publ.\ Math.\ IH\'ES \textbf{31} (1966), 59--64, \href{https://numdam.org/articles/10.1007/BF02684802/}{doi:10.1007/BF02684802}.
+\bibitem{D} T.\ T.\ Dinh, \emph{On the linearity of Artin functions}, \href{https://arxiv.org/abs/0901.2392}{arXiv:0901.2392}.
+\end{thebibliography}
+\end{document}
