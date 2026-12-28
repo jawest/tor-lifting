@@ -78,6 +78,11 @@ has exact last lifting precision \(M\) for every \(M\ge2N\) over every field \(k
 when \(z\) is allowed to move. Smallest examples in \(m-1\le f\le m+n-3\) are
 \((m,n,f)=(2,3,1)\) (\(a=0\)), \((3,3,2)\) (\(a=1\)), \((3,4,2)\) (\(a=0\)), and
 \((3,10,6)\) (where \(a=0\) succeeds while \(a=m-2=1\) fails).
+\item \textbf{Deficit-\(2\) resolution at \((m,n,f)=(3,4,3)\) (Theorem~\ref{thm:343-16N}):}
+the smallest triple outside~\eqref{eq:delay-cond} with \(\delta\ge2\) satisfies a
+\textbf{uniform \(16N\) lifting bound} across all polynomial targets \(F(z)\in M_{3\times4}(k[z])\)
+(holding \(z\) fixed), over every field \(k\) (including \(\operatorname{char} k=2\)).
+No arbitrarily delayed obstruction exists at \((3,4,3)\).
 \end{enumerate}
 
 % ============================================================================
@@ -368,18 +373,201 @@ fixed.
 \end{enumerate}
 \end{remark}
 
+% ============================================================================
+\section{Uniform \(16N\) Lifting Bound for \((m,n,f)=(3,4,3)\)}
+\label{sec:343}
+
+We now settle the smallest deficit-\(2\) triple outside~\eqref{eq:delay-cond}, namely
+\((m,n,f)=(3,4,3)\). Here \(U=(u_1\mid u_2\mid u_3\mid u_4\mid U_F)\in M_{3\times7}(R)\)
+with \(U_F\in M_{3\times3}(R)\), and \(V=\begin{psmallmatrix}\diag(v_1,v_2,v_3,v_4)\\ V_F\end{psmallmatrix}\in M_{7\times4}(R)\)
+with \(V_F\in M_{3\times4}(R)\).
+
+\begin{theorem}[Uniform \(16N\) arc lifting for \((m,n,f)=(3,4,3)\)]
+\label{thm:343-16N}
+Let \(k\) be any field (arbitrary characteristic, including \(\operatorname{char} k=2\)),
+\(N\ge1\), and \(F(z)\in M_{3\times4}(k[z])\) arbitrary. For the patterned \(3\times4\)
+system~\eqref{eq:sub-sys} with \(f=3\) full channels, every length-\(N\) jet \((U,V,z)\)
+that lifts modulo \(t^{16N}\) lifts to an exact arc over \(R=k[[t]]\) preserving all
+\(12\) forbidden zeros of \(V\) and \((U,V,z)\bmod t^N\) (holding \(z\) fixed).
+\end{theorem}
+
+\begin{proof}
+Lift the \(16N\)-witness to \(R\) and freeze \(z\), so \(E\coloneqq F-UV\in t^{16N}M_{3\times4}(R)\).
+Set \(B\coloneqq 3N\).
+
+\medskip\noindent
+\textbf{Branch~1: \(\ord(U_F)\le 3N\) (includes all nonzero visible left ranks).}
+Put \(U_F\in M_{3\times3}(R)\) into Smith normal form \(P U_F Q=\diag(t^b,t^{\alpha_2},t^{\alpha_3})\)
+with \(0\le b\le\alpha_2\le\alpha_3\le\infty\) and \(b=\ord(U_F)\le 3N\); apply \(P\in\GL_3(R)\)
+to \(U,F\) and \(Q,Q^{-1}\in\GL_3(R)\) to \(U_F,V_F\). Repair Row~\(1\) identically by
+\(\Delta(V_F)_{1,j}\coloneqq t^{-b}E_{1,j}\in t^{16N-3N}R=t^{13N}R\subseteq t^N R\)
+(\(1\le j\le4\)). Because \((U_F)_{2,1}=(U_F)_{3,1}=0\), Rows~\(2\) and~\(3\) are
+untouched and form a patterned \(2\times4\) system with \(f'=2\) full channels (Columns~\(2,3\)
+of \(U_F\) and Rows~\(2,3\) of \(V_F\)) satisfying \(U_{\mathrm{bot}}V_{\mathrm{bot}}\equiv F_{\mathrm{bot}}\pmod{t^{16N}}\).
+Put \(N'\coloneqq N+b\le 4N\). Since \(4N'\le 16N\), Theorem~\ref{thm:m2-4N} (at \(m=2,n=4,f'=2\)
+with jet precision \(N'\)) yields an exact lift of Rows~\(2\) and~\(3\) preserving all
+forbidden zeros and agreeing with the current \((U,V)\) modulo \(t^{N'}=t^{N+b}\)
+(leaving Column~\(1\) of \(U_F\) equal to \((t^b,0,0)^T\)). In particular, every private
+scalar moves by \(\Delta v_j\in t^{N+b}R\). Restoring Row~\(1\) via
+\(\Delta(V_F)_{1,j}\coloneqq -u_{1,j}\Delta v_j/t^b\in t^{(N+b)-b}R=t^N R\) (\(1\le j\le4\))
+leaves Rows~\(2\) and~\(3\) untouched and solves \(UV=F\) identically over \(R\). Undoing
+\(P\) and \(Q\) preserves both conditions.
+
+\medskip\noindent
+\textbf{Branch~2: \(\ord(U_F)>3N\) (so \(U_F\in t^{3N+1}M_{3\times3}(R)\)).}
+Compute a Smith normal form \(P_V V_F Q_V=\diag(t^{\beta_1},t^{\beta_2},t^{\beta_3})\)
+with \(P_V\in\GL_3(R)\), \(Q_V\in\GL_4(R)\), and \(0\le\beta_1\le\beta_2\le\beta_3\le\infty\).
+Let \(r_V\coloneqq|\{i\in\{1,2,3\}:\beta_i<N\}|\in\{0,1,2,3\}\) be the visible right rank
+of \(V_F\). Apply \emph{only} the row operation \(V_F\mapsto P_V V_F\) and
+\(U_F\mapsto U_F P_V^{-1}\) (preserving all forbidden zeros and \(U_F\in t^{3N+1}M_{3\times3}(R)\)).
+Write \(C\coloneqq Q_V^{-1}\in\GL_4(R)\), so \(V_F=\diag(t^{\beta_1},t^{\beta_2},t^{\beta_3})C\);
+in particular, rows \(r_V+1,\dots,3\) of \(V_F\) lie entirely in \(t^N R\).
+
+\smallskip\noindent
+\emph{Subcase \(r_V=0\) (\(V_F\in t^N M_{3\times4}(R)\)).}
+Replace \(U_F\) by \(t^N I_3\) and \(V_F\) by \(t^{-N}(U_F V_F+E)\in t^{3N+1}M_{3\times4}(R)\subseteq t^N M_{3\times4}(R)\).
+Both congruences modulo \(t^N\) hold and \(UV=F\) identically.
+
+\smallskip\noindent
+\emph{Minimal-minor column permutation for \(r_V\in\{1,2,3\}\).}
+By Laplace expansion of \(\det(C)\in R^\times\) along the top \(r_V\) rows \(C_{\mathrm{top}}\in M_{r_V\times4}(R)\)
+of \(C\), some \(r_V\times r_V\) submatrix \(C_{\mathrm{piv}}\) of \(C_{\mathrm{top}}\)
+lies in \(\GL_{r_V}(R)\). Permute those \(r_V\) columns to positions \(1,\dots,r_V\) (reordering
+the private channels and output columns accordingly). Writing the top \(r_V\) rows of
+\(V_F\) as \((W_{\mathrm{piv}}\mid W_{\mathrm{rest}})\) with
+\(W_{\mathrm{piv}}=\diag(t^{\beta_1},\dots,t^{\beta_{r_V}})C_{\mathrm{piv}}\) and
+\(W_{\mathrm{rest}}=\diag(t^{\beta_1},\dots,t^{\beta_{r_V}})C_{\mathrm{rest}}\), we have:
+\begin{equation}\label{eq:piv-bounds}
+\widetilde W\coloneqq W_{\mathrm{piv}}^{-1}W_{\mathrm{rest}}
+=C_{\mathrm{piv}}^{-1}C_{\mathrm{rest}}\in M_{r_V\times(4-r_V)}(R),\qquad
+W_{\mathrm{piv}}^{-1}\in t^{-\beta_{r_V}}M_{r_V\times r_V}(R)\subseteq t^{-(N-1)}M_{r_V\times r_V}(R).
+\end{equation}
+
+\smallskip\noindent
+\emph{Subcase \(r_V=1\) (\(\beta_1<N\le\beta_2\le\beta_3\)).}
+Replace rows \(2\) and \(3\) of \(V_F\) by \(0\); since \(U_F\in t^{3N+1}M_{3\times3}(R)\)
+and rows \(2,3\) of \(V_F\) lay in \(t^N R\), this changes \(UV\) only by \(O(t^{4N+1})\).
+Absorb the Column~\(1\) residual \(E'_{:,1}\in t^{4N+1}R^3\) into Column~\(1\) of \(U_F\)
+by \(\Delta c_1\coloneqq E'_{:,1}/W_{\mathrm{piv}}\in t^{(4N+1)-(N-1)}R^3=t^{3N+2}R^3\).
+By~\eqref{eq:piv-bounds}, Column~\(1\) is now exact and Columns~\(2,3,4\) have residuals
+\(E''_{:,2},E''_{:,3},E''_{:,4}\in t^{4N+1}R^3\).
+\begin{itemize}
+\item If some \(j\in\{2,3,4\}\) satisfies \(\ord(u_j)\ge N\) or \(\ord(v_j)\le 3N\),
+Column~\(j\) self-absorbs \(E''_{:,j}\) identically (via \(\Delta u_j=E''_{:,j}/v_j\in t^{N+1}R^3\)
+if \(\ord(v_j)\le 3N\), or \(v_j'=t^N, u_j'=(u_j v_j+E''_{:,j})/t^N\equiv u_j\pmod{t^N}\)
+otherwise). For the remaining two columns \(j_1,j_2\), replace Columns~\(2,3\) of \(U_F\)
+by \(t^{-N}(E''_{:,j_1}\mid E''_{:,j_2})\in t^{3N+1}M_{3\times2}(R)\subseteq t^N M_{3\times2}(R)\)
+and set \((V_F)_{2,j_1}=(V_F)_{3,j_2}=t^N\) (leaving Column~\(1\) zero in rows \(2,3\)).
+\item Otherwise every \(j\in\{2,3,4\}\) has \(\gamma_j\coloneqq\ord(u_j)\le N-1\) and
+\(\ord(v_j)\ge 3N+1\). Write \(u_j=t^{\gamma_j}\hat u_j\) with \(\hat u_j\in R^3\)
+primitive, put \(H\coloneqq(\hat u_2\mid\hat u_3\mid\hat u_4)\in M_{3\times3}(R)\), and
+compute its Smith form \(P_H H Q_H=\diag(t^{s_1},t^{s_2},t^{s_3})\) (\(0\le s_1\le s_2\le s_3\le\infty\)).
+  \begin{itemize}
+  \item If \(s_3\le N\): then \(H^{-1}\in t^{-N}M_{3\times3}(R)\). For \(j\in\{2,3\}\),
+  set \(\Delta v_j\coloneqq t^{2N-\gamma_j}\in t^{N+1}R\) (so \(\ord(v_j')=2N-\gamma_j\le 2N\))
+  and \(\Delta u_j\coloneqq E''_{:,j}/v_j'\in t^{2N+1}R^3\), giving updated residual
+  \(y_j=-t^{2N}\hat u_j\). On Column~\(4\), write
+  \((\lambda_2,\lambda_3,\lambda_4)^T\coloneqq H^{-1}(t^{-2N}E''_{:,4})\in t^{(2N+1)-N}R^3=t^{N+1}R^3\)
+  and set \(\Delta v_4\coloneqq t^{2N-\gamma_4}\lambda_4\in t^{2N+2}R\) (\(\Delta u_4=0\)).
+  Then \(y_4=E''_{:,4}-t^{2N}\lambda_4\hat u_4=t^{2N}(\lambda_2\hat u_2+\lambda_3\hat u_3)=-\lambda_2 y_2-\lambda_3 y_3\).
+  \item If \(s_3\ge N+1\): the last column \(a=(a_2,a_3,a_4)^T\in R^3\) of \(Q_H\in\GL_3(R)\)
+  is primitive and satisfies \(Ha\in t^{N+1}R^3\). Pick \(j_*\in\{2,3,4\}\) with
+  \(a_{j_*}\in R^\times\) (WLOG \(j_*=4\)), and put \(w\coloneqq a_4^{-1}Ha\in t^{N+1}R^3\),
+  so \(\hat u_4=-(a_2/a_4)\hat u_2-(a_3/a_4)\hat u_3+w\). For \(j\in\{2,3\}\), set
+  \(\Delta v_j\coloneqq t^{2N-\gamma_j}\), \(\Delta u_j\coloneqq E''_{:,j}/v_j'\in t^{2N+1}R^3\)
+  (\(y_j=-t^{2N}\hat u_j\)). On Column~\(4\), set \(\Delta v_4\coloneqq t^{2N-\gamma_4}\)
+  (\(\ord(v_4')=2N-\gamma_4\le 2N\)) and
+  \(\Delta u_4\coloneqq(E''_{:,4}-t^{2N}w)/v_4'\in t^{(3N+1)-2N}R^3=t^{N+1}R^3\); then
+  \(y_4=E''_{:,4}-t^{2N}\hat u_4-(E''_{:,4}-t^{2N}w)=t^{2N}(w-\hat u_4)=-(a_2/a_4)y_2-(a_3/a_4)y_3\).
+  \end{itemize}
+In both subcases, \(M_{\mathrm{rem}}\coloneqq t^{-2N}(y_2\mid y_3\mid y_4)\in M_{3\times3}(R)\)
+has \(\rank(M_{\mathrm{rem}})\le2\). Factoring its Smith form
+\(M_{\mathrm{rem}}=P_M^{-1}S_M Q_M^{-1}\) (last row of \(S_M\) zero), replace Columns~\(2,3\)
+of \(U_F\) by the first two columns of \(t^N P_M^{-1}S_M\in t^N M_{3\times3}(R)\) and set
+rows \(2,3\) of \(V_F\) on Columns~\(2,3,4\) to the first two rows of \(t^N Q_M^{-1}\)
+(with \(0\) in Column~\(1\)). This solves all four columns identically over \(R\).
+\end{itemize}
+
+\smallskip\noindent
+\emph{Subcase \(r_V=2\) (\(\beta_1\le\beta_2<N\le\beta_3\)).}
+Write \(W_{\mathrm{piv}}=W_{12}\in M_{2\times2}(R)\), \(W_{\mathrm{rest}}=W_{34}\in M_{2\times2}(R)\),
+and \(\widetilde W=\begin{psmallmatrix}\tilde w_{13}&\tilde w_{14}\\ \tilde w_{23}&\tilde w_{24}\end{psmallmatrix}=W_{12}^{-1}W_{34}\in M_{2\times2}(R)\).
+First replace Row~\(3\) of \(V_F\) by \(0\) (changing \(UV\) by \(O(t^{4N+1})\)). Next,
+choose \(\Delta\widetilde W\in\{0,1\}^{2\times2}\) with \(\Delta\tilde w_{i,1}=1\) iff
+\(\ord(\tilde w_{i,3})>N\) and \(\Delta\tilde w_{i,2}=0\), and add
+\(W_{12}(t^N\Delta\widetilde W)\in t^N M_{2\times2}(R)\) to \(W_{34}\); since
+\(U_F\in t^{3N+1}M_{3\times3}(R)\), this preserves \(V\bmod t^N\), changes Columns~\(3,4\)
+only by \(O(t^{4N+1})\), and ensures \(\ord(\tilde w_{13})\le N\) and \(\ord(\tilde w_{23})\le N\).
+Absorb the Columns~\(1,2\) residuals into Columns~\(1,2\) of \(U_F\) via
+\(\Delta(c_1\mid c_2)=E'_{:,1:2}W_{12}^{-1}\in t^{3N+2}M_{3\times2}(R)\); Columns~\(1,2\)
+are now exact and Columns~\(3,4\) have residuals \(E''_{:,3},E''_{:,4}\in t^{4N+1}R^3\).
+
+Whenever we later perturb Columns~\(1,2\) by \(\Delta(u_1 v_1),\Delta(u_2 v_2)\in t^{2N}R^3\),
+absorbing \(-(\Delta(u_1 v_1)\mid\Delta(u_2 v_2))W_{12}^{-1}\in t^{N+1}M_{3\times2}(R)\)
+into \((c_1\mid c_2)\) keeps Columns~\(1,2\) exact and adds
+\(\tilde w_{1j}\Delta(u_1 v_1)+\tilde w_{2j}\Delta(u_2 v_2)\) to the residual of Column~\(j\in\{3,4\}\).
+Consider \(M_3\coloneqq(u_3\mid -\tilde w_{13}u_1\mid -\tilde w_{23}u_2)\in M_{3\times3}(R)\)
+with Smith form \(P_3 M_3 Q_3=\diag(t^{\delta_1},t^{\delta_2},t^{\delta_3})\):
+\begin{itemize}
+\item \emph{If \(\delta_3\le 2N\):} set \((\Delta v_3,\Delta v_1,\Delta v_2)^T\coloneqq M_3^{-1}E''_{:,3}\in t^{(4N+1)-2N}R^3=t^{2N+1}R^3\)
+and absorb \(-\Delta(u_1 v_1),-\Delta(u_2 v_2)\) into \((c_1\mid c_2)\). This makes the
+Column~\(3\) residual identically \(0\) while keeping the Column~\(4\) residual
+\(y_4\in t^{2N+1}R^3\). Replacing Column~\(3\) of \(U_F\) by \(t^{-N}y_4\in t^{N+1}R^3\)
+and setting Row~\(3\) of \(V_F\) to \((0,0,0,t^N)\) solves all four columns identically.
+\item \emph{If \(\delta_3\ge 2N+1\):} note that if \(\ord(v_3)\le 3N\), then
+\(\Delta u_3=E''_{:,3}/v_3\in t^{N+1}R^3\) kills Column~\(3\) directly; if \(\ord(v_j)\le 2N\)
+for some \(j\in\{1,2\}\), then \(\ord(\tilde w_{j,3}v_j)\le 3N\), so
+\(\Delta u_j=-E''_{:,3}/(\tilde w_{j,3}v_j)\in t^{N+1}R^3\) (with
+\(-\Delta(u_j v_j)=E''_{:,3}/\tilde w_{j,3}\in t^{3N+1}R^3\) absorbed into \((c_1\mid c_2)\))
+kills Column~\(3\) while keeping \(y_4\in t^{2N}R^3\). If none of these holds yet
+(\(\ord(v_3)>3N\) and \(\ord(v_1),\ord(v_2)>2N\)), take the primitive last column
+\((c_3^*,c_1^*,c_2^*)^T\in R^3\) of \(Q_3\in\GL_3(R)\) (so \(M_3(c_3^*,c_1^*,c_2^*)^T\in t^{2N+1}R^3\)),
+add \(\Delta v_3=t^{2N}c_3^*\), \(\Delta v_1=t^{2N}c_1^*\), \(\Delta v_2=t^{2N}c_2^*\)
+(all in \(t^{2N}R\)), and absorb \(-\Delta(u_1 v_1),-\Delta(u_2 v_2)\) into \((c_1\mid c_2)\).
+Columns~\(1,2\) stay exact, the Column~\(3\) residual stays in \(t^{4N+1}R^3\), the
+Column~\(4\) residual stays in \(t^{2N}R^3\), and for the index \(j_0\in\{1,2,3\}\) with
+\(c_{j_0}^*\in R^\times\) we now have \(\ord(v'_{j_0})=2N\). Applying the one-line
+\(\Delta u_{j_0}\) repair kills Column~\(3\), after which replacing Column~\(3\) of \(U_F\)
+by \(t^{-N}y_4\in t^N R^3\) and setting Row~\(3\) of \(V_F\) to \((0,0,0,t^N)\) finishes
+Column~\(4\).
+\end{itemize}
+
+\smallskip\noindent
+\emph{Subcase \(r_V=3\) (\(\beta_1\le\beta_2\le\beta_3<N\)).}
+Write \(W_{\mathrm{piv}}=W_{123}\in M_{3\times3}(R)\) and
+\(\tilde w=(\tilde w_1,\tilde w_2,\tilde w_3)^T\coloneqq W_{123}^{-1}V_{F,4}\in R^3\).
+Choose \(\delta\in\{0,1\}^3\) with \(\delta_j=1\) iff \(\ord(\tilde w_j)>N\) and add
+\(W_{123}(t^N\delta)\in t^N R^3\) to \(V_{F,4}\); since \(U_F\in t^{3N+1}M_{3\times3}(R)\),
+this preserves \(V\bmod t^N\), changes Column~\(4\) only by \(O(t^{4N+1})\), and ensures
+\(\ord(\tilde w_j)\le N\) for \(j=1,2,3\). Absorb the Columns~\(1,2,3\) residuals into
+\(U_F\) via \(\Delta U_F=E'_{:,1:3}W_{123}^{-1}\in t^{3N+2}M_{3\times3}(R)\); Columns~\(1,2,3\)
+are exact and Column~\(4\) has residual \(E''_{:,4}\in t^{4N+1}R^3\). If \(\ord(v_4)\le 3N\),
+\(\Delta u_4=E''_{:,4}/v_4\in t^{N+1}R^3\) solves Column~\(4\); if \(\ord(v_j)\le 2N\) for
+some \(j\in\{1,2,3\}\), \(\Delta u_j=-E''_{:,4}/(\tilde w_j v_j)\in t^{N+1}R^3\) (with
+\(-\Delta(u_j v_j)=E''_{:,4}/\tilde w_j\in t^{3N+1}R^3\) absorbed into \(U_F\) via
+\(W_{123}^{-1}\)) solves Column~\(4\) while keeping Columns~\(1,2,3\) exact. Otherwise
+\(\ord(v_4)>3N\) and \(\ord(v_1),\ord(v_2),\ord(v_3)>2N\). Because the \(3\times4\) matrix
+\(M_4\coloneqq(u_4\mid -\tilde w_1 u_1\mid -\tilde w_2 u_2\mid -\tilde w_3 u_3)\in M_{3\times4}(R)\)
+has more columns than rows, its Smith right factor \(Q_4\in\GL_4(R)\) has a primitive
+last column \((c_4^*,c_1^*,c_2^*,c_3^*)^T\in\ker(M_4)\). Adding \(\Delta v_j=t^{2N}c_j^*\in t^{2N}R\)
+(\(1\le j\le4\)) and absorbing \(-(\Delta(u_1 v_1)\mid\Delta(u_2 v_2)\mid\Delta(u_3 v_3))W_{123}^{-1}\in t^{N+1}M_{3\times3}(R)\)
+into \(U_F\) leaves \emph{all four columns of \(UV\) identically unchanged} while giving
+\(\ord(v'_{j_0})=2N\) at the unit index \(j_0\in\{1,2,3,4\}\) with \(c_{j_0}^*\in R^\times\).
+The one-line \(\Delta u_{j_0}\) repair then closes Column~\(4\) identically over \(R\).
+Undoing the column permutation and \(P_V\) yields an exact arc preserving both conditions.
+\end{proof}
+
 \begin{remark}[Open questions]
 \label{rem:open}
-Two sharp questions remain open in this sub-threshold exploration:
+Two narrow questions remain open after Theorem~\ref{thm:343-16N}:
 \begin{enumerate}
-\item \emph{Exact uniform constant:} in Theorem~\ref{thm:m2-4N} (\(m=2, \lceil n/2\rceil\le f\le n-1\))
-the sharp uniform horizon lies in \([3N,4N]\); in Theorem~\ref{thm:just-below}
-(\(m\ge3, n\ge2, f=m+n-3\)) it lies in \([3N,6N]\). Does \(3N\) already suffice, or does a
-coupled nonunit jet fail at \(3N\) or higher?
-\item \emph{Intermediate deficit for \(m\ge3\):} for \(m\ge3\), \(m-1\le f\le m+n-4\)
-outside~\eqref{eq:delay-cond}, the smallest unresolved triple is
-\((m,n,f)=(3,4,3)\) (deficit \(\delta=2\): \(a=0\) gives \((n-1)(m-1)=6<9=mf\), and
-\(a=1\) gives \((n-1)(m'-1)=3<4=m'f'\)).
+\item \emph{Sharp constants:} independent work sharpens the first below-threshold width to
+\(3N\) at \(m=2, f=n-1\) and to \(3N+b\) in higher dimensions, leaving open the sharp
+constant for the wider two-row range \(\lceil n/2\rceil\le f\le n-2\) (Theorem~\ref{thm:m2-4N})
+and for \((3,4,3)\) (Theorem~\ref{thm:343-16N}).
+\item \emph{Next deficit-\(2\) triples:} for \(m\ge3\), \(m-1\le f\le m+n-4\)
+outside~\eqref{eq:delay-cond}, the smallest remaining unresolved triples are
+\((m,n,f)=(3,5,4)\) and \((4,4,4)\).
 \end{enumerate}
 \end{remark}
 
@@ -393,21 +581,27 @@ All computational checks live in \texttt{checks/coupled-sparse-subthreshold.py}:
   \begin{itemize}
   \item Verifies over \(\F_2\) and \(\F_5\) that the Schur-reduced linear system of
   Theorem~\ref{thm:schur-delay} has exact full rank \(m'f'\) (unit minor) on
-  \((2,3,1)\) (\(a=0\)), \((3,3,2)\) (\(a=1\)), \((3,4,2)\) (\(a=0\)), \((3,10,6)\)
-  (\(a=0\), whereas \(a=1\) fails~\eqref{eq:delay-cond}), and the control \((3,2,1)\)
-  (\(f\le m-2\)); also checks \(z^M\equiv t^M\pmod{t^{M+1}}\) under moving \(z=t+t^N h\)
-  for \(N=2,3\) and \(M=2N, 5N, 20N\).
+  \((2,3,1)\) (\(a=0\)), \((3,3,2)\) (\(a=1\)), \((3,4,2)\) (\(a=0\)), \((2,5,2)\) (\(a=0\)),
+  \((3,10,6)\) (\(a=0\), whereas \(a=1\) fails~\eqref{eq:delay-cond}), and the control
+  \((3,2,1)\) (\(f\le m-2\)); also checks \(z^M\equiv t^M\pmod{t^{M+1}}\) under moving
+  \(z=t+t^N h\) for \(N=2,3\) and \(M=2N, 5N, 20N\).
   \item Verifies Proposition~\ref{prop:3N-minus-1} explicitly on \((2,3,2)\) and \((3,2,2)\):
   moving-\(z\) obstruction at \(3N-1\) and exact arc lift at \(3N\).
   \item Deterministic boundary checks for Theorems~\ref{thm:m2-4N} and~\ref{thm:just-below}
-  over \(\F_2\) and \(\F_5\) hitting every branch (direct \(2N+B\), kernel bump,
-  \(\mathcal L\)-inversion, \(a\le m-3\) Smith-cap, and \(a=m-1\) universal lemma).
+  over \(\F_2\) and \(\F_5\) hitting every branch.
+  \item Deterministic boundary suite for Theorem~\ref{thm:343-16N} (\((3,4,3)\)) over
+  \(\F_2\) and \(\F_5\) hitting every branch: Branch~1 peeling at \(b=0,1,3N\); Branch~2
+  \(r_V=0\); \(r_V=1\) self-absorb, \(s_3\le N\) (including the corner case
+  \(S_H=\diag(1,t^N,t^N)\) where \(\ord\det H=2N>N\) yet \(s_3=N\)), and \(s_3\ge N+1\);
+  \(r_V=2\) (\(\delta_3\le 2N\), one-line repair, and \(M_3\) kernel bump with nonunit
+  pivots and moving pivot columns); and \(r_V=3\) (one-line repair and \(4\)-vector
+  relation with nonunit pivots).
   \end{itemize}
 \item \emph{Separate randomized stress replay (\texttt{--randomized}):}
-  \(2{,}240\) nonunit-pivot instances across
-  \((2,2,1), (2,3,2), (2,4,2), (3,2,2), (3,3,3), (4,2,3), (4,3,4)\) (\(320\) per shape)
-  over \(\F_2\) and \(\F_5\) at \(N\in\{2,3\}\), verifying exact lifting and both
-  preservation conditions on every instance.
+  \(2{,}240\) instances across \((2,2,1),(2,3,2),(2,4,2),(3,2,2),(3,3,3),(4,2,3),(4,3,4)\)
+  (\(320\) per shape) plus \(640\) nonunit-pivot instances for \((3,4,3)\) (\(2{,}880\)
+  total) over \(\F_2\) and \(\F_5\), verifying exact lifting and both preservation
+  conditions on every instance.
 \end{enumerate}
 
 \end{document}

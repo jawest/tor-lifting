@@ -3,11 +3,14 @@
 Separate verification script for paper/coupled-sparse-subthreshold.tex:
   --deterministic : Deterministic checks for Theorem 5 (Schur-reduced column-intersection
                     unit minors & moving-z delayed failures), Proposition 2 (3N-1 failure
-                    and 3N explicit lift), and deterministic boundary cases of Theorems 3 & 4.
+                    and 3N explicit lift), deterministic boundary cases of Theorems 3 & 4,
+                    and all branches of Theorem 6 for (m, n, f) = (3, 4, 3).
   --randomized    : Separate randomized stress replay (2,240 instances across 7 shapes
-                    over F_2 and F_5 at N=2,3) for the constructive 4N / 6N lifting algorithms.
+                    for Theorems 3 & 4, plus 640 instances for (3, 4, 3) Theorem 6,
+                    over F_2 and F_5).
   (no flags / --all runs both sections.)
 """
+import itertools
 import os
 import random
 import sys
@@ -294,6 +297,419 @@ def lift_subthreshold(U0, V0, F0, N, p, branches=None):
     return undo(U, V)
 
 
+def det_poly(M, p):
+    r = len(M)
+    D = len(M[0][0])
+    if r == 1: return M[0][0][:]
+    if r == 2: return R.p_sub(R.p_mul(M[0][0], M[1][1], p), R.p_mul(M[0][1], M[1][0], p), p)
+    res = R.p_zero(D)
+    for j in range(3):
+        c1, c2 = [c for c in range(3) if c != j]
+        minor = R.p_sub(R.p_mul(M[1][c1], M[2][c2], p), R.p_mul(M[1][c2], M[2][c1], p), p)
+        term = R.p_mul(M[0][j], minor, p)
+        res = R.p_add(res, term, p) if j % 2 == 0 else R.p_sub(res, term, p)
+    return res
+
+
+def solve_right_lin(W, B_rhs, p):
+    r, rows = len(W), len(B_rhs)
+    P, _, Q, _, S = R.smith_rect(W, p)
+    BQ = R.mm(B_rhs, Q, p)
+    Y = [[p_div_t(BQ[i][j], poly_ord(S[j][j])) for j in range(r)] for i in range(rows)]
+    return R.mm(Y, P, p)
+
+
+def solve_left_lin(W, B_rhs, p):
+    r, cols = len(W), len(B_rhs[0])
+    P, _, Q, _, S = R.smith_rect(W, p)
+    PB = R.mm(P, B_rhs, p)
+    Y = [[p_div_t(PB[i][j], poly_ord(S[i][i])) for j in range(cols)] for i in range(r)]
+    return R.mm(Q, Y, p)
+
+
+def permute_cols_U_V_F(U, V, F, perm):
+    m, n = len(U), len(V[0])
+    f = len(V) - n
+    D = len(V[0][0])
+    U2 = [[U[i][perm[j]] for j in range(n)] + U[i][n:] for i in range(m)]
+    V2 = [[R.p_zero(D) for _ in range(n)] for _ in range(n + f)]
+    for j in range(n): V2[j][j] = V[perm[j]][perm[j]][:]
+    for r in range(f):
+        for j in range(n): V2[n + r][j] = V[n + r][perm[j]][:]
+    F2 = [[F[i][perm[j]][:] for j in range(n)] for i in range(m)]
+    return U2, V2, F2
+
+
+def lift_3x4_f3(U0, V0, F0, N, p, branches=None):
+    """Constructive uniform 16N lifting algorithm for (m, n, f) = (3, 4, 3) (Theorem 6)."""
+    m, n, f = 3, 4, 3
+    K, B = 16 * N, 3 * N
+    D = len(V0[0][0])
+    Z = R.p_zero(D)
+    U = [[x[:] for x in row] for row in U0]
+    V = [[x[:] for x in row] for row in V0]
+    F = [[x[:] for x in row] for row in F0]
+
+    UF = [row[n:] for row in U]
+    if mat_ord(UF) <= B:
+        if branches is not None: branches.add("B1:peel_left")
+        P, Pinv, Q, Qinv, _ = R.smith_rect(UF, p)
+        U = R.mm(P, U, p)
+        F = R.mm(P, F, p)
+        UFn = R.mm([row[n:] for row in U], Q, p)
+        for i in range(m):
+            for r in range(f): U[i][n + r] = UFn[i][r]
+        VFn = R.mm(Qinv, V[n:], p)
+        for r in range(f):
+            for j in range(n): V[n + r][j] = VFn[r][j]
+
+        b = poly_ord(U[0][n])
+        assert b <= B
+        E = mat_sub(F, R.mm(U, V, p), p)
+        for j in range(n):
+            assert poly_ord(E[0][j]) >= K
+            V[n][j] = R.p_add(V[n][j], p_div_t(E[0][j], b), p)
+
+        Np = N + b
+        U_bot = [[U[i][j][:] for j in range(n)] + [U[i][n + 1 + r][:] for r in range(2)] for i in range(1, 3)]
+        V_bot = [[V[j][k][:] for k in range(n)] for j in range(n)] + [[V[n + 1 + r][k][:] for k in range(n)] for r in range(2)]
+        F_bot = [[F[i][j][:] for j in range(n)] for i in range(1, 3)]
+        U_bot2, V_bot2 = lift_subthreshold(U_bot, V_bot, F_bot, Np, p)
+
+        for j in range(n):
+            dvj = R.p_sub(V_bot2[j][j], V[j][j], p)
+            assert poly_ord(dvj) >= Np
+            V[j][j] = V_bot2[j][j]
+            dV1 = p_div_t(R.p_neg(R.p_mul(U[0][j], dvj, p), p), b)
+            assert poly_ord(dV1) >= N
+            V[n][j] = R.p_add(V[n][j], dV1, p)
+        for i in range(2):
+            for j in range(n): U[1 + i][j] = U_bot2[i][j]
+            for r in range(2): U[1 + i][n + 1 + r] = U_bot2[i][n + r]
+        for r in range(2):
+            for j in range(n): V[n + 1 + r][j] = V_bot2[n + r][j]
+
+        UFb = R.mm([row[n:] for row in U], Qinv, p)
+        for i in range(m):
+            for r in range(f): U[i][n + r] = UFb[i][r]
+        VFb = R.mm(Q, V[n:], p)
+        for r in range(f):
+            for j in range(n): V[n + r][j] = VFb[r][j]
+        return R.mm(Pinv, U, p), V
+
+    VF = V[n:]
+    PV, PVinv, _, _, SV = R.smith_rect(VF, p)
+    betas = [poly_ord(SV[i][i]) for i in range(3)]
+    rV = sum(1 for x in betas if x < N)
+
+    U_F_new = R.mm(UF, PVinv, p)
+    for i in range(m):
+        for r in range(f): U[i][n + r] = U_F_new[i][r]
+    V_F_new = R.mm(PV, VF, p)
+    for r in range(f):
+        for j in range(n): V[n + r][j] = V_F_new[r][j]
+
+    def undo_PV(Ucur, Vcur):
+        UFb = R.mm([row[n:] for row in Ucur], PV, p)
+        for i in range(m):
+            for r in range(f): Ucur[i][n + r] = UFb[i][r]
+        VFb = R.mm(PVinv, Vcur[n:], p)
+        for r in range(f):
+            for j in range(n): Vcur[n + r][j] = VFb[r][j]
+        return Ucur, Vcur
+
+    if rV == 0:
+        if branches is not None: branches.add("B2:rV=0")
+        E = mat_sub(F, R.mm(U, V, p), p)
+        UV_full = R.mm([row[n:] for row in U], V[n:], p)
+        for i in range(3):
+            for r in range(3): U[i][n + r] = R.p_mon(N, D) if i == r else Z
+        for i in range(3):
+            for j in range(n): V[n + i][j] = p_div_t(R.p_add(UV_full[i][j], E[i][j], p), N)
+        return undo_PV(U, V)
+
+    target_det = sum(betas[:rV])
+    best_cols = None
+    for comb in itertools.combinations(range(n), rV):
+        subM = [[V[n + i][c] for c in comb] for i in range(rV)]
+        if poly_ord(det_poly(subM, p)) == target_det:
+            best_cols = list(comb)
+            break
+    assert best_cols is not None
+    rest_cols = [j for j in range(n) if j not in best_cols]
+    perm = best_cols + rest_cols
+    inv_perm = [0] * n
+    for idx, old_j in enumerate(perm): inv_perm[old_j] = idx
+
+    U, V, F = permute_cols_U_V_F(U, V, F, perm)
+
+    def undo_all(Ucur, Vcur):
+        Ucur, Vcur, _ = permute_cols_U_V_F(Ucur, Vcur, F, inv_perm)
+        return undo_PV(Ucur, Vcur)
+
+    if rV == 1:
+        if branches is not None: branches.add("B2:rV=1")
+        for r in (1, 2):
+            for j in range(n): V[n + r][j] = Z
+        E = mat_sub(F, R.mm(U, V, p), p)
+        assert vec_ord([E[i][0] for i in range(3)]) >= 4 * N + 1
+        w0 = V[n][0]
+        for i in range(3):
+            dc = R.p_div(E[i][0], w0, p)
+            assert poly_ord(dc) >= N
+            U[i][n] = R.p_add(U[i][n], dc, p)
+
+        E2 = mat_sub(F, R.mm(U, V, p), p)
+        self_j = None
+        for j in (1, 2, 3):
+            uj = [U[i][j] for i in range(3)]
+            vj = V[j][j]
+            if vec_ord(uj) >= N or poly_ord(vj) <= 3 * N:
+                self_j = j
+                break
+        if self_j is not None:
+            if branches is not None: branches.add("B2:rV=1:self")
+            uj = [U[i][self_j] for i in range(3)]
+            vj = V[self_j][self_j]
+            ej = [E2[i][self_j] for i in range(3)]
+            if poly_ord(vj) <= 3 * N:
+                for i in range(3): U[i][self_j] = R.p_add(U[i][self_j], R.p_div(ej[i], vj, p), p)
+            else:
+                vp = R.p_mon(N, D)
+                for i in range(3): U[i][self_j] = p_div_t(R.p_add(R.p_mul(uj[i], vj, p), ej[i], p), N)
+                V[self_j][self_j] = vp
+            rem = [j for j in (1, 2, 3) if j != self_j]
+            for idx_c, j in enumerate(rem):
+                for i in range(3): U[i][n + 1 + idx_c] = p_div_t(E2[i][j], N)
+                V[n + 1 + idx_c][j] = R.p_mon(N, D)
+            return undo_all(U, V)
+
+        gammas = [vec_ord([U[i][j] for i in range(3)]) for j in (1, 2, 3)]
+        u_hats = [[p_div_t(U[i][j], gammas[idx]) for i in range(3)] for idx, j in enumerate((1, 2, 3))]
+        H = [[u_hats[c][i] for c in range(3)] for i in range(3)]
+        _, _, QH, _, SH = R.smith_rect(H, p)
+        s3 = poly_ord(SH[2][2])
+        if s3 <= N:
+            if branches is not None: branches.add("B2:rV=1:s3_small")
+            for idx, j in enumerate((1, 2)):
+                dv = R.p_mon(2 * N - gammas[idx], D)
+                V[j][j] = R.p_add(V[j][j], dv, p)
+                for i in range(3):
+                    du = R.p_div(E2[i][j], V[j][j], p)
+                    assert poly_ord(du) >= N
+                    U[i][j] = R.p_add(U[i][j], du, p)
+            e3_sc = [[p_div_t(E2[i][3], 2 * N)] for i in range(3)]
+            lams = solve_left_lin(H, e3_sc, p)
+            lam3 = lams[2][0]
+            assert poly_ord(lam3) >= N + 1
+            dv3 = p_mul_t(lam3, 2 * N - gammas[2])
+            assert poly_ord(dv3) >= N
+            V[3][3] = R.p_add(V[3][3], dv3, p)
+        else:
+            if branches is not None: branches.add("B2:rV=1:s3_large")
+            avec = [QH[c][2] for c in range(3)]
+            unit_idx = next(c for c in range(3) if poly_ord(avec[c]) == 0)
+            other_idxs = [c for c in range(3) if c != unit_idx]
+            Ha = [Z, Z, Z]
+            for i in range(3):
+                for c in range(3): Ha[i] = R.p_add(Ha[i], R.p_mul(H[i][c], avec[c], p), p)
+            w_full = [R.p_div(Ha[i], avec[unit_idx], p) for i in range(3)]
+            assert vec_ord(w_full) >= N + 1
+            for c in other_idxs:
+                j = 1 + c
+                dv = R.p_mon(2 * N - gammas[c], D)
+                V[j][j] = R.p_add(V[j][j], dv, p)
+                for i in range(3):
+                    du = R.p_div(E2[i][j], V[j][j], p)
+                    assert poly_ord(du) >= N
+                    U[i][j] = R.p_add(U[i][j], du, p)
+            ju = 1 + unit_idx
+            dv = R.p_mon(2 * N - gammas[unit_idx], D)
+            V[ju][ju] = R.p_add(V[ju][ju], dv, p)
+            for i in range(3):
+                num = R.p_sub(E2[i][ju], p_mul_t(w_full[i], 2 * N), p)
+                du = R.p_div(num, V[ju][ju], p)
+                assert poly_ord(du) >= N
+                U[i][ju] = R.p_add(U[i][ju], du, p)
+
+        E3 = mat_sub(F, R.mm(U, V, p), p)
+        M_rem = [[p_div_t(E3[i][j], 2 * N) for j in (1, 2, 3)] for i in range(3)]
+        _, PMinv, _, QMinv, SM = R.smith_rect(M_rem, p)
+        PS = R.mm(PMinv, SM, p)
+        for i in range(3):
+            for r in range(2): U[i][n + 1 + r] = p_mul_t(PS[i][r], N)
+        for r in range(2):
+            for idx_j, j in enumerate((1, 2, 3)): V[n + 1 + r][j] = p_mul_t(QMinv[r][idx_j], N)
+        return undo_all(U, V)
+
+    if rV == 2:
+        if branches is not None: branches.add("B2:rV=2")
+        for j in range(n): V[n + 2][j] = Z
+        W12 = [[V[n + i][j] for j in (0, 1)] for i in (0, 1)]
+        W34 = [[V[n + i][j] for j in (2, 3)] for i in (0, 1)]
+        tW = solve_left_lin(W12, W34, p)
+        dW = [[Z, Z], [Z, Z]]
+        for i in (0, 1):
+            if poly_ord(tW[i][0]) > N: dW[i][0] = R.p_mon(N, D)
+        addW34 = R.mm(W12, dW, p)
+        for i in (0, 1):
+            for c in (0, 1):
+                V[n + i][2 + c] = R.p_add(V[n + i][2 + c], addW34[i][c], p)
+                tW[i][c] = R.p_add(tW[i][c], dW[i][c], p)
+
+        E = mat_sub(F, R.mm(U, V, p), p)
+        dC12 = solve_right_lin(W12, [[E[i][0], E[i][1]] for i in range(3)], p)
+        for i in range(3):
+            for c in (0, 1): U[i][n + c] = R.p_add(U[i][n + c], dC12[i][c], p)
+
+        def absorb_c12(d_uv1, d_uv2):
+            rhs = [[R.p_neg(d_uv1[i], p), R.p_neg(d_uv2[i], p)] for i in range(3)]
+            dC = solve_right_lin(W12, rhs, p)
+            assert mat_ord(dC) >= N
+            for i in range(3):
+                for c in (0, 1): U[i][n + c] = R.p_add(U[i][n + c], dC[i][c], p)
+
+        def finish_col3_via_c3():
+            Ef = mat_sub(F, R.mm(U, V, p), p)
+            assert vec_ord([Ef[i][2] for i in range(3)]) >= D - 4 * N - 2
+            y4 = [Ef[i][3] for i in range(3)]
+            assert vec_ord(y4) >= 2 * N
+            for i in range(3): U[i][n + 2] = p_div_t(y4[i], N)
+            V[n + 2][3] = R.p_mon(N, D)
+
+        E2 = mat_sub(F, R.mm(U, V, p), p)
+        e3 = [E2[i][2] for i in range(3)]
+        M3 = [[U[i][2], R.p_neg(R.p_mul(tW[0][0], U[i][0], p), p), R.p_neg(R.p_mul(tW[1][0], U[i][1], p), p)] for i in range(3)]
+        _, _, Q3, _, S3 = R.smith_rect(M3, p)
+        d3 = poly_ord(S3[2][2])
+        if d3 <= 2 * N:
+            if branches is not None: branches.add("B2:rV=2:M3_inv")
+            dv_col = solve_left_lin(M3, [[e3[i]] for i in range(3)], p)
+            dv2, dv0, dv1 = dv_col[0][0], dv_col[1][0], dv_col[2][0]
+            V[2][2] = R.p_add(V[2][2], dv2, p)
+            V[0][0] = R.p_add(V[0][0], dv0, p)
+            V[1][1] = R.p_add(V[1][1], dv1, p)
+            absorb_c12([R.p_mul(U[i][0], dv0, p) for i in range(3)], [R.p_mul(U[i][1], dv1, p) for i in range(3)])
+            finish_col3_via_c3()
+            return undo_all(U, V)
+
+        def try_1line_col2():
+            Ec = mat_sub(F, R.mm(U, V, p), p)
+            e3c = [Ec[i][2] for i in range(3)]
+            if poly_ord(V[2][2]) <= 3 * N:
+                for i in range(3):
+                    du = R.p_div(e3c[i], V[2][2], p)
+                    assert poly_ord(du) >= N
+                    U[i][2] = R.p_add(U[i][2], du, p)
+                return True
+            for j in (0, 1):
+                if poly_ord(V[j][j]) <= 2 * N:
+                    denom = R.p_mul(tW[j][0], V[j][j], p)
+                    du = [R.p_neg(R.p_div(e3c[i], denom, p), p) for i in range(3)]
+                    assert vec_ord(du) >= N
+                    for i in range(3): U[i][j] = R.p_add(U[i][j], du[i], p)
+                    d_uv = [R.p_mul(du[i], V[j][j], p) for i in range(3)]
+                    if j == 0: absorb_c12(d_uv, [Z, Z, Z])
+                    else: absorb_c12([Z, Z, Z], d_uv)
+                    return True
+            return False
+
+        if try_1line_col2():
+            if branches is not None: branches.add("B2:rV=2:1line")
+            finish_col3_via_c3()
+            return undo_all(U, V)
+
+        if branches is not None: branches.add("B2:rV=2:M3_ker_bump")
+        c2s, c0s, c1s = Q3[0][2], Q3[1][2], Q3[2][2]
+        dv2, dv0, dv1 = p_mul_t(c2s, 2 * N), p_mul_t(c0s, 2 * N), p_mul_t(c1s, 2 * N)
+        V[2][2] = R.p_add(V[2][2], dv2, p)
+        V[0][0] = R.p_add(V[0][0], dv0, p)
+        V[1][1] = R.p_add(V[1][1], dv1, p)
+        absorb_c12([R.p_mul(U[i][0], dv0, p) for i in range(3)], [R.p_mul(U[i][1], dv1, p) for i in range(3)])
+        assert try_1line_col2()
+        finish_col3_via_c3()
+        return undo_all(U, V)
+
+    if branches is not None: branches.add("B2:rV=3")
+    W123 = [[V[n + i][j] for j in range(3)] for i in range(3)]
+    W4 = [[V[n + i][3]] for i in range(3)]
+    tw_col = solve_left_lin(W123, W4, p)
+    tw = [tw_col[i][0] for i in range(3)]
+    dlt = [[R.p_mon(N, D) if poly_ord(tw[i]) > N else Z] for i in range(3)]
+    addW4 = R.mm(W123, dlt, p)
+    for i in range(3):
+        V[n + i][3] = R.p_add(V[n + i][3], addW4[i][0], p)
+        tw[i] = R.p_add(tw[i], dlt[i][0], p)
+
+    E = mat_sub(F, R.mm(U, V, p), p)
+    dUF = solve_right_lin(W123, [[E[i][j] for j in range(3)] for i in range(3)], p)
+    for i in range(3):
+        for r in range(3): U[i][n + r] = R.p_add(U[i][n + r], dUF[i][r], p)
+
+    def absorb_c123(duv_list):
+        rhs = [[R.p_neg(duv_list[j][i], p) for j in range(3)] for i in range(3)]
+        dC = solve_right_lin(W123, rhs, p)
+        assert mat_ord(dC) >= N
+        for i in range(3):
+            for r in range(3): U[i][n + r] = R.p_add(U[i][n + r], dC[i][r], p)
+
+    def try_1line_col3():
+        Ec = mat_sub(F, R.mm(U, V, p), p)
+        e4 = [Ec[i][3] for i in range(3)]
+        if poly_ord(V[3][3]) <= 3 * N:
+            for i in range(3):
+                du = R.p_div(e4[i], V[3][3], p)
+                assert poly_ord(du) >= N
+                U[i][3] = R.p_add(U[i][3], du, p)
+            return True
+        for j in range(3):
+            if poly_ord(V[j][j]) <= 2 * N:
+                denom = R.p_mul(tw[j], V[j][j], p)
+                du = [R.p_neg(R.p_div(e4[i], denom, p), p) for i in range(3)]
+                assert vec_ord(du) >= N
+                for i in range(3): U[i][j] = R.p_add(U[i][j], du[i], p)
+                duv_list = [[Z, Z, Z] for _ in range(3)]
+                duv_list[j] = [R.p_mul(du[i], V[j][j], p) for i in range(3)]
+                absorb_c123(duv_list)
+                return True
+        return False
+
+    if try_1line_col3():
+        if branches is not None: branches.add("B2:rV=3:1line")
+        return undo_all(U, V)
+
+    if branches is not None: branches.add("B2:rV=3:4vec_rel")
+    M4 = [[U[i][3],
+           R.p_neg(R.p_mul(tw[0], U[i][0], p), p),
+           R.p_neg(R.p_mul(tw[1], U[i][1], p), p),
+           R.p_neg(R.p_mul(tw[2], U[i][2], p), p)] for i in range(3)]
+    _, _, Q4, _, _ = R.smith_rect(M4, p)
+    c3s, c0s, c1s, c2s = Q4[0][3], Q4[1][3], Q4[2][3], Q4[3][3]
+    dvs = [p_mul_t(c0s, 2 * N), p_mul_t(c1s, 2 * N), p_mul_t(c2s, 2 * N), p_mul_t(c3s, 2 * N)]
+    for j in range(4): V[j][j] = R.p_add(V[j][j], dvs[j], p)
+    absorb_c123([[R.p_mul(U[i][j], dvs[j], p) for i in range(3)] for j in range(3)])
+    assert try_1line_col3()
+    return undo_all(U, V)
+
+
+def verify_3x4_f3(U, V, F, N, p, branches=None):
+    K = 16 * N
+    D = len(V[0][0])
+    Z = R.p_zero(D)
+    U2, V2 = lift_3x4_f3(U, V, F, N, p, branches)
+    for i in range(3):
+        for k in range(7):
+            assert poly_ord(R.p_sub(U2[i][k], U[i][k], p)) >= N
+    for k in range(7):
+        for j in range(4):
+            if k < 4 and k != j:
+                assert V2[k][j] == Z
+            assert poly_ord(R.p_sub(V2[k][j], V[k][j], p)) >= N
+    res = mat_sub(F, R.mm(U2, V2, p), p)
+    assert mat_ord(res) >= K + 1, f"3x4 f=3 residual ord={mat_ord(res)} < {K + 1}"
+    return U2, V2
+
+
 def verify_subthreshold(U, V, F, N, p, branches=None):
     m, n, w = len(U), len(V[0]), len(V)
     K = 4 * N if m == 2 else 6 * N
@@ -481,7 +897,103 @@ def part_deterministic():
         verify_subthreshold(U, V, mk_F6(U, V), N, p, h32)
         assert {"a<=m-3:smith-cap", "a=m-2:kernel_bump", "a=m-2:L_invert", "a=m-1:universal"}.issubset(h32)
 
-    print("[SUB-DET OK] Deterministic sub-threshold suite passed (F_2 & F_5): Schur-reduced unit minors on (2,3,1),(3,3,2),(3,4,2),(2,5,2),(3,10,6); moving-z preservation; 3N-1/3N controls on (2,3,2),(3,2,2); 4N/6N boundary suite.")
+    # 4. Deterministic boundary suite for (3, 4, 3) Theorem 6 over F_2 and F_5 at N=2
+    for p in (2, 5):
+        N = 2
+        K = 16 * N
+        D = K + 6
+        Z = R.p_zero(D)
+        def mk_F16(U, V):
+            F = R.mm(U, V, p)
+            for i in range(3):
+                for j in range(4):
+                    F[i][j] = R.p_add(F[i][j], R.p_mon(K + ((i + j) % 2), D), p)
+            return F
+
+        h343 = set()
+        # Branch 1: ord(U_F) <= 3N at b=0, b=1, b=3N
+        for b in (0, 1, 3 * N):
+            U = [[R.p_mon(0, D), R.p_mon(1, D), Z, R.p_mon(0, D), R.p_mon(b, D), Z, Z],
+                 [Z, R.p_mon(0, D), R.p_mon(1, D), Z, Z, Z, Z],
+                 [Z, Z, R.p_mon(0, D), R.p_mon(1, D), Z, Z, Z]]
+            V = [[Z] * 4 for _ in range(7)]
+            V[5][1] = R.p_mon(0, D); V[6][2] = R.p_mon(0, D)
+            verify_3x4_f3(U, V, mk_F16(U, V), N, p, h343)
+
+        # Branch 2, rV=0: both full factors invisible
+        U = [[R.p_mon(0, D), Z, Z, Z, R.p_mon(3 * N + 2, D), Z, Z],
+             [Z, R.p_mon(0, D), Z, Z, Z, Z, Z],
+             [Z, Z, R.p_mon(0, D), Z, Z, Z, Z]]
+        V = [[Z] * 4 for _ in range(7)]
+        V[4][0] = R.p_mon(N, D); V[5][1] = R.p_mon(N, D)
+        verify_3x4_f3(U, V, mk_F16(U, V), N, p, h343)
+
+        # Branch 2, rV=1: self-absorb, s3 <= N (corner case S_H = diag(1, t^N, t^N)!), and s3 >= N+1
+        # (a) self-absorb (v_1 = t)
+        U = [[R.p_mon(0, D), R.p_mon(0, D), R.p_mon(0, D), R.p_mon(0, D), R.p_mon(3 * N + 2, D), Z, Z],
+             [Z, Z, Z, Z, Z, Z, Z], [Z, Z, Z, Z, Z, Z, Z]]
+        V = [[Z] * 4 for _ in range(7)]
+        V[1][1] = R.p_mon(1, D); V[4][0] = R.p_mon(N - 1, D); V[5][2] = R.p_mon(N, D)
+        verify_3x4_f3(U, V, mk_F16(U, V), N, p, h343)
+        # (b) s3 <= N corner case: u_hat_2=(1,0,0), u_hat_3=(1,t^N,0), u_hat_4=(1,0,t^N) => S_H=diag(1,t^N,t^N), ord(det H)=2N>N yet s3=N!
+        U = [[R.p_mon(0, D), R.p_mon(0, D), R.p_mon(0, D), R.p_mon(0, D), R.p_mon(3 * N + 2, D), Z, Z],
+             [Z, Z, R.p_mon(N, D), Z, Z, Z, Z],
+             [Z, Z, Z, R.p_mon(N, D), Z, Z, Z]]
+        V = [[Z] * 4 for _ in range(7)]
+        V[4][0] = R.p_mon(N - 1, D); V[5][1] = R.p_mon(N, D)
+        verify_3x4_f3(U, V, mk_F16(U, V), N, p, h343)
+        # (c) s3 >= N+1: all u_j = e_1, v_j = 0
+        U = [[R.p_mon(0, D), R.p_mon(0, D), R.p_mon(0, D), R.p_mon(0, D), R.p_mon(3 * N + 2, D), Z, Z],
+             [Z, Z, Z, Z, Z, Z, Z], [Z, Z, Z, Z, Z, Z, Z]]
+        V = [[Z] * 4 for _ in range(7)]
+        V[4][0] = R.p_mon(N - 1, D)
+        verify_3x4_f3(U, V, mk_F16(U, V), N, p, h343)
+
+        # Branch 2, rV=2: M3_inv, 1line, and M3_ker_bump (moving original pivot columns!)
+        # (a) M3_inv: u_0=e_1, u_1=e_2, u_2=e_3, W12=t^{N-1} I_2, W34=t^{N-1} I_2
+        U = [[R.p_mon(0, D), Z, Z, R.p_mon(0, D), R.p_mon(3 * N + 2, D), Z, Z],
+             [Z, R.p_mon(0, D), Z, Z, Z, Z, Z],
+             [Z, Z, R.p_mon(0, D), Z, Z, Z, Z]]
+        V = [[Z] * 4 for _ in range(7)]
+        V[4][0] = R.p_mon(N - 1, D); V[5][1] = R.p_mon(N - 1, D)
+        V[4][2] = R.p_mon(N - 1, D); V[5][3] = R.p_mon(N - 1, D)
+        verify_3x4_f3(U, V, mk_F16(U, V), N, p, h343)
+        # (b) 1line: all u_j=e_1, v_2=t^N (<= 3N)
+        U = [[R.p_mon(0, D), R.p_mon(0, D), R.p_mon(0, D), R.p_mon(0, D), R.p_mon(3 * N + 2, D), Z, Z],
+             [Z, Z, Z, Z, Z, Z, Z], [Z, Z, Z, Z, Z, Z, Z]]
+        V = [[Z] * 4 for _ in range(7)]
+        V[2][2] = R.p_mon(N, D); V[4][0] = R.p_mon(N - 1, D); V[5][1] = R.p_mon(N - 1, D)
+        verify_3x4_f3(U, V, mk_F16(U, V), N, p, h343)
+        # (c) M3_ker_bump: all u_j=e_1, all v_j=0, nonunit W12=t^{N-1} I_2, W34=0, target E_{2,3}+E_{3,4}
+        U = [[R.p_mon(0, D), R.p_mon(0, D), R.p_mon(0, D), R.p_mon(0, D), R.p_mon(3 * N + 2, D), Z, Z],
+             [Z, Z, Z, Z, Z, Z, Z], [Z, Z, Z, Z, Z, Z, Z]]
+        V = [[Z] * 4 for _ in range(7)]
+        V[4][0] = R.p_mon(N - 1, D); V[5][1] = R.p_mon(N - 1, D)
+        F_nonprop = R.mm(U, V, p)
+        F_nonprop[1][2] = R.p_add(F_nonprop[1][2], R.p_mon(K, D), p)
+        F_nonprop[2][3] = R.p_add(F_nonprop[2][3], R.p_mon(K, D), p)
+        verify_3x4_f3(U, V, F_nonprop, N, p, h343)
+
+        # Branch 2, rV=3: 1line and 4vec_rel with nonunit pivots W123 = t^{N-1} I_3
+        # (a) 1line (v_3 = t^N)
+        U = [[R.p_mon(0, D), Z, R.p_mon(0, D), Z, R.p_mon(3 * N + 2, D), Z, Z],
+             [Z, R.p_mon(0, D), Z, R.p_mon(0, D), Z, Z, Z], [Z, Z, Z, Z, Z, Z, Z]]
+        V = [[Z] * 4 for _ in range(7)]
+        V[3][3] = R.p_mon(N, D)
+        for r in range(3): V[4 + r][r] = R.p_mon(N - 1, D)
+        verify_3x4_f3(U, V, mk_F16(U, V), N, p, h343)
+        # (b) 4vec_rel (all v_j = 0, W4 = 0, nonunit W123 = t^{N-1} I_3)
+        V[3][3] = Z
+        verify_3x4_f3(U, V, mk_F16(U, V), N, p, h343)
+
+        expected = {
+            "B1:peel_left", "B2:rV=0", "B2:rV=1:self", "B2:rV=1:s3_small", "B2:rV=1:s3_large",
+            "B2:rV=2:M3_inv", "B2:rV=2:1line", "B2:rV=2:M3_ker_bump",
+            "B2:rV=3:1line", "B2:rV=3:4vec_rel",
+        }
+        assert expected.issubset(h343), f"missing branches over F_{p}: {expected - h343}"
+
+    print("[SUB-DET OK] Deterministic sub-threshold suite passed (F_2 & F_5): Schur-reduced unit minors on (2,3,1),(3,3,2),(3,4,2),(2,5,2),(3,10,6); moving-z preservation; 3N-1/3N controls on (2,3,2),(3,2,2); 4N/6N boundary suite; all 10 branches of (3,4,3) 16N Theorem 6.")
 
 
 def part_randomized():
@@ -521,6 +1033,64 @@ def part_randomized():
                     verify_subthreshold(U, V, F, N, p, branches)
                     ok += 1
         print(f"[SUB-RND OK] Randomized sub-threshold {m}x{n} (f={f}, K={'4N' if m==2 else '6N'}): {ok}/320 passed (branches={sorted(branches)}).")
+
+    # Separate randomized stress replay for (3, 4, 3) Theorem 6 (640 instances over F_2 and F_5, N=1,2)
+    b343 = set()
+    ok343 = 0
+    for p in (2, 5):
+        for N in (1, 2):
+            K = 16 * N
+            D = K + 6
+            Z = R.p_zero(D)
+            for trial in range(160):
+                mode = trial % 8
+                U = [[rand_poly(D, p, rng.choice([0, 1, N])) for _ in range(4)] +
+                     [rand_poly(D, p, 3 * N + 2 if mode >= 1 else rng.choice([0, 1, N, 3 * N])) for _ in range(3)]
+                     for _ in range(3)]
+                V = [[Z for _ in range(4)] for _ in range(7)]
+                for j in range(4):
+                    V[j][j] = Z if mode in (3, 5, 7) else rand_poly(D, p, rng.choice([0, 1, N, 2 * N, 3 * N + 2, D]))
+                if mode == 1:
+                    for r in range(3):
+                        for j in range(4): V[4 + r][j] = rand_poly(D, p, N)
+                elif mode in (2, 3):
+                    for j in range(4): V[4][j] = rand_poly(D, p, rng.randrange(N))
+                    if all(poly_ord(V[4][j]) >= N for j in range(4)): V[4][0] = R.p_mon(0, D)
+                    for r in (1, 2):
+                        for j in range(4): V[4 + r][j] = rand_poly(D, p, N)
+                    if mode == 3:
+                        for j in (1, 2, 3):
+                            U[0][j] = R.p_mon(0, D)
+                            U[1][j] = rand_poly(D, p, N + 1)
+                            U[2][j] = rand_poly(D, p, N + 1)
+                elif mode in (4, 5):
+                    for r in (0, 1):
+                        for j in range(4): V[4 + r][j] = rand_poly(D, p, rng.randrange(N) if j < 2 else rng.choice([0, N, D]))
+                    for j in range(4): V[6][j] = rand_poly(D, p, N)
+                    if mode == 5:
+                        V[4] = [R.p_mon(N - 1, D), Z, Z, Z]
+                        V[5] = [Z, R.p_mon(N - 1, D), Z, Z]
+                        for j in range(4):
+                            U[0][j] = R.p_mon(0, D); U[1][j] = Z; U[2][j] = Z
+                elif mode in (6, 7):
+                    for r in range(3):
+                        for j in range(4): V[4 + r][j] = rand_poly(D, p, rng.randrange(N) if j < 3 else rng.choice([0, N, D]))
+                    if mode == 7:
+                        for r in range(3):
+                            V[4 + r] = [R.p_mon(N - 1, D) if c == r else Z for c in range(4)]
+                        for j in range(4):
+                            U[0][j] = R.p_mon(0, D) if j % 2 == 0 else Z
+                            U[1][j] = R.p_mon(0, D) if j % 2 == 1 else Z
+                            U[2][j] = Z
+                else:
+                    for r in range(3):
+                        for j in range(4): V[4 + r][j] = rand_poly(D, p, rng.choice([0, 1, N]))
+                F = R.mm(U, V, p)
+                for i in range(3):
+                    for j in range(4): F[i][j] = R.p_add(F[i][j], rand_poly(D, p, K), p)
+                verify_3x4_f3(U, V, F, N, p, b343)
+                ok343 += 1
+    print(f"[SUB-RND OK] Randomized sub-threshold 3x4 (f=3, K=16N): {ok343}/640 passed (branches={sorted(b343)}).")
 
 
 if __name__ == "__main__":
