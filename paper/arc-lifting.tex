@@ -36,7 +36,7 @@ We distinguish a jet's \emph{last attainable precision} from a \emph{deciding pr
 
 Part I shows when a labelled map or a divided square-class reading carries information lost from individual modules. Part II uses Smith data to distinguish actual Tor detection from square collisions and explains when consecutive precisions suffice. Part III moves from single matrices to simultaneous products: curvature gives the unrestricted complex obstruction, certain arrow ranks can be trimmed without disturbing neighboring products, and a missing relation in a quiver can increase the uniform horizon.
 
-Part IV gives a fixed-target sparse-factorization theorem: it proves a sharp cutoff on the invisible-left stratum and states what remains open with one visible left pivot. Its moving-kernel proof is mathematical, not Lean-checked.
+Part IV gives a fixed-target sparse-factorization theorem: it proves a sharp cutoff on the invisible-left stratum, disproves the same bound globally, and gives a tighter upper bound and a length-three chart theorem. Its moving-kernel proof is mathematical, not Lean-checked.
 
 The repository retains the original notes and Lean replay entry points so that each argument can be traced to its checked packet. The original notes are archival sources, not further papers to read in order.
 \clearpage
@@ -1972,31 +1972,24 @@ A \emph{deciding precision} is a modulus exponent at which existence
 of a solution with the given residues guarantees an exact solution.
 
 \begin{theorem}[Uniform bounds for the fixed target]\label{thm:sparse-343}
-Let \(H_k(N)\) denote the least deciding precision uniform in the
-prescribed factor jets and in \(G\). Then
+Let \(H_k(N)\) be the least deciding precision uniform in the prescribed
+factor jets and in \(G\). Over every field,
 \[
- 3N\leq H_k(N)\leq 5N-1.
+ 3N\le H_k(N)\le4N-1.
 \]
-When \(X=0\bmod t^N\), the uniform deciding precision is exactly \(3N\).
-More precisely, let \(r\) be the number of Smith exponents of \(X\)
-strictly below \(N\), and write those exponents as
-\(\alpha_1\leq\cdots\leq\alpha_r\). The sufficient precisions are
-\[
-\begin{array}{c|cccc}
- r&0&1&2&3\\ \hline
- \text{precision}&3N&4N+\alpha_1&2N+\alpha_2&N+\alpha_3.
-\end{array}
-\]
-Every correction preserves the specified factor jets.
-\end{theorem}
+Moreover, \(H_k(2)=7\) over every field,
+\(H_k(N)\ge4N-4\) for \(N\ge5\) over every field, and
+\(H_k(N)\ge4N-3\) for \(N\ge4\) whenever \(x\mapsto-x(x+1)\)
+misses a value in \(k\), in particular over each finite field.
+Thus the global \(3N\) conjecture is false.
 
-\paragraph{Proof dependencies and status.}
-The zero-visible-rank upper bound is the moving-kernel theorem in the
-accompanying proof packet \href{https://github.com/jawest/tor-lifting/blob/main/paper/SparseAllFields.txt}{\emph{SparseAllFields}}. It allows arbitrary
-right Smith ranks and does not extend the residue field. It is a
-mathematical proof with an \href{https://github.com/jawest/tor-lifting/blob/main/checks/SparseAllFields.py}{exact finite replay}, not a Lean verification.
-We give the elementary sharpness witness, the positive-rank argument,
-and the remaining scope here.
+When \(X=0\bmod t^N\), the uniform deciding precision is still exactly
+\(3N\). If \(X\) has visible Smith rank \(r>0\), let
+\(\alpha_1\le\cdots\le\alpha_r<N\) be the visible exponents. A
+sufficient precision is \(4N-1\), \(2N+\alpha_2\), or \(N+\alpha_3\)
+for \(r=1,2,3\), respectively. Every correction preserves the
+specified factor jets.
+\end{theorem}
 
 \paragraph{The sharp lower witness.}
 Set \(B=[0\mid I_3]\), \(X=0\), and \(u_i=e_1,\ v_i=0\) in the
@@ -2011,87 +2004,328 @@ As \(B_0\in t^NR^3\), the first coordinate of column zero then forces
 one of \(XB_0\) is in \(t^{2N}R\). Thus both terms in the second
 coordinate of column zero vanish modulo \(t^{3N}\), a contradiction.
 
-\paragraph{One elementary repair.}
-Put \(\nu(0)=\infty\), and take the order of a column to be its minimum
-entry order. Suppose Smith coordinates give two diagonal entries
-\(t^a,t^\lambda\) in the full block, with third entry arbitrary.
-If changing \(v_i\) by \(t^{d_i}R\), where \(d_i\geq N\), produces
-errors in the first two rows divisible by \(t^{N+a}\) and
-\(t^{N+\lambda}\), those rows can be restored by changing the
-corresponding entries of \(B_i\) by \(t^NR\).
-If the third-row residual \(E\) of the finite witness lies in
-\(t^{N+d_i}R\), leave the third full term unchanged and solve
-\(u'v'=uv+E\) for the third private coordinate \(u\).
-If \(\nu(v)\leq d_i\), change \(u\) alone by \(E/v\).
-If \(\nu(v)>d_i\) and \(\nu(u)<N\), change \(v\) alone by \(E/u\).
-Otherwise take \(u'=t^N,\ v'=(uv+E)/t^N\).
-These changes preserve \(u\bmod t^N\) and \(v\bmod t^{d_i}\).
-This proves the rank-two bound by taking \(d_i=N+\alpha_2\).
-With three visible pivots, dividing the residual in each row by its
-pivot instead proves the rank-three bound.
+\paragraph{Proof of the upper bounds.}
+The rank-zero case is the moving-kernel theorem in the companion
+\href{https://github.com/jawest/tor-lifting/blob/main/paper/SparseAllFields.txt}{\emph{SparseAllFields}}.
+It handles arbitrary right Smith ranks over the original field.
+For visible left rank, make integral Smith changes on the output
+and shared-channel spaces, acting also on \(G,u_i\) and inversely
+on \(B_i\), respectively. Write
+\(X=\operatorname{diag}(t^a,H)\), \(u_i=(p_i,U_i)\) and \(B_i=(b_i,D_i)\),
+with \(0\leq a<N\) and \(H\) two by two. No private labels are mixed.
+Set \(s=\max_i(0,a-\nu(p_i))\), where \(\nu\) is minimum entry order
+and \(\nu(0)=\infty\). We show that for \(N+s\leq J\leq2N-1\),
+precision \(M=J+2N\) suffices. Any scalar change in \(t^JR\)
+is paid for in the top row by division by \(t^a\); the change in
+\(b_i\) then lies in \(t^NR\).
 
-\paragraph{The single visible pivot.}
-Use integral Smith changes on the output and shared-channel spaces;
-the former also act on \(G,u_i\), and the latter act inversely on \(B_i\).
-Undo them after lifting. Do not mix the four private labels.
-Write \(X=\operatorname{diag}(t^a,Y)\), with \(a=\alpha_1<N\)
-and \(Y\in t^N\operatorname{Mat}_2(R)\); write \(u_i=(p_i,U_i)\)
-and \(B_i=(b_i,D_i)\). Put
+If \(\lambda=\nu(H)\leq J\), diagonalize \(H\). In its weak row,
+leave the shared term fixed and solve \(u'v'=uv+E\) for
+\(E\in t^MR\): if \(\nu(v)\leq N+J\), change \(u\) by \(E/v\);
+if \(\nu(v)>N+J\) and \(\nu(u)<N\), change \(v\) by \(E/u\);
+otherwise take \(u'=t^N,\ v'=(uv+E)/t^N\).
+The scalar change lies in \(t^{N+J}R\), so both the strong
+lower row and the top row absorb it legally. This calculation also
+gives the rank-two bound \(2N+\alpha_2\), with \(J=\alpha_2\)
+in the weak-row calculation and scalar cost \(N+\alpha_2\).
+With three visible pivots simply divide each row's error by its pivot.
+
+For the remaining case write \(H=t^JW\) with \(W\in t\operatorname{Mat}_2(R)\).
+Call a label active if \(\nu(v_i)\le J\); it can absorb an error of
+order \(J+N\) by changing \(U_i\).
+If both \(\nu(v_i)>J\) and \(\nu(U_i)\ge N\), replace \(v_i\) by \(t^J\)
+and \(U_i\) by \(U_iv_i/t^J\), activating that label without changing
+its lower product. The \(m\) inactive labels left have \(U_i\) visible.
+Let the row lattice of \(\ell\) satisfying \(\ell D_i\in t^NR\)
+on all active labels have basis \(t^{h_j}\ell_j\), \(j=1,2\),
+where the \(\ell_j\) are an integral frame and \(0\le h_j\le N\).
+The number \(b\) of positive \(h_j\) is at most \(\min(2,4-m)\).
+Use
 \[
- \begin{split}
- c_i&=\min\{N,\nu(U_i)\},\qquad
- s_i=\max\{0,a-\nu(p_i)\},\\
- h&=N+\max_i\max\{0,\min(\nu(v_i),c_i+s_i)-\nu(D_i)\},\\
- M&=2N+\max_i\max\{s_i,h-c_i\}.
- \end{split}
+ V=\sum_j t^{h_j}Y_j\ell_j,\qquad
+ W'=W+V,\qquad v_i'=v_i+t^Jx_i
 \]
-A zero \(D_i\) contributes zero to the maximum for \(h-N\).
-These quantities are sufficient conditions on a chosen witness, not
-claimed invariants of the prescribed jet. They give \(M\ge h+N\)
-and \(M\leq 4N+a\). A finite witness at \(4N+a\) therefore also
-has residual in \(t^M\).
+with \(x_i\) only on inactive labels. The active labels absorb the change
+to \(W\). On inactive labels the normalized equations are
+\(VD_i+U_ix_i=E_i/t^J\) with the right sides in \(t^{2N}R^2\).
 
-If \(Y\) has an entry of order at most \(h\), diagonalize it within
-the two lower spaces, with first pivot \(t^\lambda\), \(\lambda\leq h\).
-Its output basis change preserves \(c_i\).
-The elementary repair applies with
-\(d_i=N+\max\{s_i,\lambda-c_i\}\): the scalar errors are divisible
-by \(t^{N+a}\) in the top row and by \(t^{N+\lambda}\) in the
-first lower row. Also \(M\geq N+d_i\).
+Use a separate integral output frame on each of these equations,
+with \(U_i=(t^{\nu(U_i)},0)\) up to a unit.
+Eliminate columns by minimum-order pivots strictly below \(2N\),
+subtracting an appropriate multiple of the pivot column from the
+right side. Every coefficient of the remaining right side stays in
+\(t^{2N}R\); the accumulated particular vector is in \(t\).
+Every parallel first row has a pivot: until it is pivoted, its
+scalar column is supported there with order \(<N\).
+Thus the \(\delta\) missed rows are transverse at distinct labels.
+The remaining \(4-m+\delta\) basis columns of the domain vanish on the
+pivot rows and have images in \(t^{2N}\) everywhere. If \(\delta=0\)
+we are done.
 
-Suppose instead that \(\nu(Y)>h\). Write \(E_i\) for the lower
-residual and change \(Y\) to \(Y+t^hL\), with \(L\in\operatorname{Mat}_2(R)\)
-to be chosen. By definition of \(h\) the new error
-\(E_i-t^hLD_i\) is divisible by \(t^{N+\min(\nu(v_i),c_i+s_i)}\).
-If \(\nu(v_i)\leq c_i+s_i\), correct it by changing \(U_i\) alone.
-If \(\nu(v_i)>c_i+s_i\) and \(c_i=N\), replace \(v_i\) by
-\(t^{N+s_i}\) and divide the corrected target private term by that
-scalar to obtain \(U_i'\in t^NR^2\).
-In the other slots, \(U_i/t^{c_i}\) is primitive; fix a primitive
-row \(\ell_i\) whose kernel it spans.
-The linear map \(L\mapsto(\ell_i L D_i)_i\) on four variables
-has at most four outputs. If it admits a primitive kernel vector
-modulo \(t^{M-h}\), take that \(L\). The parallel parts of the
-errors are absorbed by changing \(v_i\) in \(t^{N+s_i}R\).
-The complementary parts remain in \(t^M\).
-The top equations are restored by changing \(b_i\) in \(t^NR\).
-The new \(Y\) has an entry of order \(h\), so the previous
-repair applies. Otherwise the linear map is square and all its
-Smith exponents are below \(M-h\). We can then solve the exact
-equations \(\ell_iLD_i=t^{-h}\ell_iE_i\); the right sides are
-divisible by \(t^{M-h}\).
-The parallel and top-row corrections already produce an exact lift.
-This finishes the positive-rank bounds.
+If a remaining basis vector has a unit \(Y_j\) for \(h_j=0\), apply it
+to the original witness. All errors remain at least \(M\), and \(H\)
+now has order \(J\), so the weak-row repair applies.
+If it has a unit \(x_i\), applying it instead activates at least one
+label with no loss of precision; repair the active labels and restart.
+There are at most four increases in the number of active labels.
+Otherwise the residual space injects into the \(Y_j\) with \(h_j>0\).
+Its dimension \(d=4-m+\delta\) is at most \(2b\). For \(\delta>0\),
+\((m,\delta,b,d)\) is one of
+\[
+ (3,1,1,2),\quad (2,1,2,3),\quad (2,2,2,4),\quad (1,1,2,4).
+\]
+Let \(d_j\) be dual to \(\ell_j\), and let \(\pi_i\) be the primitive
+transverse row at a missed label.
+We seek \(\nu(\pi_i W'd_j)\le h_j\) for at least one weighted
+\(j\) at each missed label. If the old term already has order
+less than \(h_j\), this is automatic. Otherwise its failure on all
+weighted \(j\) is an affine condition on the residues of
+\(\pi_iY_j\). For one missed label it is a proper condition:
+the common kernel has dimension \(b<d\). For two missed labels the
+available space is the whole four-space and each bad affine set has
+codimension two. Their union cannot cover, even over \(\mathbf F_2\).
+Choose successful residues and add their basis combination to the
+particular solution.
 
-\paragraph{What remains.}
-Only visible left rank one can force a deciding precision above \(3N\).
-The question is whether the upper bound can be reduced to \(3N\) in
-that stratum over every field, or whether there is a counterexample
-that survives \emph{all} allowed changes of the full input and output
-blocks. In particular, failure of a repair with a lower input block
-held fixed is not a nonlifting theorem. The companion rank-one
-calculations give additional sufficient conditions, not a
-blanket implication from primitivity of the private columns.
+For a missed transverse error \(r_i\in t^{2N}R\), change \(D_i\)
+by \(d_jr_i/(\pi_iW'd_j)\), which lies in \(t^NR^2\).
+Any parallel error introduced is in \(t^NR\), and is removed by
+a further integral \(x_i\). This changes neither \(W'\) nor any
+other equation. Recompute the top row and undo the frames.
+Taking \(J=N+s\le2N-1\) proves the bound for visible left rank.
+The optional \href{https://github.com/jawest/tor-lifting/blob/main/checks/SparseWeightedDigit.py}{exact polynomial replay}
+checks representative moving-input repairs; it is not a formal proof.
+
+\paragraph{A field-sensitive lower family.}
+Take \(N\ge4\), \(a=N-1\), \(P_0=2a\), and \(J_0=4a\).
+In output coordinates \(e,f,g\), prescribe \(X=[t^ae,0,0]\),
+all \(v_i=0\), and the following remaining factors and targets:
+\[
+\begin{array}{c|c|c|c}
+ i&B_i&u_i&G_i\\ \hline
+ 1&(0,-1,-1)&e+f&0\\
+ 2&(0,1,0)&f&0\\
+ 3&(t^a,0,1)&f+t^a g&z^{P_0}e\\
+ 4&(-t^{P_0},0,-t^a)&e+f&-z^{P_0+a}e+Y(z)g .
+\end{array}
+\]
+Here \(z=t\bmod t^N\). With \(z=t\) the table already realizes
+precision \(\nu(Y)\). We show that \(Y=z^{J_0-1}\) has no lift
+to precision \(J_0\) over any field, and that \(Y=c z^{J_0}\)
+has no lift to \(J_0+1\) if \(c\) is outside the image of
+\(x\mapsto-x(x+1)\). These failures hold even if \(z\) is allowed
+to move within its jet.
+
+For necessity, take arbitrary representatives of proposed lifts
+of every factor to the precision \(L\) under test.
+If the actual first column of \(X\) has lower-to-top ratios \(S,M_0\),
+project by \((x,y,w)\mapsto(y-Sx,w-M_0x)\).
+The ratios are in \(tR\), and this projection annihilates that column.
+Write the projected private vectors as \(q_i(1,d_i)\) with \(q_i\)
+units, \(c_i=q_i v_i\), and \(\delta=\min(\nu M_0,a)\).
+The prescribed jets imply
+\[
+ d_1\in t^\delta R,\qquad d_2\in t^NR,\qquad
+ d_3=t^a+O(t^N),\qquad d_4=-M_0+O(t^{\delta+1}).
+\]
+For the \emph{actual} lower two coordinates \(D_i\) of the inputs,
+\(D_2,D_3\) remain a basis. Their exact relations are
+\[
+ D_1+\ell_2D_2+\ell_3D_3=0,\qquad
+ D_4+h_2D_2+h_3D_3=0,
+\]
+where \(\ell_2,\ell_3=1+O(t^N)\), \(h_2\in t^NR\), and
+\(h_3=t^a+O(t^N)\).
+On the first relation the unprojected top equation forces
+\(\nu(c_1)\ge 2N-1\): the contribution of the first full channel
+agrees with \(\ell_3 z^{P_0}\) modulo \(t^{2N-1}\), and the
+other private top terms lie in \(t^{2N}\).
+Put \(T_3=z^{P_0}\), \(T_4=-z^{P_0+a}\).
+Taking the second projected coordinate minus \(d_2\) times the first
+on this relation gives, modulo \(t^L\),
+\[
+ \ell_3(d_3-d_2)c_3=-\ell_3(M_0-d_2S)T_3-(d_1-d_2)c_1 .
+\]
+Division by the unit times \(t^a\) on the left yields
+\(c_3=-t^aM_0+O(t^{a+\delta+1})\), and the first projected
+coordinate then gives \(\nu(c_2)\ge a+\delta\).
+These estimates only use \(L\ge2a+\delta+1\).
+
+On the second relation use the second projected coordinate
+minus \(d_4\) times the first. If \(Y^*\) denotes the last
+actual \(g\)-entry, this gives
+\[
+ Y^*\equiv (M_0-d_4 S)(T_4+h_3 T_3)
+       +h_3(d_3-d_4)c_3+h_2(d_2-d_4)c_2\pmod {t^L}.
+\]
+Since \(h_3-z^a\in t^{a+1}R\), the first and third terms vanish
+through order \(P_0+2\delta\).
+Substitution in the middle term forces
+\[
+ Y^*\equiv -t^{P_0}M_0(t^a+M_0)
+       \pmod {t^{\min(L,P_0+2\delta+1)}}.
+\]
+If \(\nu M_0<a\), the leading digit is nonzero strictly below
+\(J_0-1\). Otherwise all digits below \(J_0\) vanish and the
+degree \(J_0\) digit is \(-x(x+1)\), \(x=[t^a]M_0\).
+This proves both failures. In particular at \(N=4\) over
+\(\mathbf F_2\), \(Y=z^{12}\) has last precision \(12\);
+the displayed digit is always zero, not one. Over every finite
+field the map misses a value since it sends both \(0\) and \(-1\)
+to zero. The
+\href{https://github.com/jawest/tor-lifting/blob/main/checks/SparseChargeBarrier.py}{exact replay}
+checks signed products and sampled moving relations separately.
+
+\paragraph{Exact precision at length two.}
+Here \(a=1\), \(X=[te,0,0]\) and all \(v_i=0\) in the prescribed jets.
+For a second family use
+\[
+\begin{array}{c|c|c|c}
+ i&B_i&u_i&G_i\\ \hline
+ 0&(0,0,0)&f&z^6g\\
+ 1&(0,1,0)&e&0\\
+ 2&(0,0,1)&e+f&0\\
+ 3&(t,1,1)&0&z^2 e
+\end{array}
+\qquad (z=t\bmod t^2).
+\]
+At \(z=t\) the table lifts to precision six.
+For a putative precision-seven lift, use the actual lower input basis
+\(D_1,D_2\); write \(D_3=\ell D_1+mD_2\) with
+\(\ell,m=1+O(t^2)\), and \(D_0=rD_1+sD_2\) with \(r,s\in t^2R\).
+Write \(P\) for the actual first column of \(X\).
+The first elimination gives
+\[
+ P(b_3-\ell b_1-m b_2)\equiv z^2e-u_3v_3+
+                           \ell u_1v_1+m u_2v_2\pmod {t^7}.
+\]
+The scalar multiplying \(P\) has order one and \(P=te+O(t^2)\).
+The unit \(e,f\) minor of \(u_1,u_2\) forces \(v_1,v_2\in t^3R\);
+the \(g\)-row then gives \(P_g\in t^3R\).
+The second elimination gives
+\[
+ (P/t)\,t(b_0-r b_1-s b_2)+u_0 v_0
+            \equiv z^6g+r u_1v_1+s u_2v_2 \pmod {t^7}.
+\]
+The \(e,f\) minor of \(P/t,u_0\) is a unit, so both coefficients on
+the left lie in \(t^5R\). Their \(g\)-contributions vanish modulo
+\(t^7\) since \((P/t)_g,(u_0)_g\in t^2R\); the two right-hand private
+terms also vanish there in that row. This contradicts the leading
+digit of \(z^6\). Thus \(H_k(2)=7\) over every field. The
+\href{https://github.com/jawest/tor-lifting/blob/main/checks/SparseSix.py}{length-two replay}
+also gives an integer polynomial certificate in the original tail variables.
+
+\subsection{A precision-ten result in one length-three chart}\label{sec:sparse-precision-ten}
+Here \(N=3\). Work with a precision-ten witness of the form
+\[
+ G_{\mathrm{top},i}=t^2b_i+P D_i+p_i v_i+O(t^{10}),\qquad
+ G_{\mathrm{low},i}=K D_i+U_i v_i+O(t^{10}),
+\]
+where \(b_i,P\) are in \(t^3\), \(K\) is in \(t^5\), and \(D_i,U_i\)
+are lower two-vectors. Assume \(S=(D_1,D_2)\) has Smith orders \((0,r)\)
+with \(r\le2\), and put \(d_i=S^{-1}D_i\), with \(d_3,d_4\in tR^2\).
+All \(U_i\) are visible and their primitive directions have the same
+residue line. After a common change of lower output coordinates and
+inverse unit scalings of the private factors write
+\(U_i=t^{c_i}(1,f_i)^\top\), \(0\le c_i\le2\), \(f_i\in tR\), and \(f_4=0\).
+The two-row projection matrix is
+\[
+ A_{sj}=(f_j-f_s)(d_s)_j,\qquad s=3,4,\quad j=1,2.
+\]
+Its Smith orders describe the projected congruences in lattice
+coordinates, not the physical input matrix \(S\).
+
+\begin{theorem}[Mixed depths with positive deeper content]
+In this chart suppose \(\nu(d_3)=1,\ \nu(d_4)=2,\ c_4\ge1\), and both
+Smith orders of \(A\) are at least four (including infinity).
+Then precision ten suffices over every field, preserving all physical
+factor jets and the entire fixed target. In particular the result
+includes the shared-singleton residue case over \(\mathbf F_2\).
+\end{theorem}
+
+\begin{proof}
+Absorb the basis errors into \(KS\) and the other horizontal errors
+into the private scalars. Their orders allow recomputation of \(b_i\)
+by division by \(t^2\). Let the remaining vertical misses be
+\(E_3,E_4\in t^{10}\), with \(E_1=E_2=0\).
+When lattice rows \(x,y\) are added to \(KS\), use
+\(\Delta_i=-x d_i/t^{c_i}\) as scalar changes.
+The new misses are \(E_i-(y-f_i x)d_i\).
+At a basis label allow scalar cost four if that row of \(S^{-1}\)
+has pole at most one: set \(J_i=-p_i\Delta_i\) for those charges
+and zero otherwise, and add \(J S^{-1}\) to \(P\).
+This costs at least three physically and spills in \(t^5\) on
+labels 3 and 4. All other scalar costs are at least five.
+A miss of order \(\ge3+\nu(v_i+\Delta_i)\) is removed by changing
+the last private coordinate at cost at least three.
+
+First handle a basis index \(j\) of pole two with \(c_j\ge1\).
+Take \(x\) supported at \(j\), with \(x_j=0\) or \(t^{5+c_j}\)
+chosen to give \(\nu(v'_j)\le5\). Start with \(y_i=f_i x_i\),
+and allow an additional \(\eta\in t^8\) in \(y_j\); the basis
+scalar pays this miss. For either divisible label the physical
+projected row is
+\[
+ (Y+y-f_s(X_1+x))S^{-1},\qquad (X_1;Y)=KS .
+\]
+At \(\eta=0,t^9\), misses remain in \(t^{10}\), and each row has
+order \(\le7\) in at least one trial, since the difference has
+order seven. If no trial succeeds for both, the rows at zero
+both have order \(\ge7\). Take \(\eta=t^8\): both rows now have
+order six and both misses lie in \(t^9\). In either case move
+each physical \(D_s\) in \(t^3\) to solve its own miss.
+The horizontal physical row has order at least four, so the extra
+scalar change from this move costs at least five. This also checks
+the top row as above.
+
+Otherwise put \(x=t^6\theta\), \(y_j=f_j x_j\), with \(\theta\) a
+constant row. Let \(a_3,a_4\) be the nonzero residue vectors of
+\(d_3/t,d_4/t^2\). Choose \(j\) in the support of \(a_3\).
+The two requirements \(\nu(v'_j)\le6\), \(\nu(v'_4)\le7\)
+exclude at most one affine line each, with normals \(e_j,a_4\).
+If the normals are independent, or the field has more than two
+elements, the exceptions do not cover. Add
+\(\eta=(E_3-(Ax^\top)_3)/(d_3)_j\) to \(y_j\);
+it lies in \(t^9\) and is paid at \(j\). The spill on label 4 is
+in \(t^{11}\), so its scalar pays the last miss.
+Over \(\mathbf F_2\), a choice of independent normals is available
+unless both residue supports are the same singleton.
+
+In the remaining binary case use just the shared coordinate of
+\(x,y\), relabelled as index 1. Choose \(x_0=0\) or \(t^6\)
+on it to give \(\nu(v'_4)\le8-c_4\).
+If \(c_1\ge1\), compare \(x_0\) and \(x_0+t^7\), retaining that
+bound and making \(\nu(v'_1)\le7-c_1\le6\).
+The correction to \(y_1\) used above still has order at least nine.
+If \(c_1=0<c_3\), the same two trials make
+\(\nu(v'_3)\le8-c_3\le7\), so no correction to \(y_1\) is needed.
+If \(c_1=c_3=0\), either of these payments works at \(x_0\) whenever
+its scalar bound holds. If neither holds and
+\(\nu(v'_4)<8-c_4\), compare \(x=0,t^6\) to activate label 1
+without losing the fourth bound. Otherwise add \(t^5\) to \(x_0\).
+The scalar orders at \(1,3,4\) are then \(5,6,7-c_4\),
+and the two divisible misses are in \(t^9\).
+Both are paid directly. This proves the asserted case, with
+\(G\) unchanged throughout.
+\end{proof}
+
+\paragraph{The adjacent projection-order case.}
+In the same coincident-line chart, projection Smith orders
+\((3,\lambda)\) with \(\lambda\ge4\) are covered for all visible
+contents, without fixing the depths \((\nu d_3,\nu d_4)\).
+The reduction uses an order-three entry to remove the third
+projection miss with a shift of order at least seven, then uses
+the free line in the kernel of that projected row. At pole two,
+a coordinate with both inputs divisible supplies a vertical
+correction with legal physical cost; at poles zero and one, the
+remaining mixed-content cases use either scalar payment or a
+vertical pivot for moving the fourth input. This is a record of
+the case-proof result, not a claim that all the valuation branches
+are reproduced in this paper. Neither result implies that ten
+suffices for length three globally; the cases of invisible private
+vectors and other content and projection charts are not addressed
+here. These calculations are mathematical proofs with separate
+exact checks, not Lean theorems.
 
 \begin{thebibliography}{99}
 \bibitem{rond} G. Rond, \href{https://arxiv.org/abs/1301.2418}{\emph{Bornes effectives des fonctions
