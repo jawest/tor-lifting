@@ -1042,6 +1042,24 @@ def run_controls():
         verify_lift([X0, B0, P0, w0], [X_lift, B_lift, P_lift, w_lift], G0, M)
         stats[f"controlB_F{q0}_exact_lift"] += 1
 
+    # --- Control B2: Coincident-line f_2 != f_3 compatibility obstruction in mixed (2,1,2,3) at N = 4 over F_2 ---
+    # Pure (P, H, v_2, v_3) de-tightening is blocked by the two homogeneous compatibility equations,
+    # YET moving Q_2 = t^4 lifts identically to an exact polynomial arc!
+    set_params(2, 4)
+    X0 = [(t(a), O, O), o, o]
+    B0 = [o, (O, I, I), (O, I, O), (O, O, t(1))]
+    P0 = [(I, I, O), (O, I, O), (I, I, O), (I, I, t(1))]
+    w0 = [O, O, t(2 * N - 1), t(2 * N - 1)]
+    E0 = [(O, O, t(M)), o, o, o]
+    G0 = [va(y, er) for y, er in zip(mulprod(X0, B0, P0, w0), E0)]
+    assert solve_4n2(X0, B0, P0, w0, G0) is None, "Control B2 must fail Coupled Move I!"
+    X_lift = [(t(a), O, t(4)), o, (O, t(9), O)]
+    B_lift = [(t(10), O, t(4)), B0[1], B0[2], (t(7), O, t(1))]
+    P_lift = list(P0)
+    w_lift = [t(13), t(9), t(7), t(7) + t(10)]
+    verify_lift([X0, B0, P0, w0], [X_lift, B_lift, P_lift, w_lift], G0, M)
+    stats["controlB2_F2_Q2_exact_lift"] += 1
+
     # --- Control C: Sharp N = 2 witness lands in Theorem 2's excluded boundary, while N = 4 lifts via Q-move! ---
     set_params(2, 2)
     X2 = [(t(1), O, O), o, o]
@@ -1077,10 +1095,470 @@ def run_controls():
     print("Controls A, B, C ALL PASSED!")
 
 
+def solve_mixed_2123_offdiag(X, B, P, w, G, r_order):
+    """Exact constructive implementation of Theorem 3 in the normalized missing mixed (2,1,2,3) chart:
+      - X = diag(t^(N-1), H), H_{1*} in t^(2N-1), H_{2*} in t^(3N-1),
+      - E_1 = E_2 = E_3 = 0, E_0 = (0, 0, e_0) with e_0 in t^(4N-2),
+      - D_2 = (1, 0), D_3 = (alpha, t^r u) with 1 <= r <= N-1, u unit,
+      - D_1 = (D_{1,1}, D_{1,2}) with v(D_{1,2}) < min(N+r, r + v(D_{1,1})),
+      - D_0 = lam * D_1 + (mu, 0) with lam integral, mu in t^N,
+      - U_0 = (t^{c_0}, 0), U_1 = t^{c_1} (1, f_1) (f_1 in t R), v(v_0) >= 3N-1, v(v_1) >= 2N,
+      - v(v_2) == 2N-1, v(v_3) <= 2N-1.
+    Returns exact lift [X', B', P', w'] preserving all factors mod t^N and G identically.
+    """
+    orig = [X, B, P, w]
+    E = rad(X, B, P, w, G)
+    assert E[1] == (O, O, O) and E[2] == (O, O, O) and E[3] == (O, O, O)
+    assert E[0][0] == O and E[0][1] == O and E[0][2].v() >= M
+    e0 = E[0][2]
+    if not e0.n:
+        return orig
+
+    H11, H21 = X[1][1], X[1][2]
+    H12, H22 = X[2][1], X[2][2]
+    assert H11.v() >= 2 * N - 1 and H12.v() >= 2 * N - 1
+    assert H21.v() >= 3 * N - 1 and H22.v() >= 3 * N - 1
+
+    b0, D01, D02 = B[0]
+    b1, D11, D12 = B[1]
+    b2, D21, D22 = B[2]
+    b3, alpha, D32 = B[3]
+    assert D21 == I and D22 == O and D32.v() == r_order and 1 <= r_order <= N - 1
+    assert D12.v() < min(N + r_order, r_order + D11.v())
+    lam = D02 / D12
+    mu = D01 - lam * D11
+    assert lam.v() >= 0 and mu.v() >= N
+
+    p0, U01, U02 = P[0]
+    p1, U11, U12 = P[1]
+    p2, U21, U22 = P[2]
+    p3, U31, U32 = P[3]
+    assert U02 == O and U01.v() < N and U11.v() < N and U12.v() > U11.v()
+    assert w[2].v() == 2 * N - 1 and w[3].v() <= 2 * N - 1
+
+    b1_t = b1 - b2 * D11
+    b3_t = b3 - b2 * alpha
+    beta0 = b0 - lam * b1 - b2 * mu
+    gamma3 = b3_t - b1_t * D32 / D12
+
+    def finish_after_detight(Xn, Bn, Pn, wn):
+        """After top-row de-tightening (X[0][0] = t^(N-1) + dX00, X[1][0] = P1, X[2][0] = P2,
+        and lower rows unchanged with E_1=E_2=E_3=0, E_0=(0,0,e0), and both labels 2,3 slack
+        along l_1: v(w'_2) <= 2N-2 and (v(alpha) >= 1 or v(w'_3) <= 2N-2)),
+        apply F_ker at scale t^(2N-2) and close gap 0 cleanly."""
+        # Build explicit F_ker generator z with Y_1 = (0, 1) (transverse to U_0 = (t^{c_0}, 0)!):
+        # We need V(z) D_1 + U_1 x_1 = 0 on BOTH rows of Label 1!
+        # Take Y_1 = (0, 1), choose Y_2 = (0, y22) so Label 1 transverse row vanishes:
+        #   pi_1(t^N D11 (0, 1) + t^(N-r) D12 (0, y22)) = 0  ==>  t^(N-r) D12 y22 = -t^N D11
+        #   ==> y22 = -t^r D11 / D12 (order r + v(D11) - v(D12) >= 1, so Y_2 in t R^2!).
+        # Wait: Label 1 parallel row is U_11 x_1 + (0,0) = 0? Let's check exact coordinates!
+        # U_1 = (U11, U12) with v(U11) < v(U12), so pi_1 = (-U12/U11, 1).
+        # V(z) D_1 = (0, t^N D11 + t^(N-r) D12 y22) = (0, 0) IDENTICALLY when y22 = -t^r D11 / D12!!
+        # Therefore x_1 = 0 IDENTICALLY, and V(z) D_1 = (0, 0) IDENTICALLY!
+        # And on Label 0: V(z) D_0 = (0, t^N D01 + t^(N-r) D02 y22) = (0, t^N (D01 - lam D11)) = (0, t^N mu) in t^(2N) R!
+        y22 = -t(r_order) * D11 / D12
+        assert y22.v() >= 1
+        # Scale by t^(2N-2): dH = [[0, 0], [t^(3N-2), t^(3N-2-r) * y22]]
+        # Note: t^(3N-2-r) * y22 = -t^(3N-2) D11 / D12 has order (3N-2) + v(D11) - v(D12) >= (3N-2) - (r-1) >= 2N >= N!
+        dH21 = t(3 * N - 2)
+        dH22 = t(3 * N - 2 - r_order) * y22
+        assert dH21.v() >= N and dH22.v() >= N
+        # Apply dH to Xn (row 2 of cols 1,2):
+        Xn2 = [
+            Xn[0],
+            (Xn[1][0], Xn[1][1], Xn[1][2] + dH21),
+            (Xn[2][0], Xn[2][1], Xn[2][2] + dH22),
+        ]
+        # Check new H21' has order 3N-2 (since H21 in t^(3N-1))!
+        H21p = Xn2[1][2]
+        assert H21p.v() == 3 * N - 2
+        # Active labels 2 and 3 absorb dH * D_k into U_{k,2}:
+        # Label 2: dH * D_2 = (0, dH21) = (0, t^(3N-2)), divided by wn[2] (order <= 2N-2) -> in t^N!
+        # Label 3: dH * D_3 = (0, t^(3N-2) * (alpha - D11 * D32 / D12)), order >= 3N-1 if v(alpha)>=1, else 3N-2 (and v(wn[3])<=2N-2)!
+        Pn2 = list(Pn)
+        for k in (2, 3):
+            Dk1, Dk2 = Bn[k][1], Bn[k][2]
+            sp2 = dH21 * Dk1 + dH22 * Dk2
+            du2 = -sp2 / wn[k]
+            assert du2.v() >= N
+            Pn2[k] = (Pn[k][0], Pn[k][1], Pn[k][2] + du2)
+        # Label 1: dH21 * D11 + dH22 * D12 == 0 identically!
+        assert dH21 * D11 + dH22 * D12 == O
+        # Label 0: residual in row 2 is e0 - (dH21 * D01 + dH22 * D02) = e0 - t^(3N-2) * mu (order >= 4N-2)!
+        res0_2 = e0 - (dH21 * D01 + dH22 * D02)
+        assert res0_2.v() >= 4 * N - 2
+        step = res0_2 / H21p  # order >= (4N-2) - (3N-2) = N!
+        assert step.v() >= N
+        # Move D_{0,1} by step -> row 1 spill H11 * step absorbed by dv0 = -H11 * step / U01 (order >= 2N)!
+        dv0 = -H11 * step / U01
+        assert dv0.v() >= 2 * N
+        wn2 = list(wn)
+        wn2[0] = wn[0] + dv0
+        Bn2 = list(Bn)
+        Bn2[0] = (Bn[0][0], Bn[0][1] + step, Bn[0][2])
+        # Recompute b_i on all 4 labels via Xn2[0][0] (order N-1):
+        En_top = rad(Xn2, Bn2, Pn2, wn2, G)
+        for i in range(4):
+            assert En_top[i][1] == O and En_top[i][2] == O
+            db_i = En_top[i][0] / Xn2[0][0]
+            assert db_i.v() >= N
+            Bn2[i] = (Bn2[i][0] + db_i, Bn2[i][1], Bn2[i][2])
+        return [Xn2, Bn2, Pn2, wn2]
+
+    # --- Part (A): Pure Row-2 Q_2-move (works for ALL U_2, even coincident, ALL alpha, ALL p_i!) ---
+    if beta0.n:
+        q2_v = e0.v() - beta0.v()
+        h22_v = q2_v + b1_t.v() - D12.v()
+        l3_v = q2_v + gamma3.v()
+        if q2_v >= N and h22_v >= N and l3_v >= N + w[3].v():
+            Q2 = e0 / beta0
+            dH21 = -Q2 * b2
+            dH22 = -Q2 * b1_t / D12
+            Xn = [
+                (X[0][0], X[0][1], X[0][2] + Q2),
+                (X[1][0], X[1][1], X[1][2] + dH21),
+                (X[2][0], X[2][1], X[2][2] + dH22),
+            ]
+            Pn = list(P)
+            Pn[3] = (p3, U31, U32 - Q2 * gamma3 / w[3])
+            stats["thm3_partA_pure_Q2"] += 1
+            return [Xn, B, Pn, w]
+
+    # Remaining parts assume tight active label 2 has invisible U_2 and unit p_2!
+    if v((U21, U22)) < N or p2.v() != 0:
+        return None
+
+    rho1, rho2 = I, -D11 / D12
+    assert rho2.v() >= -(r_order - 1) >= -(N - 2)
+
+    # --- Part (B): v(alpha) >= 1 -> top-row P-de-tightening (all fields incl. F_2, all N >= 2!) ---
+    if alpha.v() >= 1:
+        P1 = -p2 * t(2 * N - 2) * rho1
+        P2 = -p2 * t(2 * N - 2) * rho2
+        assert P1.v() >= N and P2.v() >= N
+        v2n = w[2] + t(2 * N - 2)
+        assert v2n.v() == 2 * N - 2
+        Xn = [X[0], (P1, H11, H21), (P2, H12, H22)]
+        Pn = list(P)
+        Pn[2] = (p2, U21 * w[2] / v2n, U22 * w[2] / v2n)
+        wn = list(w)
+        wn[2] = v2n
+        # Absorb top-row spills on labels 0 and 3 into b_0, b_3 (already O(t^(2N-1))!):
+        Bn = list(B)
+        En = rad(Xn, Bn, Pn, wn, G)
+        for i in (0, 1, 2, 3):
+            db_i = En[i][0] / Xn[0][0]
+            assert db_i.v() >= N
+            Bn[i] = (Bn[i][0] + db_i, Bn[i][1], Bn[i][2])
+        stats["thm3_partB_alpha_ge_1"] += 1
+        return finish_after_detight(Xn, Bn, Pn, wn)
+
+    # Now v(alpha) == 0 (unit alpha).
+    # --- Part (C): Label 3 ALSO has invisible U_3 and unit p_3 ---
+    if v((U31, U32)) >= N and p3.v() == 0:
+        rho_D3 = alpha * rho1 + D32 * rho2
+        assert rho_D3.v() == 0
+        # Choose shift order L = 2N-2 (or 2N-3 over F_2 when v(w[3]) == 2N-2 and v(D12)-v(D11) <= N-3):
+        picked = None
+        for L_sh in (2 * N - 2, 2 * N - 3):
+            if L_sh + D11.v() - D12.v() < N or L_sh < N or L_sh + N < 2 * N - 1:
+                continue
+            for c_xi in range(1, q):
+                xi = t(L_sh, c_xi)
+                v2n = w[2] + xi
+                P1 = -p2 * xi * rho1
+                P2 = -p2 * xi * rho2
+                PD3 = P1 * alpha + P2 * D32
+                v3n = w[3] - PD3 / p3
+                if v2n.v() <= 2 * N - 2 and v3n.v() <= 2 * N - 2:
+                    if (U31 * w[3] / v3n - U31).v() >= N and (U32 * w[3] / v3n - U32).v() >= N:
+                        picked = (L_sh, P1, P2, v2n, v3n)
+                        break
+            if picked is not None:
+                break
+        if picked is not None:
+            L_sh, P1, P2, v2n, v3n = picked
+            Xn = [X[0], (P1, H11, H21), (P2, H12, H22)]
+            Pn = list(P)
+            Pn[2] = (p2, U21 * w[2] / v2n, U22 * w[2] / v2n)
+            Pn[3] = (p3, U31 * w[3] / v3n, U32 * w[3] / v3n)
+            wn = list(w)
+            wn[2], wn[3] = v2n, v3n
+            Bn = list(B)
+            En = rad(Xn, Bn, Pn, wn, G)
+            for i in range(4):
+                db_i = En[i][0] / Xn[0][0]
+                assert db_i.v() >= N
+                Bn[i] = (Bn[i][0] + db_i, Bn[i][1], Bn[i][2])
+            stats[f"thm3_partC_L={L_sh}"] += 1
+            return finish_after_detight(Xn, Bn, Pn, wn)
+
+    # --- Step 0 for Parts (D) & (E): if u_3 is completely invisible (in t^N R^3), lower v(w[3]) to <= N! ---
+    Pn0 = list(P)
+    wn0 = list(w)
+    u3_invis = (p3.v() >= N and U31.v() >= N and U32.v() >= N)
+    if u3_invis and wn0[3].v() > N:
+        v3_low = wn0[3] + t(N)
+        assert v3_low.v() == N
+        Pn0[3] = (p3 * wn0[3] / v3_low, U31 * wn0[3] / v3_low, U32 * wn0[3] / v3_low)
+        wn0[3] = v3_low
+        # Re-check Part (A) with lowered v(wn0[3]) <= N!
+        if beta0.n:
+            q2_v = e0.v() - beta0.v()
+            h22_v = q2_v + b1_t.v() - D12.v()
+            l3_v = q2_v + gamma3.v()
+            if q2_v >= N and h22_v >= N and l3_v >= N + wn0[3].v():
+                Q2 = e0 / beta0
+                dH21 = -Q2 * b2
+                dH22 = -Q2 * b1_t / D12
+                Xn = [
+                    (X[0][0], X[0][1], X[0][2] + Q2),
+                    (X[1][0], X[1][1], X[1][2] + dH21),
+                    (X[2][0], X[2][1], X[2][2] + dH22),
+                ]
+                Pn0[3] = (Pn0[3][0], Pn0[3][1], Pn0[3][2] - Q2 * gamma3 / wn0[3])
+                stats["thm3_partA_after_step0"] += 1
+                return [Xn, B, Pn0, wn0]
+
+    # --- Part (D): Coupled (Delta X_{1,1}, P)-de-tightening when v(w[3]) <= 2N-2 and v(gamma3) <= N-2 ---
+    if wn0[3].v() <= 2 * N - 2 and gamma3.n:
+        rho_D3 = alpha * rho1 + D32 * rho2
+        dX11 = p2 * t(2 * N - 2) * rho_D3 / gamma3
+        P1 = -p2 * t(2 * N - 2) - b2 * dX11
+        P2 = (p2 * t(2 * N - 2) * D11 - dX11 * b1_t) / D12
+        top0_spill = dX11 * beta0 - p2 * t(2 * N - 2) * mu
+        if dX11.v() >= N and P1.v() >= N and P2.v() >= N and top0_spill.v() >= 2 * N - 1:
+            v2n = wn0[2] + t(2 * N - 2)
+            assert v2n.v() == 2 * N - 2
+            Xn = [(X[0][0] + dX11, O, O), (P1, H11, H21), (P2, H12, H22)]
+            Pn0[2] = (p2, U21 * wn0[2] / v2n, U22 * wn0[2] / v2n)
+            wn0[2] = v2n
+            Bn = list(B)
+            En = rad(Xn, Bn, Pn0, wn0, G)
+            assert En[1][0] == O and En[2][0] == O and En[3][0] == O
+            db0 = En[0][0] / Xn[0][0]
+            assert db0.v() >= N
+            Bn[0] = (Bn[0][0] + db0, Bn[0][1], Bn[0][2])
+            stats["thm3_partD_cramer_detight"] += 1
+            return finish_after_detight(Xn, Bn, Pn0, wn0)
+
+    # --- Part (E): Generalized Control-C 4-corner (P, Q_2, db_0, db_3, dD_{0,1}, dv_0, dv_2, dv_3) for N >= 4 ---
+    if N >= 4 and u3_invis and gamma3.v() >= N - 1 and D12.v() <= b1_t.v() + N - 3:
+        h_val = p0 * H11 / U01
+        assert h_val.v() >= N
+        # Four corners (use_P in {False, True}, use_D01 in {False, True}):
+        # Guaranteed min valuation <= 2N + 1 by A_{1,1} - A_{1,0} - A_{0,1} + A_{0,0} = p_2 * t^(2N+1)!
+        best = None
+        for use_P in (False, True):
+            for use_D01 in (False, True):
+                dD01 = t(N) if use_D01 else O
+                if use_P:
+                    P1 = -p2 * t(2 * N) * rho1
+                    P2 = -p2 * t(2 * N) * rho2
+                    db0 = (p2 * t(2 * N) * (mu + dD01) + h_val * dD01) / t(N - 1)
+                else:
+                    P1, P2 = O, O
+                    db0 = (h_val * dD01) / t(N - 1)
+                beta0_p = beta0 + db0 - b2 * dD01
+                if beta0_p.v() <= 2 * N + 1:
+                    best = (use_P, use_D01, P1, P2, dD01, db0, beta0_p)
+                    break
+            if best is not None:
+                break
+        assert best is not None, "Four-corner identity guarantees v(beta0') <= 2N + 1!"
+        use_P, use_D01, P1, P2, dD01, db0, beta0_p = best
+        assert db0.v() >= N and P1.v() >= N and P2.v() >= N
+        dv0 = -H11 * dD01 / U01
+        assert dv0.v() >= 2 * N
+        # Apply P, dv2, db3, dD01, db0, dv0:
+        Bn = list(B)
+        Pn = list(Pn0)
+        wn = list(wn0)
+        if use_P:
+            v2n = wn[2] + t(2 * N)
+            assert v2n.v() == 2 * N - 1
+            Pn[2] = (p2, U21 * wn[2] / v2n, U22 * wn[2] / v2n)
+            wn[2] = v2n
+            PD3 = P1 * alpha + P2 * D32
+            db3 = -PD3 / t(N - 1)
+            assert db3.v() == N + 1
+            Bn[3] = (Bn[3][0] + db3, Bn[3][1], Bn[3][2])
+        else:
+            db3 = O
+        Bn[0] = (Bn[0][0] + db0, Bn[0][1] + dD01, Bn[0][2])
+        wn[0] = wn[0] + dv0
+        # Now apply Row-2 Q_2-move!
+        e0_p = e0 - H21 * dD01
+        assert e0_p.v() >= 4 * N - 2
+        Q2 = e0_p / beta0_p
+        dH21 = -Q2 * b2
+        dH22 = -Q2 * b1_t / D12
+        assert Q2.v() >= 2 * N - 3 >= N
+        assert dH21.v() >= N and dH22.v() >= N
+        Xn = [
+            (X[0][0], O, Q2),
+            (P1, H11, H21 + dH21),
+            (P2, H12, H22 + dH22),
+        ]
+        # Label 3 row-2 spill = Q2 * (gamma3 + db3), order >= (2N-3) + (N-1) = 3N-4 >= 2N (since N >= 4)!
+        sp3 = Q2 * (gamma3 + db3)
+        du32 = -sp3 / wn[3]
+        assert du32.v() >= N
+        Pn[3] = (Pn[3][0], Pn[3][1], Pn[3][2] + du32)
+        stats[f"thm3_partE_4corner_P={int(use_P)}_D={int(use_D01)}"] += 1
+        return [Xn, Bn, Pn, wn]
+
+    return None
+
+
+def run_theorem3_tests():
+    """Verify Theorem 3 (off-diagonal mixed (2,1,2,3) 4N-2 repairs) across F_2, F_3, F_4, F_5 for N = 4, 5,
+    with arbitrary series, adversarial binary cancellations, and randomized stress tests."""
+    o = (O, O, O)
+    rng = random.Random(2026122902)
+
+    for q0 in (2, 3, 4, 5):
+        for N0 in (4, 5):
+            set_params(q0, N0)
+
+            def rp(k):
+                return t(k, rng.randrange(q)) + t(k + 1, rng.randrange(q))
+
+            # 1. Part (A): Pure Row-2 Q_2-move EVEN WITH COINCIDENT U_2 and unit b_0!
+            X0 = [(t(a), O, O), (O, t(2 * N - 1), t(3 * N - 1)), (O, t(2 * N), t(3 * N))]
+            B0 = [(I + t(1), t(1) + t(N), I), (t(1), t(1), I), (I, I, O), (t(2), I, t(1))]
+            P0 = [(I, I, O), (O, I, t(1)), (I, I, O), (I, I, t(1))]
+            w0 = [t(3 * N), t(2 * N), t(2 * N - 1), t(2 * N - 1)]
+            E0 = [(O, O, t(M)), o, o, o]
+            G0 = [va(y, er) for y, er in zip(mulprod(X0, B0, P0, w0), E0)]
+            out = solve_mixed_2123_offdiag(X0, B0, P0, w0, G0, 1)
+            assert out is not None
+            verify_lift([X0, B0, P0, w0], out, G0, M)
+
+            # 2. Part (B): v(alpha) >= 1, invisible U_2, unit p_2, arbitrary b_i, arbitrary coincident U_3, p_3 = 0!
+            for r0 in (1, N - 1):
+                X0 = [(t(a), O, O), (O, t(2 * N - 1), t(3 * N - 1)), (O, t(2 * N - 1), t(3 * N - 1))]
+                D11, D12 = I, t(r0 - 1)  # tightest possible pole v(D12) - v(D11) = r0 - 1!
+                lam0, mu0 = I + t(1), t(N)
+                B0 = [
+                    (t(2 * N), lam0 * D11 + mu0, lam0 * D12),
+                    (I, D11, D12),
+                    (I + t(1), I, O),
+                    (I, t(1), t(r0)),
+                ]
+                P0 = [(I, t(N - 1), O), (O, I, t(1)), (I, t(N), t(N)), (O, I, t(1))]
+                w0 = [t(3 * N - 1), t(2 * N), t(2 * N - 1), t(2 * N - 1)]
+                E0 = [(O, O, t(M)), o, o, o]
+                G0 = [va(y, er) for y, er in zip(mulprod(X0, B0, P0, w0), E0)]
+                out = solve_mixed_2123_offdiag(X0, B0, P0, w0, G0, r0)
+                assert out is not None
+                verify_lift([X0, B0, P0, w0], out, G0, M)
+
+            # 3. Part (C): v(alpha) == 0, invisible U_2, U_3, unit p_2, p_3, INCLUDING binary cancellation v(w_3) == 2N-2!
+            for r0 in (1, N - 2):
+                X0 = [(t(a), O, O), (O, t(2 * N - 1), t(3 * N - 1)), (O, t(2 * N), t(3 * N))]
+                D11, D12 = I, t(r0 - 1)
+                B0 = [(O, t(N), O), (O, D11, D12), (O, I, O), (O, I, t(r0))]
+                P0 = [(I, I, O), (O, I, t(1)), (I, t(N), O), (I, O, t(N))]
+                w0 = [O, O, t(2 * N - 1), t(2 * N - 2)]  # forces L = 2N - 3 over F_2!
+                E0 = [(O, O, t(M)), o, o, o]
+                G0 = [va(y, er) for y, er in zip(mulprod(X0, B0, P0, w0), E0)]
+                out = solve_mixed_2123_offdiag(X0, B0, P0, w0, G0, r0)
+                assert out is not None
+                verify_lift([X0, B0, P0, w0], out, G0, M)
+
+            # 4. Part (D): v(alpha) == 0, invisible U_2, unit p_2, arbitrary p_3 = 0, visible U_3, v(gamma3) <= N-2!
+            X0 = [(t(a), O, O), (O, t(2 * N - 1), t(3 * N - 1)), (O, t(2 * N), t(3 * N))]
+            B0 = [(t(2 * N), t(N), O), (t(1), t(1), I), (t(1), I, O), (t(N - 2), I, t(1))]
+            P0 = [(I, I, O), (O, I, t(1)), (I, t(N), O), (O, I, t(1))]
+            w0 = [O, O, t(2 * N - 1), t(2 * N - 2)]
+            E0 = [(O, O, t(M)), o, o, o]
+            G0 = [va(y, er) for y, er in zip(mulprod(X0, B0, P0, w0), E0)]
+            out = solve_mixed_2123_offdiag(X0, B0, P0, w0, G0, 1)
+            assert out is not None
+            verify_lift([X0, B0, P0, w0], out, G0, M)
+
+            # 5. Part (E): Generalized Control-C 4-corner adversarial cancellation cases!
+            # adv=0: P=0, D=1 wins; adv=1: P=1, D=0 wins (h == b_2 t^(N-1));
+            # adv=2: P=0, D=1 wins with mu = -t^N; adv=3: P=1, D=1 ONLY corner (beta0 = 0, h == b_2 t^(N-1), mu = 0)!
+            for adv in range(4):
+                r0 = 1 if adv < 2 else N - 1
+                D11, D12 = t(1), I  # v(D12) = 0 <= v(b1_t) for ALL b1, b2!
+                b2_adv = t(N) if adv in (1, 3) else I
+                H11_adv = b2_adv * t(N - 1) if adv in (1, 3) else t(2 * N - 1)  # forces h == b_2 t^(N-1)!
+                if adv == 2:
+                    mu_adv = -t(N)  # forces 1 + mu/t^N == 0 mod t!
+                elif adv == 3:
+                    mu_adv = O      # forces A_{0,0}=A_{0,1}=A_{1,0}=0, so ONLY A_{1,1}=p_2 t^(2N+1) survives!
+                else:
+                    mu_adv = t(N)
+                lam_adv = I if adv % 2 else O
+                b1_adv = t(2) if adv % 2 else O
+                b0_adv = lam_adv * b1_adv + b2_adv * mu_adv
+                b1_t_adv = b1_adv - b2_adv * D11
+                b3_adv = b2_adv + b1_t_adv * t(r0) + t(N - 1)  # gamma3 == t^(N-1)!
+                X0 = [(t(a), O, O), (O, H11_adv, t(3 * N - 1)), (O, t(2 * N), t(3 * N))]
+                B0 = [(b0_adv, lam_adv * D11 + mu_adv, lam_adv * D12), (b1_adv, D11, D12), (b2_adv, I, O), (b3_adv, I, t(r0))]
+                P0 = [(I, I, O), (O, I, t(1)), (I, t(N), t(N)), (t(N), t(N), t(N))]
+                w0 = [O, O, t(2 * N - 1), t(2 * N - 1)]  # tests Step 0 lowering w_3 from 2N-1 to N too!
+                E0 = [(O, O, t(M)), o, o, o]
+                G0 = [va(y, er) for y, er in zip(mulprod(X0, B0, P0, w0), E0)]
+                out = solve_mixed_2123_offdiag(X0, B0, P0, w0, G0, r0)
+                assert out is not None
+                verify_lift([X0, B0, P0, w0], out, G0, M)
+
+            # 6. Randomized arbitrary-series stress test for Theorem 3(iii) (D12 unit, invisible U_2, unit p_2, invisible u_3)!
+            for trial in range(25):
+                r0 = rng.randrange(1, N)
+                D11 = rp(rng.choice([0, 1, 2]))
+                D12 = I + rp(1)
+                lam0 = rp(rng.choice([0, 1, 2]))
+                mu0 = rp(N)
+                alpha0 = I + rp(1) if rng.randrange(2) else rp(1)
+                u_r = I + rp(1)
+                b1_r = rp(rng.choice([0, 1, N - 1, N]))
+                b2_r = rp(rng.choice([0, 1, N - 1, N]))
+                b3_r = rp(rng.choice([0, 1, N - 1, N]))
+                b0_r = rp(rng.choice([0, 1, N - 1, 2 * N + 2]))
+                X0 = [
+                    (t(a), O, O),
+                    (O, rp(2 * N - 1), rp(3 * N - 1)),
+                    (O, rp(2 * N - 1), rp(3 * N - 1)),
+                ]
+                B0 = [
+                    (b0_r, lam0 * D11 + mu0, lam0 * D12),
+                    (b1_r, D11, D12),
+                    (b2_r, I, O),
+                    (b3_r, alpha0, t(r0) * u_r),
+                ]
+                c0 = rng.randrange(0, N)
+                c1 = rng.randrange(0, N)
+                P0 = [
+                    (rp(rng.choice([0, 1, N])), t(c0), O),
+                    (rp(rng.choice([0, 1, N])), t(c1), t(c1 + 1) * (I + rp(1))),
+                    (I + rp(1), rp(N), rp(N)),
+                    (rp(N), rp(N), rp(N)),
+                ]
+                w0 = [
+                    rp(3 * N - 1),
+                    rp(2 * N),
+                    t(2 * N - 1) + rp(2 * N),
+                    t(rng.choice([N, 2 * N - 2, 2 * N - 1])) + rp(2 * N),
+                ]
+                E0 = [(O, O, t(M, rng.randrange(1, q)) + rp(M + 1)), o, o, o]
+                G0 = [va(y, er) for y, er in zip(mulprod(X0, B0, P0, w0), E0)]
+                out = solve_mixed_2123_offdiag(X0, B0, P0, w0, G0, r0)
+                assert out is not None
+                verify_lift([X0, B0, P0, w0], out, G0, M)
+                stats["thm3_rand_arbitrary_series"] += 1
+    print("Theorem 3 (mixed (2,1,2,3) off-diagonal repairs) ALL PASSED across F_2, F_3, F_4, F_5 and N = 4, 5!")
+
+
 if __name__ == "__main__":
     assert __debug__
     run_theorem1_tests()
     run_theorem2_tests()
+    run_theorem3_tests()
     run_controls()
     print("\nSummary counts:")
     for k0 in sorted(stats):
