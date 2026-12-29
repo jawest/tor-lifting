@@ -1,0 +1,177 @@
+\documentclass[10pt,a4paper,leqno]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\parskip}{2.5pt}
+\title{Removing one digit from the fixed-target sparse bound:\\ exact \(4N-2\) repairs and residual boundary controls}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the fixed-target sparse factorization \(G_i=u_iv_i+XB_i\) (\(0\le i\le 3\)) over \(R=k[[t]]\), the consolidated upper bound is \(H_k(N)\le 4N-1\), with lower bounds \(4N-4\) (\(N\ge5\)) over every field and \(4N-3\) (\(N\ge4\)) whenever \(x\mapsto -x(x+1)\) misses a value.
+We locate the single step in the rank-one proof of \S14 that uses the final digit \(4N-1\) and replace it in two regimes while preserving every factor modulo \(t^N\) and the entire fixed series \(G\).
+First, whenever the lower \(2\times4\) input block \(D\) satisfies \(D\equiv0\pmod t\) (all lower right Smith orders \(r_1\ge1\), covering every two-visible-order chart \(1\le r_1\le r_2\le N-1\)), precision \(4N-2\) suffices over every field \(k\) (including \(\mathbf F_2\)) and every \(N\ge2\).
+Second, in the unit-order residual chart \(r_1=0\), a coupled move dividing a residual kernel vector by \(t\) and absorbing tight active spills by an exact \(R\)-lifted scalar shift (\(\Delta U_k=0\), avoiding binary cancellation at \(c_k=N-1\)) closes all non-coincident transverse regimes, with explicit \(\mathbf F_2\) versus \(|k|\ge3\) separation.
+Three exact controls show that failure of this single coupled rule is not nonlifting, and isolate the remaining de-tightening lemma needed for a global \(4N-2\) bound at \(N\ge4\).
+\end{abstract}
+
+\section{Setup and localization of the final digit}\label{sec:setup}
+Let \(k\) be any field, \(R=k[[t]]\), \(N\ge2\) (our focus is \(N\ge4\), though Theorems~\ref{thm:r1-ge-1} and~\ref{thm:r1-zero} hold for all \(N\ge2\)), and let \(G=[G_0,G_1,G_2,G_3]\in\operatorname{Mat}_{3\times4}(R)\) be a fixed target series.
+Given a witness \((X,B,u,v)\) satisfying \(u_iv_i+XB_i\equiv G_i\pmod{t^M}\) with \(M=4N-2\), we seek an exact lift over \(R\) preserving \(X,B_i,u_i,v_i\) modulo \(t^N\) and \(G\) identically.
+
+By the consolidated theorem (\S14 of \texttt{arc-lifting.tex}), precision \(3N\le4N-2\) suffices when \(X\) has visible Smith rank \(0,2,3\) (for \(N\ge2\)).
+For visible Smith rank \(1\), integral Smith changes on output and shared-channel spaces put
+\[
+ X=\diag(t^a,H),\qquad 0\le a\le N-1,\qquad H\in t^N\operatorname{Mat}_2(R),
+\]
+with \(u_i=(p_i,U_i)^\top\) and \(B_i=(b_i,D_i)^\top\).
+If \(a\le N-2\), or if \(\nu(p_i)\ge1\) for all \(i\), then \(s=\max_i(0,a-\nu(p_i))\le N-2\), so the existing bound \(M=2N+(N+s)\le4N-2\) already applies.
+Thus we fix \(a=N-1\) and absorb the top-row errors \(E_{\mathrm{top},i}\in t^{4N-2}R\) into \(b_i\) at cost \((4N-2)-(N-1)=3N-1\ge N\), leaving lower errors \(E_i\in t^{4N-2}R^2\).
+Write \((r_1,r_2)\) with \(0\le r_1\le r_2\le\infty\) for the Smith orders of the \(2\times4\) lower input block \(D=[D_0,D_1,D_2,D_3]\).
+
+\begin{lemma}[Common \(4N-2\) reduction]\label{lem:reduction}
+Let \(k\) be any field, \(N\ge2\), \(a=N-1\), and \(E_i\in t^{4N-2}R^2\) for \(0\le i\le3\).
+\begin{enumerate}
+\item If \(\lambda=\nu(H)\le 2N-2\), the weak-row repair of \S14 yields an exact lift.
+\item Suppose \(\lambda\ge 2N-1\), and write \(H=t^JW\) with \(J=2N-1\) and \(W\in\operatorname{Mat}_2(R)\).
+Pre-activate every label with \(\nu(v_i)>J\) and \(\nu(U_i)\ge N\) to \(v'_i=t^{J-1}\) if \(\nu(p_i)\ge1\) and \(v'_i=t^J\) if \(\nu(p_i)=0\) (setting \(U'_i=U_iv_i/v'_i\in t^NR^2\) and absorbing \(p_i(v'_i-v_i)\in t^{2N-1}R\) in \(b_i\)); likewise de-tighten any label with \(\nu(v_i)=J\), \(\nu(U_i)\ge N\), and \(\nu(p_i)\ge1\) to \(v'_i=t^{J-1}\).
+Put \(A=\{k:\nu(v_k)\le J\}\) and \(R_{\mathrm{in}}=\{0,1,2,3\}\setminus A\) of size \(m\), and form the uniform active row lattice
+\[
+ L_A=\{\ell\in R^{1\times2}:\ell D_k\in t^NR\ \text{for all }k\in A\}
+\]
+with basis \(t^{h_1}\ell_1,t^{h_2}\ell_2\) (\(0\le h_j\le N\)) and dual frame \((d_1,d_2)\).
+For every \(j\) with \(h_j=0\) and every \(k\in A\), replace \(D_k\) by \(D'_k=D_k-(\ell_jD_k)d_j\) and absorb \(-H(\ell_jD_k)d_j\in t^{3N-1}R^2\) into \(U_k\); then \(\ell_jD'_k=0\) identically.
+Run DVR elimination on \(x=(Y_1,Y_2,(x_i)_{i\in R_{\mathrm{in}}})\mapsto(VD_i+U_ix_i)_{i\in R_{\mathrm{in}}}\) (with \(V=\sum_j t^{h_j}Y_j\ell_j\) and right-hand side \(E_i/t^J\in t^{2N-1}R^2\)), stopping at pivot order \(2N\).
+Then the particular solution \(x_{\mathrm{part}}\) is integral, every parallel row is pivoted, the \(\delta\) missed rows are transverse rows \(\pi_i\) at distinct labels \(i\in\mathrm{gaps}\subseteq R_{\mathrm{in}}\) with residuals \(r_i\in t^{2N-1}R\), and every residual basis vector \(z\in\mathrm{free}\) vanishes on pivot rows and maps into \(t^{2N}R\) on missed rows.
+\item An exact lift follows directly unless \(\delta>0\), no \(z\in\mathrm{free}\) has a unit \(x_i\), and no \(z\in\mathrm{free}\) has a unit \(Y_j\) at \(h_j=0\) with \(Y_r\in tR^2\) for all \(h_r>0\).
+In that remaining residual chart, \(\mathrm{free}\bmod t\) injects into \(\{Y_r\bmod t:h_r>0\}\), so \(b=\#\{r:h_r>0\}\) and \(d=4-m+\delta\) satisfy
+\[
+ (m,\delta,b,d)\in\{(3,1,1,2),\ (2,1,2,3),\ (2,2,2,4),\ (1,1,2,4)\}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), diagonalize \(H=\diag(t^\lambda,t^\mu)\) with \(\lambda\le 2N-2\) and set \(d=N+\max(N-1,\lambda)\le 3N-2\).
+On each label, if \(\nu(v_i)\le d\), then \(\nu(e_{2,i}/v_i)\ge(4N-2)-(3N-2)=N\); if \(\nu(v_i)>d\) and \(\nu(u_{2,i})<N\), then \(\Delta v_i=e_{2,i}/u_{2,i}\in t^{3N-1}R\subset t^dR\); otherwise \(u'_{2,i}=t^N\) and \(v'_i=(u_{2,i}v_i+e_{2,i})/t^N\) give \(\Delta v_i\in t^{\min(d+1,3N-2)}R=t^{3N-2}R\subseteq t^dR\), which both row \(0\) (\(t^{N-1}\)) and row \(1\) (\(t^\lambda\)) absorb at order \(\ge N\).
+
+For (2), if \(m=0\) then \(E_k/v_k\in t^{2N-1}R^2\subseteq t^NR^2\) finishes at once.
+Because \(L_A\) is uniform, \(h_j=0\) guarantees \(\ell_jD_k\in t^NR\) for all \(k\in A\), so \(D'_k-D_k\in t^NR^2\) is legal and \(-H(\ell_jD_k)d_j\in t^{3N-1}R^2\) divides by \(v_k\) into \(t^NR^2\), preserving \(L_A\) and \(D\bmod t^N\).
+In elimination with cutoff \(2N\), every pivot has order \(\le 2N-1\) while \(E_i/t^J\in t^{2N-1}R^2\), so every quotient is integral and \(\nu(x_{\mathrm{part}})\ge0\).
+Every parallel row has a scalar pivot of order \(\nu(U_i)<N<2N\).
+
+For (3), if \(\delta=0\), applying \(x_{\mathrm{part}}\) lifts identically.
+If some \(z\in\mathrm{free}\) has a unit \(x_i\), applying \(z\) at scale \(t^J\) makes \(\nu(v'_i)=J\) (strictly increasing \(|A|\)) while keeping all errors in \(t^{4N-2}R^2\), since \(z\) maps into \(t^{2N}R\) on missed rows; restart at most four times.
+If no \(z\in\mathrm{free}\) has a unit \(x_i\), then \(x_i\in tR\) for all \(i\in R_{\mathrm{in}}\).
+If some \(z\in\mathrm{free}\) then has a unit \(Y_j\) at \(h_j=0\) and \(Y_r\in tR^2\) for all \(h_r>0\), apply \(\tilde z=t^{-1}z\) (i.e.\ scale by \(t^{J-1}=t^{2N-2}\)):
+\(\tilde x_i=t^{-1}x_i\in R\) gives \(\Delta v_i\in t^{2N-1}R\) (legal in row \(0\));
+on active labels, \(\ell_jD'_k=0\) identically for \(h_j=0\) and \(t^{h_r}(t^{-1}Y_r)\ell_rD'_k\in t^NR^2\) for \(h_r>0\), so \(t^JV(\tilde z)D'_k\in t^{3N-1}R^2\) is absorbed into \(U_k\);
+on inactive labels, pivot rows vanish and missed rows change by \(t^{J-1}\cdot t^{2N}=t^{4N-2}\);
+and \(\Delta H=t^{2N-2}Y_j\ell_j+O(t^{2N-1})\) drops \(\nu(H')\) to \(2N-2\) (legal since \(2N-2\ge N\)), reducing to (1).
+Otherwise \(\mathrm{free}\bmod t\) injects into \(\{Y_r\bmod t:h_r>0\}\cong k^{2b}\), giving \(d=4-m+\delta\le 2b\le 2\min(2,4-m)\) and the four listed tuples.
+\end{proof}
+
+\paragraph{Where the final digit enters.}
+In the residual chart of Lemma~\ref{lem:reduction}(3), let \(W_0=W+V(x_{\mathrm{part}})\in\operatorname{Mat}_2(R)\).
+On any gap label \(i\in\mathrm{gaps}\), if \(\nu(v'_i)\le 3N-2\), then \(\Delta U_i=E'_i/v'_i\in t^NR^2\) absorbs the error directly with zero spill.
+Otherwise, the existing proof sets \(\Delta D_i=d_r r_i/(\pi_i W'd_r)\) for a weighted index \(r\) (\(h_r>0\)) with \(\nu(\pi_i W'd_r)\le h_r\).
+At \(M=4N-2\), the residual \(r_i\) only lies in \(t^{2N-1}R\), so \(\nu(\Delta D_i)\ge(2N-1)-h_r\): this is already \(\ge N\) whenever \(h_r\le N-1\), and its parallel spill \(\operatorname{par}_i(W'd_r)\cdot\Delta D_i\) has order \(\ge N\) (since \(W'\) is integral), dividing by \(t^{c_i}\) (\(c_i\le N-1\)) into an integral \(\Delta x_i\in tR\) so \(\Delta v_i=-t^J\Delta x_i\in t^{2N}R\) is legal in row \(0\).
+Thus the final digit \(4N-1\) is used \emph{only} when \(h_r=N\), \(\nu(\pi_i W'd_r)=N\), \(\nu(r_i)=2N-1\), and \(\nu(v'_i)\ge 3N-1\).
+
+\section{Exact \(4N-2\) repair for non-unit lower right Smith orders}\label{sec:r1-ge-1}
+\begin{theorem}[Non-unit lower input chart, \(r_1\ge1\)]\label{thm:r1-ge-1}
+Let \(k\) be any field and \(N\ge2\).
+Suppose \(X\) has one visible Smith pivot of order \(a\le N-1\) (in Smith form \(X=\diag(t^a,H)\)) and the lower \(2\times4\) input block satisfies \(D\equiv0\pmod t\) (equivalently, its Smith orders satisfy \(r_1\ge1\); in particular this covers every two-visible-right-Smith-order chart \(1\le r_1\le r_2\le N-1\), as well as \(0\) or \(1\) visible lower orders with \(r_1\ge1\)).
+Then any witness modulo \(t^{4N-2}\) lifts to an exact arc over \(R\), preserving every prescribed factor modulo \(t^N\) and the entire fixed target \(G\).
+\end{theorem}
+\begin{proof}
+By \S\ref{sec:setup} and Lemma~\ref{lem:reduction}, we may assume \(a=N-1\) and land in the residual chart of Lemma~\ref{lem:reduction}(3) (note that zeroing out \(h_j=0\) components of \(D_k\) preserves \(D'\equiv0\pmod t\) since \(N\ge2\)).
+Because \(D_k\in tR^2\) for all \(k\in A\), every \(\ell\in R^{1\times2}\) satisfies \(t^{N-1}\ell D_k\in t^NR\), so \(t^{N-1}R^{1\times2}\subseteq L_A\) and therefore \(h_1,h_2\le N-1\).
+Choose a residue combination of \(\mathrm{free}\) over \(k\) exactly as in \S14 so that for every \(i\in\mathrm{gaps}\) some weighted \(r\) (\(h_r>0\)) satisfies \(\nu(\pi_i W'd_r)\le h_r\): for \(\delta=1\) the bad kernel has dimension \(b<d\); for \(\delta=2\), \(d=4\) and \(b=2\), so two codimension-two affine subspaces cover at most \(2|k|^2<|k|^4\) points, even over \(\mathbf F_2\).
+Since \(h_r\le N-1\), the input shift \(\Delta D_i=d_r r_i/(\pi_i W'd_r)\) has order \(\ge(2N-1)-(N-1)=N\), and its parallel correction \(\Delta v_i\) lies in \(t^{2N}R\) and is absorbed into \(b_i\in t^NR\).
+\end{proof}
+
+\section{Coupled active-parallel repair in the unit-order chart \(r_1=0\)}\label{sec:r1-zero}
+Now allow \(r_1=0\), and suppose Lemma~\ref{lem:reduction}(3) lands in a residual tuple where \(J_N=\{r:h_r=N\}\) is nonempty.
+Put \(F_N=\{z\in\mathrm{free}:Y_r\in tR^2\text{ for all }r\notin J_N\text{ with }h_r>0\}\), and let \(F_{\mathrm{low}}\) be a complementary \(R\)-summand of \(F_N\) in \(\mathrm{free}\) (for the \(0<h_r<N\) coordinates, applied at scale \(t^J\) without dividing by \(t\)).
+Call an active label \(k\in A\) \emph{tight} (\(k\in T\)) if \(\nu(v_k)=2N-1\) and \(\nu(\ell_r D_k)=0\) for some \(r\in J_N\); all other \(k\in A\) are \emph{slack}, meaning \(t^{J-1}V(z)D_k\in t^{N+\nu(v_k)}R^2\) for every \(z\in F_N\).
+
+Suppose every \(k\in T\) has visible \(U_k\) (\(0\le c_k\le N-1\)), with primitive transverse row \(\pi_k\in R^{1\times2}\) (\(\pi_kU_k=0\)).
+Given \(x_{\mathrm{base}}=x_{\mathrm{part}}+x_{\mathrm{low}}\) (\(x_{\mathrm{low}}\in F_{\mathrm{low}}\)), let \(W_{\mathrm{base}}=W+V(x_{\mathrm{base}})\).
+Define the \(R\)-linear map \(\Lambda_{\mathrm{act}}\colon F_N\to R^{|T|}\) by
+\[
+ (\Lambda_{\mathrm{act}}(z))_k=\pi_k\bigl(t^{-N}V(z)D_k\bigr)\qquad(k\in T),
+\]
+and set \((\rho_{\mathrm{act}})_k=\pi_k\bigl(t^{-(3N-2)}(E_k-t^JV(x_{\mathrm{base}})D_k)\bigr)\in tR\).
+For any \(z\in F_N\) solving \(\Lambda_{\mathrm{act}}(z)=\rho_{\mathrm{act}}\) over \(R\), applying \(x_{\mathrm{base}}\) at scale \(t^J\) together with \(\tilde z=t^{-1}z\) (at scale \(t^{J-1}\)) produces:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item on every slack \(k\in A\setminus T\): spill in \(t^{N+\nu(v_k)}R^2\), absorbed into \(U_k\);
+\item on every tight \(k\in T\): \(E_k-t^JV(x_{\mathrm{base}})D_k-t^{J-1}V(z)D_k\) is annihilated by \(\pi_k\), hence is an \emph{exact} multiple \(\Delta v_k U_k\) with \(\Delta v_k\in t^{3N-2-c_k}R\subseteq t^{2N-1}R\) and \(\Delta U_k=0\) identically (no division by \(v_k+\Delta v_k\) occurs, eliminating \(\mathbf F_2\) leading-digit cancellation even when \(c_k=N-1\));
+\item on every inactive \(i\in R_{\mathrm{in}}\): \(\Delta v_i\in t^{2N-1}R\) (legal in row \(0\)), pivot rows exact, and missed rows in \(t^{4N-2}R\).
+\end{itemize}
+If \(z\) has a unit \(Y_j\) at \(h_j=0\), then \(\nu(H')\) drops to \(2N-2\) and Lemma~\ref{lem:reduction}(1) finishes immediately; otherwise \(W'=W_{\mathrm{base}}+t^{-1}V(z)\) is integral and shifts \(\pi_i W'd_r\) at degree \(N-1\) by \(\pi_i Y_r\) for \(r\in J_N\).
+
+\begin{theorem}[Coupled active-parallel \(4N-2\) repair for \(r_1=0\)]\label{thm:r1-zero}
+Let \(k\) be any field and \(N\ge2\), with \(a=N-1\) in the residual chart of Lemma~\ref{lem:reduction}(3) and \(J_N\ne\emptyset\).
+Precision \(4N-2\) lifts to an exact arc in each of the following cases:
+\begin{enumerate}
+\item \emph{Slack tight-weight case (\(T=\emptyset\)):} over every field (including \(\mathbf F_2\)), for all four residual tuples (in particular whenever every active label with \(\nu(\ell_rD_k)=0\) has \(\nu(v_k)\le 2N-2\), including de-tightened invisible-\(U_k\) labels with \(\nu(p_k)\ge1\)).
+\item \emph{Tuple \((3,1,1,2)\) (\(T=\{k\}\), \(\mathrm{gaps}=\{i_0\}\)):} over every field (including \(\mathbf F_2\)), whenever \(U_k\) is visible and \(\overline U_k\not\parallel\overline U_{i_0}\) in \(k^2\).
+\item \emph{Mixed lower orders \((0,r_2)\) with \(1\le r_2\le N-1\) (\(h_1=N\), \(h_2\le N-1\)):}
+  \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \item in \((1,1,2,4)\): unconditionally over every field (including \(\mathbf F_2\));
+  \item in \((2,2,2,4)\): unconditionally over every field with \(|k|\ge3\), and over \(\mathbf F_2\) unless the two gap lines on \(Y_2\) are parallel and distinct (and even then if \(T=\{k\}\) has visible \(\overline U_k\not\parallel\overline U_{i_1}\));
+  \item in \((2,1,2,3)\): over every field (including \(\mathbf F_2\)) whenever \(\im(\mathrm{free}\to Y_2\bmod t)\not\subseteq\ker\pi_{i_0}\), or when \(\im(\mathrm{free}\to Y_2\bmod t)=\ker\pi_{i_0}\) and \(T=\{k\}\) has visible \(\overline U_k\not\parallel\overline U_{i_0}\).
+  \end{itemize}
+\item \emph{Unit lower orders \((0,0)\) (\(h_1=h_2=N\), all \(k\in T\) visible):}
+  \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \item in \((2,2,2,4)\) with \(|T|=2\): over every field with \(|k|\ge3\) whenever each gap \(i\in\{i_1,i_2\}\) is transverse to at least one \(\overline U_{k_s}\) (\(k_s\in T\)); and over \(\mathbf F_2\) whenever either some gap is transverse to both \(\overline U_{k_1},\overline U_{k_2}\) or the two gaps are transverse to distinct active labels;
+  \item in \((2,1,2,3)\) with \(\Lambda_{\mathrm{act}}\) surjective modulo \(t\): over every field (including \(\mathbf F_2\)) whenever \(\ker(\overline\Lambda_{\mathrm{act}})\) is not contained in \(\ker\pi_{i_0}\times\ker\pi_{i_0}\).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Whenever \(\Lambda_{\mathrm{act}}\) is surjective modulo \(t\), Hensel/unit-pivot elimination over \(R\) gives an exact solution \(z_{\mathrm{part}}\in tF_N\) and a free \(R\)-basis of \(\ker(\Lambda_{\mathrm{act}})\), so every residue in \(\ker(\overline\Lambda_{\mathrm{act}})\) lifts to an exact solution with \(\Delta U_k=0\) on all \(k\in T\).
+(1) If \(T=\emptyset\), then \(\Lambda_{\mathrm{act}}\) is vacuous, so all of \(F_N\) is available at scale \(t^{J-1}\), shifting \(W'd_r\) (\(r\in J_N\)) at degree \(N-1\) with the same residue counts as Theorem~\ref{thm:r1-ge-1}.
+(2) Here \(\dim F_N=2\) surjects onto \(Y_1\bmod t\in k^2\), \(\Lambda_{\mathrm{act}}\) is a single nonzero row (\(U_k\) visible), and \(\ker(\overline\Lambda_{\mathrm{act}})=k\cdot\overline U_k\).
+If \(\nu(\pi_{i_0}W_0d_1)\le N-1\) already, \(x_{\mathrm{part}}\) lifts without \(\tilde z\); otherwise \(\overline U_k\not\parallel\overline U_{i_0}\) implies \(\pi_{i_0}Y_1\ne0\) on \(\ker(\overline\Lambda_{\mathrm{act}})\), dropping \(\nu(\pi_{i_0}W'd_1)\) to \(N-1\) with no unit choice required over \(\mathbf F_2\).
+(3) When \(1\le r_2\le N-1\), \(D\) has rank \(1\) modulo \(t\), so \(h_2\le N-r_2\le N-1\).
+In \((1,1,2,4)\), \(Y_2\in k^2\) is unconstrained and avoids the single bad line at degree \(h_2\le N-1\) over every field.
+In \((2,2,2,4)\), \(Y_2\in k^2\) avoids two bad lines over \(|k|\ge3\) (\(2|k|<|k|^2\)), and over \(\mathbf F_2\) unless they are parallel and distinct; in the binary collision, choosing \(z\in F_N\) (with \(Y_2=0\)) to make \(\nu(\pi_{i_2}W'd_1)\le N-1\) and independently choosing \(Y_2\in\mathbf F_2^2\) to make \(\nu(\pi_{i_1}W'd_2)\le h_2\) succeeds.
+In \((2,1,2,3)\), if \(\im(\mathrm{free}\to Y_2\bmod t)\not\subseteq\ker\pi_{i_0}\) then \(Y_2\) alone suffices over every field; otherwise \(\dim\ker(\mathrm{free}\to Y_2\bmod t)=2\) surjects onto \(Y_1\bmod t\), reducing to (2).
+(4) In \((2,2,2,4)\) with \(|T|=2\), \((\ell_rD_{k_s})\in\mathrm{GL}_2(R)\) so \(\Lambda_{\mathrm{act}}\colon R^4\to R^2\) is surjective modulo \(t\) and \(\ker(\overline\Lambda_{\mathrm{act}})\cong k^2\) is parametrized by \((\mu_1,\mu_2)\) via \(V(z)D_{k_s}\equiv t^N\mu_s\overline U_{k_s}\pmod{t^{N+1}}\).
+Failure at a gap \(i\) excludes one point if both \(\overline U_{k_s}\) are transverse to \(\overline U_i\), and one affine line if one is transverse; over \(|k|\ge3\), two bad subsets have size at most \(2|k|<|k|^2\), and over \(\mathbf F_2\) the stated hypotheses leave at least one surviving point (\(4-1-2\ge1\) or \((2-1)^2=1\)).
+In \((2,1,2,3)\), \(\delta=1\), so if \(W_0\) does not already have \(\nu(\pi_{i_0}W_0d_r)\le N-1\), any nonzero vector in \(\ker(\overline\Lambda_{\mathrm{act}})\setminus(\ker\pi_{i_0}\times\ker\pi_{i_0})\) drops \(\nu(\pi_{i_0}W'd_r)\) to \(N-1\) over every field including \(\mathbf F_2\).
+\end{proof}
+
+\section{Boundary controls and the remaining missing lemma}\label{sec:controls}
+Failure of the coupled active-parallel rule of Theorem~\ref{thm:r1-zero} does \emph{not} imply nonlifting.
+All three controls below are verified in exact untruncated rational-function arithmetic with an independent dense-convolution product check in \texttt{checks/SparseGlobal4NMinusTwo.py}.
+
+\paragraph{Control A (Binary \(\mathbf F_2\) parallel-line collision in \((2,2,2,4)\)).}
+At \(N=4\) (\(a=3\), \(M=14\)), take \(X=\diag(t^3,t^9,0)\) (so \(W_0d_1=(t^2,0)^\top\)), \(B=[0,0,(0,1,0)^\top,(0,0,1)^\top]\), \(u=[(1,1,0)^\top,(1,1,t)^\top,(1,0,1)^\top,(1,1,0)^\top]\), \(v=(0,0,t^7,t^7)\), and \(E=[(0,0,t^{14})^\top,(0,0,t^{14})^\top,0,0]\).
+Here \(\overline U_0=\overline U_1=\overline U_3=(1,0)^\top\) and \(\overline U_2=(0,1)^\top\), with \(\pi_0W_0d_1=0\) and \(\pi_1W_0d_1=-t^3\).
+Over \(\mathbf F_3\), Theorem~\ref{thm:r1-zero}(4) succeeds at \(\mu_1=2\).
+Over \(\mathbf F_2\), \(\mu_1=0\) fails gap \(0\) while \(\mu_1=1\) cancels gap \(1\) at degree \(3\), so the coupled rule fails across all \(\mathbf F_2^2\).
+Yet the witness lifts identically over \(\mathbf F_2\) by de-tightening label \(2\) using the top-right row of \(X\): set \(v'_2=t^7+t^4\), \(X'_1=(-t^4,t^9,-t^4+t^9)^\top\), \(u'_{2,3}=1-t^9/v'_2\), and solve labels \(0,1\) via \(d_{1,i}=t^{14}/\pi_i(X'_{1,\mathrm{low}})\in t^{10}R\) together with \(v'_i,b'_i\).
+
+\paragraph{Control B (Coincident-line tight active labels in \((2,1,2,3)\)).}
+At \(N=4\) over \(\mathbf F_2\) and \(\mathbf F_3\), take \(X=\diag(t^3,0,0)\), \(B=[0,(0,1,1)^\top,(0,1,0)^\top,(0,0,1)^\top]\), \(u=[(1,1,0)^\top,(0,1,0)^\top,(1,1,0)^\top,(1,1,0)^\top]\), \(v=(0,0,t^7,t^7)\), and \(E=[(0,0,t^{14})^\top,0,0,0]\).
+Every active-parallel direction lies in \(\ker\pi_0\), so Theorem~\ref{thm:r1-zero} fails.
+Yet opposite-sign de-tightening \(v'_2=t^7+t^4\), \(v'_3=t^7-t^4\), \(X'_1=(-t^4,-t^4,-t^{10})^\top\), \(X'_2=(t^4,t^4,t^{10})^\top\), \(u'_{2,3}=t^{10}/v'_2\), \(u'_{3,3}=-t^{10}/v'_3\), \(B'_0=(0,0,t^4)^\top\), \(v'_0=-t^8\) gives an exact arc lift over every field.
+
+\paragraph{Control C (Alignment with the sharp \(N=2\) obstruction).}
+The length-two sharp witness of \S14 (\(X=\diag(t^{N-1},0,0)\), \(B=[0,(0,1,0)^\top,(0,0,1)^\top,(t^{N-1},1,1)^\top]\), \(u=[(0,1,0)^\top,(1,0,0)^\top,(1,1,0)^\top,0]\), \(v=0\), \(E=[(0,0,t^{4N-2})^\top,0,0,0]\)) pre-activates to \((m,\delta,b,d)=(2,1,2,3)\) with \(h_1=N\), \(h_2=N-1\), \(\im(\mathrm{free}\to Y_2\bmod t)=\ker\pi_0\), and tight active label \(1\) having invisible \(U_1=0\) and unit \(p_1=1\)---precisely the boundary excluded by Theorem~\ref{thm:r1-zero}(3).
+At \(N=2\) (\(M=6\)) it genuinely fails modulo \(t^7\) (\(H_k(2)=7\)), showing that no \(N\)-independent proof without moving the off-diagonal blocks \((P,Q)\) of \(X\) can close this boundary.
+For every \(N\ge3\), moving the bottom-left column \(Q\) of \(X\) via \(X'_0=(t^{N-1},0,t^{N+1})^\top\), \(X'_1=(-t^{3N-4},0,0)^\top\), \(B'_0=(t^{3N-3},t^N,0)^\top\), \(B'_3=(t^{N-1}+t^{2N-3},1,1)^\top\), \(u'_3=(0,0,t^N+t^{2N-2})^\top\), \(v'=(0,t^{3N-4},0,-t^N)\) lifts the template identically to an exact arc.
+
+\paragraph{The remaining missing lemma for global \(H_k(N)\le 4N-2\) (\(N\ge4\)).}
+By Theorems~\ref{thm:r1-ge-1} and~\ref{thm:r1-zero}, closing \(H_k(N)\le 4N-2\) globally for \(N\ge4\) reduces completely to one missing ingredient: a uniform \emph{de-tightening lemma} for the \(r_1=0\) residual chart of Lemma~\ref{lem:reduction}(3) when every tight active label along \(J_N\) either has invisible \(U_k\) with \(\nu(p_k)=0\) or has \(\overline U_k\) coincident with the gap residue line(s) (plus the binary parallel-line collision in \((2,2,2,4)\) over \(\mathbf F_2\) and rank-drop cases of \(\Lambda_{\mathrm{act}}\)), coupling the off-diagonal blocks \(P=X_{1,2..3}\), \(Q=X_{2..3,1}\), and \(\Delta X_{1,1}\) of \(X\) with the active scalars \(v_k\) using \(N\ge4\).
+\end{document}
