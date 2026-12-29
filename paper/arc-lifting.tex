@@ -25,20 +25,66 @@
 \maketitle
 \begin{abstract}
 Given a jet over \(k[t]/(t^N)\), when can it lift to an arc, and if not, how many more coefficients can be lifted? We give criteria and counterexamples for surface singularities of types \(A\) and \(D\), ordinary, symmetric and alternating rank loci, and complexes and quivers. Three kinds of information enter: genuine derived functors where these have been identified, labelled homology of explicit periodic resolutions, and direct obstruction quotients. The distinctions matter: an unlabelled module can fail to distinguish a lift from a nonlift, and separate local lifts may fail to assemble.
-A final section records a fixed-target sparse-factorization theorem and separates its sharp invisible-block cutoff from the unresolved global one.
+The fixed-target sparse-factorization results give a sharp invisible-block cutoff \(3N\), a uniform upper bound \(4N-1\), and the length-three bounds \(10\le H_k(3)\le11\) with explicit charts at precision ten.
 \end{abstract}
 \small
 \setcounter{tocdepth}{1}
 \tableofcontents
 \normalsize
-\section*{How to read this paper}
-We distinguish a jet's \emph{last attainable precision} from a \emph{deciding precision}, which guarantees an arc whenever a lift to that precision exists. In Parts I--III, a finite cutoff for an individual jet means its last attainable modulus exponent, and infinity denotes an arc when the criterion identifies the two. An order is capped at the jet length except when a series order is explicitly used. A local coordinate theorem is not a statement about the derived jet functor. We identify the periodic-to-derived comparison where available; in particular the odd-\(D\) comparison is with the first left-derived extension of scalars. The direct quiver obstruction quotient is not being identified with a derived functor.
+\section*{Introduction}
+On \(xy=z^3\), the length-five jets \((t^3,t^3,t^2)\) and
+\((t^3,t^3+t^4,t^2)\) have isomorphic specialized periodic complexes
+for each standard ideal \(I_j=(x,z^j)\). The first triple is already
+an arc. The second lifts modulo \(t^7\) but not modulo \(t^8\):
+its residual is \(t^7\), and changing the representatives modulo
+\(t^5\) affects only degrees eight and above. The inclusion
+\(I_2\hookrightarrow I_1\) sees what the individual complexes miss.
+The source has annihilator exponent two in both cases, but the
+image exponents are one and two (Theorem~\ref{thm:odd}).
 
-Part I shows when a labelled map or a divided square-class reading carries information lost from individual modules. Part II uses Smith data to distinguish actual Tor detection from square collisions and explains when consecutive precisions suffice. Part III moves from single matrices to simultaneous products: curvature gives the unrestricted complex obstruction, certain arrow ranks can be trimmed without disturbing neighboring products, and a missing relation in a quiver can increase the uniform horizon.
+We distinguish a jet's \emph{last attainable precision} from a
+\emph{deciding precision}, which guarantees an arc whenever the jet
+lifts to that precision. The existence of affine deciding precisions
+over \(k[[t]]\) for a fixed polynomial system goes back to
+Greenberg~\cite{greenberg}. Rond~\cite[Theorem~3.1]{rond} gives an
+effective bound in characteristic zero for generators in
+\(k[t,x_1,\dots,x_n]\) of bounded total degree. For the generic
+rectangular rank-\(\le r\) locus over a discrete valuation ring,
+Dinh~\cite[Theorem~4.4]{dinh} gives the exact uniform cutoff
+\(1+(r+1)(N-1)\) in our indexing. This does not give the exact
+pointwise cutoff, nor cover the symmetric, alternating and
+simultaneous-product settings treated here.
 
-Part IV gives a fixed-target sparse-factorization theorem: it proves a sharp cutoff on the invisible-left stratum, disproves the same bound globally, and gives a tighter upper bound and a length-three chart theorem. Its moving-kernel proof is mathematical, not Lean-checked.
+Our surface and matrix problems sit beside the geometry of jet
+schemes and arc spaces. Mourtada~\cite{mourtada} studies the components
+of jets on normal toric surfaces, and de Fernex--Wang~\cite{dfw}
+prove the Nash result for rational double points over algebraically
+closed fields in arbitrary characteristic. Docampo~\cite{docampo}
+describes the Smith-orbit stratification for ordinary determinantal
+varieties; de Fernex--Docampo~\cite{dfd} relate invariant factors of
+pulled-back modules to Fitting invariants. Sharland--Tosun~\cite{st}
+describe the Type-\(A\) and Type-\(D\) periodic resolutions, and
+Docampo--Miller--Overton-Walker~\cite{dmow} study the derived jet
+spaces. Our questions concern particular jets, often over arbitrary
+fields, and require keeping the maps as well as the modules.
 
-The repository retains the original notes and Lean replay entry points so that each argument can be traced to its checked packet. The original notes are archival sources, not further papers to read in order.
+Part~I gives labelled Tor criteria for Type~\(A\) and \(D\); in the
+general odd Type-\(A\) criterion the outer content \(u\) is essential:
+the arc test is \(Q+u\le 2L\). Part~II computes Tor and exact
+rejection cutoffs for ordinary, symmetric and alternating rank loci.
+Part~III treats simultaneous products and quivers; its two-dimensional
+quiver result is for the stated coordinate chart, not arbitrary
+relation graphs. Part~IV proves the sharp invisible-left cutoff
+\(3N\) for the fixed-target sparse problem, disproves that cutoff
+globally and gives the uniform upper bound \(4N-1\).
+
+In Parts~I--III, a finite cutoff for an individual jet means its last
+attainable modulus exponent, and infinity denotes an arc when the
+criterion identifies the two. Orders are capped at the jet length
+unless a series order is explicitly used. A local coordinate criterion
+does not identify a derived jet functor. The odd-\(D\) comparison is
+with first left-derived extension of scalars; the direct quiver
+obstruction quotient is not identified with a derived functor.
 \clearpage
 \part{Surface singularities}
 
@@ -296,10 +342,11 @@ since \((m-1)c=2s\ge u\). They cannot change its leading term
 \(t^{u+d}\), which gives the claimed cutoff.
 \end{proof}
 
-For instance, take \(c=3\), \(u=s+1\), \(b=s+2\), \(d=s+3\) and
-\(N=s+4\). The first case (\(m=3\)) gives image exponents \(2\) and
-\(3\) at length \(7\), with the perturbed jet lifting to precision \(10\).
-The theorem does not assert that length \(7\) is minimal.
+The length-five illustration in the introduction takes
+\(i=1,\ c=2,\ s=2,\ u=b=3,\ d=4,\ N=5\). Here \(u+d=N+s=7\), so
+the complexes agree for all four standard ideals, whereas the two
+image exponents are one and two.
+No minimality among all constructions is asserted.
 
 \subsection{One middle ideal detects every jet for even exponents}
 
@@ -2176,46 +2223,51 @@ to zero. The
 \href{https://github.com/jawest/tor-lifting/blob/main/checks/SparseChargeBarrier.py}{exact replay}
 checks signed products and sampled moving relations separately.
 
-\paragraph{Exact precision at length two.}
-Here \(a=1\), \(X=[te,0,0]\) and all \(v_i=0\) in the prescribed jets.
-For a second family use
+\paragraph{Sharp bounds at small lengths.}
+For \(N=2,3\) put \(a=N-1\), prescribe \(X=[t^ae,0,0]\) and
+\(v_i=0\), and use
 \[
 \begin{array}{c|c|c|c}
  i&B_i&u_i&G_i\\ \hline
- 0&(0,0,0)&f&z^6g\\
+ 0&(0,0,0)&f&z^{3N}g\\
  1&(0,1,0)&e&0\\
  2&(0,0,1)&e+f&0\\
- 3&(t,1,1)&0&z^2 e
+ 3&(t^a,1,1)&0&z^{2a} e
 \end{array}
-\qquad (z=t\bmod t^2).
+\qquad (z=t\bmod t^N).
 \]
-At \(z=t\) the table lifts to precision six.
-For a putative precision-seven lift, use the actual lower input basis
-\(D_1,D_2\); write \(D_3=\ell D_1+mD_2\) with
-\(\ell,m=1+O(t^2)\), and \(D_0=rD_1+sD_2\) with \(r,s\in t^2R\).
-Write \(P\) for the actual first column of \(X\).
-The first elimination gives
+With \(z=t\) this lifts to precision \(3N\). Suppose it lifted to
+precision \(3N+1\). Write the actual lower input columns using
+the basis \(D_1,D_2\) as \(D_3=\ell D_1+mD_2\) and
+\(D_0=rD_1+sD_2\), with \(\ell,m=1+O(t^N)\) and
+\(r,s\in t^NR\). Let \(P\) be the actual first column of \(X\).
+Eliminating the lower input coordinates gives
 \[
- P(b_3-\ell b_1-m b_2)\equiv z^2e-u_3v_3+
-                           \ell u_1v_1+m u_2v_2\pmod {t^7}.
+ P(b_3-\ell b_1-m b_2)\equiv z^{2a}e-u_3v_3+
+                           \ell u_1v_1+m u_2v_2\pmod {t^{3N+1}} .
 \]
-The scalar multiplying \(P\) has order one and \(P=te+O(t^2)\).
-The unit \(e,f\) minor of \(u_1,u_2\) forces \(v_1,v_2\in t^3R\);
-the \(g\)-row then gives \(P_g\in t^3R\).
-The second elimination gives
+Here \(b_3-\ell b_1-m b_2=t^a+O(t^N)\), and \(P=t^ae+O(t^N)\).
+The unit \(e,f\) minor of \(u_1,u_2\) forces \(v_1,v_2\in
+t^{2N-1}R\): the difference between the two leading top terms
+has order at least \(2N-1\). The \(g\)-row then gives
+\(P_g\in t^{N+1}R\), using \(u_3v_3\in t^{2N}R^3\).
+The other elimination yields
 \[
- (P/t)\,t(b_0-r b_1-s b_2)+u_0 v_0
-            \equiv z^6g+r u_1v_1+s u_2v_2 \pmod {t^7}.
+ (P/t^a)\,t^a(b_0-r b_1-s b_2)+u_0 v_0
+       \equiv z^{3N}g+r u_1v_1+s u_2v_2\pmod {t^{3N+1}}.
 \]
-The \(e,f\) minor of \(P/t,u_0\) is a unit, so both coefficients on
-the left lie in \(t^5R\). Their \(g\)-contributions vanish modulo
-\(t^7\) since \((P/t)_g,(u_0)_g\in t^2R\); the two right-hand private
-terms also vanish there in that row. This contradicts the leading
-digit of \(z^6\). Thus \(H_k(2)=7\) over every field. The
+The unit \(e,f\) minor of \(P/t^a,u_0\) forces both scalar
+coefficients into \(t^{3N-1}R\). The \(g\)-coordinates of these
+columns have order at least two, so the two left terms cannot
+supply degree \(3N\). Neither can the two right-hand private
+terms, whose \(g\)-coordinates have order at least \(4N-1\).
+This is a contradiction. The argument allows the parameter
+\(z\) to move within its jet and works over every field. Consequently
+\(H_k(2)=7\) and \(10\le H_k(3)\le11\). The
 \href{https://github.com/jawest/tor-lifting/blob/main/checks/SparseSix.py}{length-two replay}
-also gives an integer polynomial certificate in the original tail variables.
+gives an integer polynomial certificate for the \(N=2\) instance.
 
-\subsection{A precision-ten result in one length-three chart}\label{sec:sparse-precision-ten}
+\subsection{Precision-ten results in length-three charts}\label{sec:sparse-precision-ten}
 Here \(N=3\). Work with a precision-ten witness of the form
 \[
  G_{\mathrm{top},i}=t^2b_i+P D_i+p_i v_i+O(t^{10}),\qquad
@@ -2321,13 +2373,47 @@ correction with legal physical cost; at poles zero and one, the
 remaining mixed-content cases use either scalar payment or a
 vertical pivot for moving the fourth input. This is a record of
 the case-proof result, not a claim that all the valuation branches
-are reproduced in this paper. Neither result implies that ten
-suffices for length three globally; the cases of invisible private
-vectors and other content and projection charts are not addressed
-here. These calculations are mathematical proofs with separate
-exact checks, not Lean theorems.
+are reproduced in this paper. Neither result alone implies that ten suffices for length three globally.
+
+\paragraph{Coverage of the length-three residual charts.}
+In the displayed residual frame (before imposing coincident visible
+lines), the exact repairs extend to the entire two-divisible-input
+chart with Smith orders \((0,2)\): \(S=(D_1,D_2)\) generates the
+lower input lattice and \(S^{-1}D_3,S^{-1}D_4\in tR^2\), with
+arbitrary positive depths, including zero columns. No visibility,
+content, line or projected-order condition on the lower private
+vectors is needed. In the all-visible cases one solves the projected
+equations before paying the private scalar charges. When a private
+vector is invisible, a legal move of a physical shared input removes
+the extra lattice coordinate; in the tight case it also pays the
+missing scalar digit. These repairs preserve every factor jet
+modulo \(t^3\) and the entire target, although the auxiliary lattice
+depths need not be fixed.
+
+For exactly one lattice-divisible input, the precision-ten repairs
+cover the case in which the three primitive-input labels have
+invisible lower private vectors. They also cover the all-visible
+coincident-line cases in which their three lower private contents,
+in increasing order, are \((0,2,2)\) or \((1,2,2)\), with no
+restriction on repetitions of the three primitive input residue
+lines. For contents \((0,1,2)\) or \((1,1,2)\), one further case
+is when the two lower-content primitive inputs share a residue
+line and the content-two input is independent of that line.
+The requirements are on a supplied precision-ten witness,
+not on the prescribed factor jets alone. These statements summarize
+separate case proofs with exact checks in small fields, including
+characteristic two. The full valuation branches are not reproduced
+here and these are not Lean theorems. Other one-divisible cases
+and cases with two divisible inputs of smaller Smith orders still
+require treatment. The global bound remains \(10\le H_k(3)\le11\).
 
 \begin{thebibliography}{99}
+\bibitem{greenberg} M.~J.~Greenberg,
+\href{https://www.numdam.org/item/PMIHES_1966__31__59_0/}{\emph{Rational points in Henselian discrete valuation rings}},
+Publ.\ Math.\ Inst.\ Hautes \'{E}tudes Sci.\ 31 (1966), 59--64.
+\bibitem{dinh} T.~T.~Dinh,
+\href{https://arxiv.org/abs/0901.2392}{\emph{On the linearity of Artin functions}},
+arXiv:0901.2392.
 \bibitem{rond} G. Rond, \href{https://arxiv.org/abs/1301.2418}{\emph{Bornes effectives des fonctions
 d'approximation des solutions formelles d'\'{e}quations binomiales}}.
 \bibitem{mourtada} H. Mourtada, \href{https://arxiv.org/abs/1104.4297}{\emph{Jet schemes of toric surfaces}}.
